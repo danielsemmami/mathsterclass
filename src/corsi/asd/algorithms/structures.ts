@@ -20,6 +20,7 @@ export const stackQueue: Algorithm = {
   chapter: 4,
   important: true,
   blurb: 'Nella pila di piatti esce per primo l’ultimo arrivato, nella coda dal panettiere il primo. Qui le vedi tutte e due dentro un array.',
+  consegna: 'Esegui le operazioni una per volta e trova quale valore esce.',
   pseudo: (inp) =>
     inp.kind === 'stack'
       ? ['push(x): S[top + 1] = x; top = top + 1     ▷ O(1)', 'pop(): top = top − 1; return S[top + 1]   ▷ O(1)', 'top(): return S[top]', 'isEmpty(): return top == 0']
@@ -123,6 +124,7 @@ export const dynArray: Algorithm = {
   name: 'Array dinamico e analisi ammortizzata',
   chapter: 4,
   blurb: 'Un array che si allarga da solo quando non c’è più posto e si restringe quando è quasi vuoto. In media ogni operazione resta O(1).',
+  consegna: 'Esegui le operazioni una per volta e conta quanti elementi si copiano quando l’array cambia dimensione.',
   pseudo: ['function push(x)', '  if size == capacity then', '    alloca un array di dimensione 2 · capacity e copia   ▷ Θ(size)', '  S[size + 1] = x; size = size + 1', 'function pop()', '  size = size − 1', '  if size ≤ capacity / 4 then', '    alloca un array di dimensione capacity / 2 e copia'],
   fields: [{ key: 'ops', label: 'Operazioni (push x, pop)', type: 'text' }],
   defaults: { ops: 'push 1 push 2 push 3 push 4 push 5 push 6 push 7 push 8 push 9 pop pop pop pop pop pop' },

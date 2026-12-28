@@ -989,16 +989,51 @@ input[type='checkbox'] {
   background: var(--accent-soft);
   border-radius: var(--radius-scheda);
 }
+.worked-consegna {
+  margin-top: 0.8rem;
+  padding: 0.8rem 1.05rem 0.9rem;
+  background: var(--color-white);
+  border-radius: var(--radius-tasto);
+}
+.worked-consegna .lettura {
+  margin-top: 0.3rem;
+}
+/* «b =» e la sua matrice restano sulla stessa riga */
+.worked-consegna .katex:has(.mtable) {
+  white-space: nowrap;
+}
+.worked-etichetta {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.worked-chiede {
+  font-weight: 600;
+}
 .worked-step {
+  padding: 0.7rem 0 0.75rem;
+}
+.worked-step + .worked-step {
+  border-top: 1.5px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.worked-passo {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+.worked-fai {
+  margin-top: 0.1rem;
+}
+.worked-ris {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.1rem 1.6rem;
-  padding: 0.65rem 0;
-  border-top: 1.5px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  margin-top: 0.55rem;
+  padding-left: 0.9rem;
+  border-left: 3px solid var(--accent);
 }
 .worked-step .math-block {
-  flex: 1 1 auto;
+  flex: 999 1 auto;
   max-width: 100%;
   padding: 0.2rem 0;
 }
@@ -1008,8 +1043,9 @@ input[type='checkbox'] {
 .worked-step .katex-display > .katex {
   text-align: left;
 }
+/* accanto alla formula resta stretta, sotto prende tutta la riga */
 .worked-note {
-  flex: 0 1 15.5rem;
+  flex: 1 1 15.5rem;
   min-width: min(100%, 13rem);
   font-size: 0.98rem !important;
   line-height: 1.45 !important;

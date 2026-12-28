@@ -51,11 +51,11 @@ Quando tutti gli archi sono colorati, i blu sono un MST. L’ordine in cui appli
         p(r`Ordina gli archi per peso crescente. Per ognuno, se collega due componenti **diverse** aggiungilo, altrimenti chiuderebbe un ciclo e lo scarti. Le componenti le gestisce una Union-Find.
 
 È sempre una delle due regole. Se gli estremi sono in componenti diverse è la regola del taglio, se sono nella stessa è la regola del ciclo.`),
-        ex('Il costo', r`Con Union-Find ed euristica sul rango, $G$ connesso.`, [
-          [r`\ink{a}{O(m \log m)}`, r`Ordinare gli archi.`],
-          [r`\ink{b}{2m \cdot O(\log n)} + \ink{c}{(n-1) \cdot O(1)}`, r`Due ~find~ per arco, $n - 1$ ~union~.`],
-          [r`\log m \le \log n^2 = 2 \log n`, r`Perché $m \le n^2$, quindi i due logaritmi sono dello stesso ordine.`],
-          [r`T(n, m) = O(m \log n)`],
+        ex('Il costo', r`Kruskal lavora su un grafo connesso con $n$ vertici e $m$ archi, con Union-Find e l’euristica sul rango.`, r`Trova il costo totale $T(n, m)$.`, [
+          [r`Scrivi quanto costa ordinare gli archi.`, r`\ink{a}{O(m \log m)}`],
+          [r`Scrivi quanto costano le operazioni di Union-Find in tutto. Per ogni arco si fanno due ~find~, e le ~union~ sono $n - 1$.`, r`\ink{b}{2m \cdot O(\log n)} + \ink{c}{(n-1) \cdot O(1)}`, r`Due ~find~ per arco, $n - 1$ ~union~.`],
+          [r`Confronta $\log m$ con $\log n$, sapendo che $m \le n^2$.`, r`\log m \le \log n^2 = 2 \log n`, r`Perché $m \le n^2$, quindi i due logaritmi sono dello stesso ordine.`],
+          [r`Somma i pezzi e tieni il più grande.`, r`T(n, m) = O(m \log n)`, r`Comanda l’ordinamento degli archi.`],
         ]),
         algo('kruskal'),
       ],

@@ -71,9 +71,9 @@ Il quarto caso, $u.ft < v.dt$, non può succedere, perché $u$ non si chiude fin
           ['a', 'D(x)', r`I discendenti, cioè chi raggiungi partendo da $x$. Serve una visita su $G$.`],
           ['b', 'A(x)', r`Gli antenati, cioè chi raggiunge $x$. Serve una visita da $x$ sul grafo **trasposto** $G^T$, con gli archi girati.`],
         ]),
-        ex('Quanto costa', r`Con questo metodo, partendo da un vertice per volta.`, [
-          [r`O(n + m)`, r`Per la componente di un vertice servono due visite più la costruzione di $G^T$.`],
-          [r`O\big(n\,(n + m)\big)`, r`Per tutte, nel caso pessimo in cui ogni componente ha un solo vertice.`],
+        ex('Quanto costa', r`La componente fortemente connessa di un vertice si trova con una visita su $G$ e una su $G^T$.`, r`Trova quanto costa per un vertice solo e quanto costa trovarle tutte.`, [
+          [r`Per un vertice somma le due visite e la costruzione di $G^T$.`, r`O(n + m)`, r`Sono tre lavori da $O(n + m)$, e la somma ha lo stesso ordine.`],
+          [r`Per trovarle tutte pensa al caso pessimo, in cui ogni componente ha un vertice solo.`, r`O\big(n\,(n + m)\big)`, r`Si riparte $n$ volte.`],
         ], r`Esistono algoritmi più raffinati, come quello di Tarjan, che le trovano tutte in $O(n + m)$.`),
         q(r`In un grafo orientato **senza cicli**, quante componenti fortemente connesse ci sono?`, ['1', r`$n$`, r`Dipende dagli archi`, '0'], 1, r`Se due vertici si raggiungessero a vicenda ci sarebbe un ciclo. Quindi ogni vertice sta da solo.`),
         algo('cc'),

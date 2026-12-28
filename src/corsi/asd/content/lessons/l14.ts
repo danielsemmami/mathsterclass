@@ -66,10 +66,10 @@ Il costo è $O(nm)$, cioè $n - 1$ iterazioni da $m$ rilassamenti.`),
         p(r`Il terzo passo è l’unico punto in cui servono i pesi non negativi, ed è il motivo per cui con un arco negativo Dijkstra può sbagliare.
 
 Con uno heap servono $n$ ~deleteMin~ e al più $m$ ~decreaseKey~, cioè $O((n + m) \log n)$, che è $O(m \log n)$ se $m \ge n$. Con un array semplice $O(n^2)$, che conviene sui grafi densi.`),
-        ex('Un arco negativo basta a romperlo', r`Archi $s \to a$ di peso 2, $s \to b$ di peso 3, $b \to a$ di peso $-2$.`, [
-          [r`D[a] = 2,\quad D[b] = 3`, r`Dopo aver chiuso $s$.`],
-          [r`\text{si chiude } a \text{ con } 2`, r`È il minimo in coda, quindi viene dichiarato definitivo.`],
-          [r`s \to b \to a = 3 - 2 = \ink{b}{1} < 2`, r`Troppo tardi, $a$ è già chiuso.`],
+        ex('Un arco negativo basta a romperlo', r`Gli archi sono $s \to a$ di peso 2, $s \to b$ di peso 3 e $b \to a$ di peso $-2$.`, r`Esegui Dijkstra partendo da $s$ e controlla se la distanza di $a$ è quella giusta.`, [
+          [r`Chiudi $s$ e scrivi le distanze dei suoi vicini.`, r`D[a] = 2,\quad D[b] = 3`],
+          [r`Scegli il prossimo vertice da chiudere, cioè quello con la distanza più piccola.`, r`\text{si chiude } a \text{ con } 2`, r`È il minimo in coda, quindi viene dichiarato definitivo.`],
+          [r`Calcola quanto è lungo il cammino che passa da $b$ e confrontalo con la distanza di $a$.`, r`s \to b \to a = 3 - 2 = \ink{b}{1} < 2`, r`La distanza giusta è $1$, ma $a$ è già chiuso e Dijkstra risponde $2$.`],
         ]),
         algo('dijkstra'),
       ],

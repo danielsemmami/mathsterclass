@@ -26,10 +26,10 @@ export const l08: Lesson = {
         p(r`**FixHeap**(i) ripara un solo punto rotto. I due sottoalberi di $i$ sono già heap, ma $A[i]$ può essere troppo piccolo. Lo si scambia con il **maggiore** dei due figli e si continua da lì, finché è a posto o è diventato una foglia. Costa quanto il cammino percorso, $O(\log n)$.
 
 **Heapify** costruisce uno heap da un array qualsiasi. Prima sistema ricorsivamente il sottoalbero sinistro, poi il destro, poi chiama FixHeap sulla radice.`),
-        ex('Heapify è lineare', r`La stima facile è $n$ chiamate da $O(\log n)$, cioè $O(n \log n)$. È vera, ma larga.`, [
-          [r`T(n) = 2T(n/2) + O(\log n)`, r`Due sottoalberi, poi un FixHeap sulla radice.`],
-          [r`\log n \le n^{1/2} \;\text{ per } n \text{ grande}`, r`Così rientra nella forma del Master Theorem, con $\beta = 1/2$.`],
-          [r`\alpha = \log_2 2 = 1 > \tfrac12 \;\Rightarrow\; T(n) = O(n)`, r`E almeno $n$ operazioni servono, quindi $\Theta(n)$.`],
+        ex('Heapify è lineare', r`La stima facile è $n$ chiamate da $O(\log n)$, cioè $O(n \log n)$. È vera, ma larga.`, r`Dimostra che Heapify costa $\Theta(n)$ partendo dalla sua ricorrenza.`, [
+          [r`Scrivi la ricorrenza. Heapify sistema i due sottoalberi e poi chiama FixHeap sulla radice.`, r`T(n) = 2T(n/2) + O(\log n)`, r`Due sottoalberi, poi un FixHeap sulla radice.`],
+          [r`Per il Master Theorem serve una potenza di $n$ al posto di $\log n$. Trovane una più grande.`, r`\log n \le n^{1/2} \;\text{ per } n \text{ grande}`, r`Così rientra nella forma del Master Theorem, con $\beta = 1/2$.`],
+          [r`Calcola $\alpha$ e confrontalo con $\beta = \frac12$.`, r`\alpha = \log_2 2 = 1 > \tfrac12 \;\Rightarrow\; T(n) = O(n)`, r`E almeno $n$ operazioni servono, quindi $\Theta(n)$.`],
         ], r`Metà dei nodi sono foglie e non fanno niente, un quarto scende di un passo, un ottavo di due. I cammini lunghi li fanno in pochissimi.`),
         trap(r`FixHeap scende verso il figlio **più grande**, non verso uno qualsiasi. Se scambi con il minore, l’altro figlio resta più grande del suo nuovo padre.`),
         algo('heapify'),

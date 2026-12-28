@@ -105,7 +105,7 @@ export function CholeskyMano() {
         <Slide label="$a_{21} = a_{12}$" value={b} min={-10} max={10} onChange={setB} />
         <Slide label="$a_{22}$" value={c} min={1} max={16} onChange={setC} />
       </div>
-      <div className="mt-4 overflow-x-auto text-[18px]"><M block>{`\\begin{pmatrix} x & 0 \\\\ y & z \\end{pmatrix}\\begin{pmatrix} x & y \\\\ 0 & z \\end{pmatrix} = \\begin{pmatrix} x^2 & xy \\\\ xy & y^2 + z^2 \\end{pmatrix} = \\begin{pmatrix} ${a} & ${b} \\\\ ${b} & ${c} \\end{pmatrix}`}</M></div>
+      <div className="mt-4 overflow-x-auto text-[18px]"><M block>{`\\begin{pmatrix} x & 0 \\\\ y & z \\end{pmatrix}\\begin{pmatrix} x & y \\\\ 0 & z \\end{pmatrix} \\br = \\begin{pmatrix} x^2 & xy \\\\ xy & y^2 + z^2 \\end{pmatrix} \\br = \\begin{pmatrix} ${a} & ${b} \\\\ ${b} & ${c} \\end{pmatrix}`}</M></div>
       <ol className="mt-2 grid gap-2 text-[17.5px] sm:grid-cols-3">
         <li className="rounded-md bg-(--t-teal) px-3 py-2"><M>{`x^2 = ${a} \\Rightarrow x = ${r(a)}`}</M></li>
         <li className="rounded-md bg-(--t-teal) px-3 py-2"><M>{`xy = ${b} \\Rightarrow y = ${numTex(l21, 3)}`}</M></li>

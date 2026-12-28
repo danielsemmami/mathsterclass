@@ -18,10 +18,10 @@ export const l01: Lesson = {
 
 $$\frac{|u - v|}{|u|}$$`),
         p(r`L’errore relativo guarda quanto è grande lo sbaglio in confronto al numero. Sbagliare di 1 su cento milioni è irrilevante, sbagliare di $10^{-8}$ su $10^{-8}$ vuol dire sbagliare del 100%. Per i vettori la formula è la stessa, con una norma al posto del valore assoluto e la norma del vettore **esatto** al denominatore.`),
-        ex('Errore relativo di un vettore', r`Il vettore $v = (2, -4000)^T$ è stato approssimato con $\tilde v = (1, -3998)^T$. Usa la norma 1, cioè la somma dei valori assoluti.`, [
-          [r`v - \tilde v = (1, -2)^T, \qquad \|v - \tilde v\|_1 = 1 + 2 = 3`],
-          [r`\|v\|_1 = 2 + 4000 = 4002`, r`Al denominatore va il vettore esatto.`],
-          [r`\frac{\|v - \tilde v\|_1}{\|v\|_1} = \frac{3}{4002}`, r`Circa lo $0.07\%$, anche se la prima componente è sbagliata della metà.`],
+        ex('Errore relativo di un vettore', r`Il vettore $v = (2, -4000)^T$ è stato approssimato con $\tilde v = (1, -3998)^T$. Si usa la norma 1, cioè la somma dei valori assoluti.`, r`Calcola l’errore relativo $\dfrac{\|v - \tilde v\|_1}{\|v\|_1}$.`, [
+          [r`Sottrai i due vettori una componente per volta, poi somma i valori assoluti. È il numeratore.`, r`v - \tilde v = (1, -2)^T, \qquad \|v - \tilde v\|_1 = 1 + 2 = 3`],
+          [r`Calcola la norma 1 di $v$. È il denominatore.`, r`\|v\|_1 = 2 + 4000 = 4002`, r`Al denominatore va sempre il vettore esatto.`],
+          [r`Dividi il primo numero per il secondo.`, r`\frac{\|v - \tilde v\|_1}{\|v\|_1} = \frac{3}{4002}`, r`Circa lo $0.075\%$, anche se la prima componente è sbagliata della metà.`],
         ]),
       ],
     },
@@ -33,11 +33,11 @@ $$\frac{|u - v|}{|u|}$$`),
         p(r`Passare dalla base 2 alla base 10 è la direzione facile, basta sommare i valori delle posizioni in cui c’è un 1. Conviene usarla sempre per controllare una conversione fatta nell’altro senso.
 
 Per andare da 10 a 2 con un numero intero ci sono due strade. La prima è quella che hai appena usato, si toglie ogni volta la potenza di 2 più grande che ci sta. La seconda divide per 2 e annota i resti.`),
-        ex('78 in base 2, con le divisioni', r`Si divide per 2 e si segna il resto, finché il quoziente diventa 0.`, [
-          [r`78 = 2 \cdot 39 + \ink{b}{0} \qquad 39 = 2 \cdot 19 + \ink{b}{1}`, r`Il primo resto dice se il numero è pari, quindi è l’ultima cifra a destra.`],
-          [r`19 = 2 \cdot 9 + \ink{b}{1} \qquad 9 = 2 \cdot 4 + \ink{b}{1}`],
-          [r`4 = 2 \cdot 2 + \ink{b}{0} \qquad 2 = 2 \cdot 1 + \ink{b}{0} \qquad 1 = 2 \cdot 0 + \ink{b}{1}`],
-          [r`78 = (1001110)_2`, r`I resti si leggono **dal basso verso l’alto**. Controllo, $64 + 8 + 4 + 2 = 78$.`],
+        ex('78 in base 2, con le divisioni', '', r`Scrivi il numero $78$ in base 2.`, [
+          [r`Dividi $78$ per 2 e segna il resto. Poi dividi per 2 il quoziente $39$ e segna ancora il resto.`, r`78 = 2 \cdot 39 + \ink{b}{0} \qquad 39 = 2 \cdot 19 + \ink{b}{1}`, r`Il primo resto dice se il numero è pari, quindi è l’ultima cifra a destra.`],
+          [r`Vai avanti allo stesso modo con $19$ e con $9$.`, r`19 = 2 \cdot 9 + \ink{b}{1} \qquad 9 = 2 \cdot 4 + \ink{b}{1}`],
+          [r`Continua finché il quoziente diventa 0.`, r`4 = 2 \cdot 2 + \ink{b}{0} \qquad 2 = 2 \cdot 1 + \ink{b}{0} \qquad 1 = 2 \cdot 0 + \ink{b}{1}`],
+          [r`Leggi i resti dall’ultimo al primo. Quella fila di cifre è il numero.`, r`78 = (1001110)_2`, r`Controllo, $64 + 8 + 4 + 2 = 78$.`],
         ]),
         algo('divisioni'),
         p(r`Con $N$ cifre binarie si scrivono i numeri da 0 a $2^N - 1$. Per gli interi con segno la rappresentazione *modulo e segno* usa il primo bit per il segno, e così lo zero finisce per avere due scritture, $+0$ e $-0$.`),
@@ -143,11 +143,11 @@ C’è un altro modo di raccontare la stessa quantità. $\mathrm{eps}$ è il pi�
         p(r`Per sommare o sottrarre bisogna incolonnare, quindi si riscrive il numero con l’esponente più piccolo usando l’esponente dell’altro. In quel passaggio la virgola si sposta e non si taglia niente. Per moltiplicare non serve allineare, si moltiplicano le mantisse e si sommano gli esponenti.`),
         w('conto-macchina'),
         trap(r`Negli esercizi e nelle domande d’esame si **tronca**, sia sugli operandi sia sul risultato, a meno che il testo dica il contrario. Un computer vero di solito arrotonda, ma la risposta attesa segue la regola degli esercizi. Se fra le alternative c’è un risultato con più di $t$ cifre, è sbagliato a prescindere.`),
-        ex('Un prodotto che si rinormalizza', r`$\mathrm{fl}(4.567) \cdot \mathrm{fl}(2.1)$ in $F(10, 3, -4, 4)$ con troncamento.`, [
-          [r`\mathrm{fl}(4.567) = 0.456 \cdot 10^1 \qquad \mathrm{fl}(2.1) = 0.210 \cdot 10^1`, r`Il 7 si butta via prima di moltiplicare.`],
-          [r`0.456 \cdot 0.210 = 0.09576 \qquad \text{esponente } 1 + 1 = 2`],
-          [r`0.09576 \cdot 10^2 = 0.9576 \cdot 10^1`, r`La mantissa cominciava con $0.0$, quindi l’esponente scende di 1.`],
-          [r`0.957\,\big|\,6 \cdot 10^1 \;\to\; 9.57`, r`Chi si dimentica di tagliare $4.567$ trova $9.59$.`],
+        ex('Un prodotto che si rinormalizza', r`La macchina $F(10, 3, -4, 4)$ lavora in base 10 con 3 cifre e con esponenti da $-4$ a $4$. Lavora per troncamento, cioè butta via le cifre di troppo.`, r`Calcola $4.567 \cdot 2.1$ come lo calcola la macchina.`, [
+          [r`Scrivi i due numeri nella forma $0.d_1d_2d_3 \cdot 10^p$ e tieni solo 3 cifre.`, r`\mathrm{fl}(4.567) = 0.456 \cdot 10^1 \qquad \mathrm{fl}(2.1) = 0.210 \cdot 10^1`, r`Il 7 si butta via prima ancora di moltiplicare.`],
+          [r`Moltiplica le mantisse e somma gli esponenti.`, r`0.456 \cdot 0.210 = 0.09576 \qquad \text{esponente } 1 + 1 = 2`],
+          [r`Subito dopo la virgola c’è uno zero, e nella forma giusta non può starci. Sposta la virgola di un posto e correggi l’esponente.`, r`0.09576 \cdot 10^2 = 0.9576 \cdot 10^1`, r`La virgola va a destra di uno, quindi l’esponente scende di 1.`],
+          [r`Taglia di nuovo a 3 cifre e scrivi il risultato.`, r`0.957\,\big|\,6 \cdot 10^1 \;\to\; 9.57`, r`Chi si dimentica di tagliare $4.567$ trova $9.59$.`],
         ]),
         algo('somma-macchina'),
         p(r`Siccome ogni operazione taglia qualcosa, l’ordine conta. **La somma di macchina non è associativa.** Con quattro cifre e troncamento
@@ -161,10 +161,10 @@ perché $1000.6$ torna subito a $1000$, mentre $1.2$ fa in tempo a diventare abb
       title: 'La cancellazione',
       blocks: [
         p(r`Sottrarre due numeri molto vicini è l’operazione più pericolosa. Le cifre iniziali uguali si annullano, e quelle che restano sono proprio le ultime, già rovinate dagli arrotondamenti. L’errore relativo può diventare enorme anche se tutti e due i numeri erano accurati.`),
-        ex('Un errore del 43%', r`$u = 1.23456$ e $v = 1.23449$ con cinque cifre e arrotondamento.`, [
-          [r`u - v = 0.00007`, r`Il risultato vero.`],
-          [r`\mathrm{fl}(u) = 1.2346 \qquad \mathrm{fl}(v) = 1.2345`, r`Gli errori sono minuscoli, meno di una parte su trentamila.`],
-          [r`\mathrm{fl}(u) - \mathrm{fl}(v) = 0.0001 \qquad \frac{|0.0001 - 0.00007|}{0.00007} \approx 0.43`, r`La sottrazione è esatta. Il danno era già negli operandi, e adesso è rimasto da solo.`],
+        ex('Un errore del 43%', r`I numeri $u = 1.23456$ e $v = 1.23449$ sono quasi uguali. La macchina tiene cinque cifre e arrotonda.`, r`Calcola $u - v$ come lo calcola la macchina e trova l’errore relativo rispetto alla differenza vera.`, [
+          [r`Calcola la differenza vera, senza arrotondare.`, r`u - v = 0.00007`],
+          [r`Arrotonda $u$ e $v$ a cinque cifre.`, r`\mathrm{fl}(u) = 1.2346 \qquad \mathrm{fl}(v) = 1.2345`, r`Gli errori sono minuscoli, meno di una parte su trentamila.`],
+          [r`Sottrai i due numeri arrotondati. Poi prendi la distanza dalla differenza vera e dividi per la differenza vera.`, r`\mathrm{fl}(u) - \mathrm{fl}(v) = 0.0001 \qquad \frac{|0.0001 - 0.00007|}{0.00007} \approx 0.43`, r`La sottrazione è esatta. Il danno era già negli operandi, e adesso è rimasto da solo.`],
         ]),
         w('cancellazione'),
         p(r`Spesso si rimedia riscrivendo la formula senza la sottrazione. Moltiplicando e dividendo per la somma delle due radici si ottiene

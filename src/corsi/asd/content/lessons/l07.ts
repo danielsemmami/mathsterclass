@@ -25,11 +25,10 @@ export const l07: Lesson = {
 **Divisione.** $h(k) = k \bmod m$. Velocissima, ma il valore di $m$ pesa. Con $m = 10$ conta solo l’ultima cifra, con $m = 2^p$ solo gli ultimi $p$ bit. Si sceglie $m$ **primo e lontano da potenze di 2 e di 10**.
 
 **Moltiplicazione.** $h(k) = \lfloor m\,(kC - \lfloor kC \rfloor) \rfloor$ con $0 < C < 1$. Prende la parte frazionaria di $kC$ e la allarga a $m$ slot. Qui la scelta di $m$ non è delicata, e un buon valore per $C$ è $\frac{\sqrt 5 - 1}{2} \approx 0{,}618$.`),
-        ex('Codifica algebrica', r`Le cifre della chiave diventano i coefficienti di un polinomio. $k = 234$, $x = 3$, $m = 12$.`, [
-          [r`h(k) = (\ink{a}{2}\cdot 3^2 + \ink{b}{3}\cdot 3 + \ink{c}{4}) \bmod 12`],
-          [r`= (18 + 9 + 4) \bmod 12 = 31 \bmod 12`],
-          [r`= 7`],
-          [r`\ink{c}{4} + 3\,(\ink{b}{3} + 3\cdot \ink{a}{2}) = 4 + 3\cdot 9 = 31`, r`Con la **regola di Horner** il risultato è lo stesso, con un prodotto e una somma per cifra.`],
+        ex('Codifica algebrica', r`Le cifre della chiave diventano i coefficienti di un polinomio. La chiave è $k = 234$, con $x = 3$ e $m = 12$.`, r`Calcola $h(k)$, cioè il valore del polinomio modulo $m$.`, [
+          [r`Usa le cifre $2$, $3$ e $4$ come coefficienti, con $x = 3$, e scrivi il polinomio.`, r`h(k) = (\ink{a}{2}\cdot 3^2 + \ink{b}{3}\cdot 3 + \ink{c}{4}) \bmod 12`],
+          [r`Calcola il valore e prendi il resto della divisione per $12$.`, r`h(k) = (18 + 9 + 4) \bmod 12 \br = 31 \bmod 12 = 7`],
+          [r`Rifai il conto senza calcolare le potenze. Raccogli ogni volta il $3$.`, r`\ink{c}{4} + 3\,(\ink{b}{3} + 3\cdot \ink{a}{2}) = 4 + 3\cdot 9 = 31`, r`Con la **regola di Horner** il risultato è lo stesso, con un prodotto e una somma per cifra.`],
         ], r`Calcolando ogni potenza da capo servono $\Theta(\log^2 k)$ operazioni, con Horner $\Theta(\log k)$.`),
         q(r`$m = 11$. In che slot finisce la chiave 47 con il metodo della divisione?`, ['$4$', '$3$', '$7$', '$2$'], 1, r`$47 = 4 \cdot 11 + 3$, quindi $47 \bmod 11 = 3$.`),
       ],
@@ -61,10 +60,10 @@ export const l07: Lesson = {
 | Lineare | $(h'(k) + i) \bmod m$ | agglomerati primari, cioè file di celle piene che si allungano |
 | Quadratica | $(h'(k) + c_1 i + c_2 i^2) \bmod m$ | agglomerati secondari, con lo stesso inizio si ha la stessa sequenza |
 | Doppio hashing | $(h_1(k) + i\,h_2(k)) \bmod m$ | nessuno dei due, se $h_2(k)$ e $m$ sono primi tra loro |`),
-        ex('Ispezione lineare a mano', r`$m = 7$, $h'(k) = k \bmod 7$. Inserisci 10, 24, 17.`, [
-          [r`10 \bmod 7 = 3`, r`Slot 3 libero.`],
-          [r`24 \bmod 7 = 3 \to 4`, r`Il 3 è occupato, si passa al 4.`],
-          [r`17 \bmod 7 = 3 \to 4 \to 5`, r`Tre ispezioni, ecco un agglomerato.`],
+        ex('Ispezione lineare a mano', r`La tabella ha $m = 7$ slot vuoti, da $0$ a $6$, e $h'(k) = k \bmod 7$. Se uno slot è occupato si prova quello dopo.`, r`Inserisci $10$, $24$ e $17$ in quest’ordine e trova in quale slot finisce ogni chiave.`, [
+          [r`Inserisci $10$. Calcola il resto della divisione per 7.`, r`10 \bmod 7 = 3`, r`Slot 3 libero.`],
+          [r`Inserisci $24$ e controlla se lo slot è libero.`, r`24 \bmod 7 = 3 \to 4`, r`Il 3 è occupato, si passa al 4.`],
+          [r`Inserisci $17$ e controlla uno slot per volta.`, r`17 \bmod 7 = 3 \to 4 \to 5`, r`Tre ispezioni per una chiave sola. Gli slot occupati vicini formano un agglomerato.`],
         ]),
         trap(r`Cancellando non si può scrivere ~NIL~, perché una ricerca successiva si fermerebbe lì e non troverebbe le chiavi messe più avanti. Si scrive il segnaposto ~DELETED~. La ricerca lo **scavalca** e l’inserimento lo può riusare.`),
         algo('hash'),

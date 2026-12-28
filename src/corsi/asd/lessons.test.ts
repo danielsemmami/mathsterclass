@@ -3,9 +3,11 @@ import { describe, expect, test } from 'vitest'
 import { algoById, chapters } from './content/chapters'
 import { LESSONS } from './content/lessons'
 import { readingMinutes, type Block } from '../../lesson/tipi'
+import { spezzabile, stacked } from '../../components/Tex'
 
 const macros = { '\\ink': '\\htmlClass{ink ink-#1}{#2}', '\\N': '\\mathbb{N}', '\\R': '\\mathbb{R}', '\\nil': '\\mathrm{NIL}', '\\alg': '\\mathrm{#1}', '\\br': '\\;' }
-const tex = (s: string) => katex.renderToString(s, { throwOnError: true, strict: false, trust: true, macros: { ...macros } })
+/** Ogni formula com'è scritta, e com'è quando va a capo sul telefono. */
+const tex = (s: string) => (spezzabile(s) ? [s, stacked(s), stacked(s, true)] : [s]).map((x) => katex.renderToString(x, { displayMode: x !== s, throwOnError: true, strict: false, trust: true, macros: { ...macros } }))
 
 /** Tutte le formule $…$ e $$…$$ di un testo, più i testi che devono restare senza dollari spaiati. */
 function check(t: string) {
@@ -20,7 +22,7 @@ function texts(b: Block): string[] {
     case 'p': case 'def': case 'trap': return [b.t]
     case 'thm': return [b.t, ...(b.proof ?? [])]
     case 'f': return (b.ink ?? []).map((x) => x[2])
-    case 'ex': return [b.ask, ...b.steps.map((s) => s[1] ?? ''), b.end ?? '']
+    case 'ex': return [b.dati, b.chiede, ...b.steps.flatMap((s) => [s[0], s[2] ?? '']), b.end ?? '']
     case 'q': return [b.q, ...b.opts, b.why]
     default: return []
   }
@@ -51,7 +53,11 @@ describe('lezioni', () => {
             expect([...used].sort()).toEqual([...new Set((b.ink ?? []).map((x) => x[0]))].sort())
             b.ink?.forEach((x) => tex(x[1]))
           }
-          if (b.k === 'ex') b.steps.forEach((x) => expect(() => tex(x[0]), x[0]).not.toThrow())
+          if (b.k === 'ex') {
+            // chi legge deve sapere che cosa si chiede e che cosa fare a ogni passo
+            expect(b.chiede.split(' ').length, b.title).toBeGreaterThan(3)
+            b.steps.forEach((x) => { expect(x[0].length, b.title).toBeGreaterThan(9); expect(() => tex(x[1]), x[1]).not.toThrow() })
+          }
           if (b.k === 'q') expect(b.opts[b.ok]).toBeTruthy()
           if (b.k === 'algo') b.ids.forEach((id) => expect(algoById[id], id).toBeTruthy())
         }

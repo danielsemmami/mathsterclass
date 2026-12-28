@@ -28,15 +28,15 @@ export const l04: Lesson = {
 $$\|x\|_1 = \sum_i |x_i| \qquad \|x\|_2 = \sqrt{\sum_i x_i^2} \qquad \|x\|_\infty = \max_i |x_i|$$`),
         w('palle'),
         p(r`I contorni che vedi sono le *sfere* delle tre norme. In dimensione finita tutte le norme sono **equivalenti**, danno numeri diversi ma sono d’accordo su che cosa converge e che cosa no. Vale sempre $\|x\|_\infty \le \|x\|_2 \le \|x\|_1 \le n\,\|x\|_\infty$.`),
-        ex('Le tre norme a mano', r`Per $v = (1, -4, 2, -2)$ i valori assoluti sono $1, 4, 2, 2$.`, [
-          [r`\|v\|_1 = 1 + 4 + 2 + 2 = 9`, r`Si sommano.`],
-          [r`\|v\|_\infty = 4`, r`Si prende il più grande.`],
-          [r`\|v\|_2 = \sqrt{1 + 16 + 4 + 4} = 5`, r`Quadrati, somma, radice.`],
+        ex('Le tre norme a mano', r`Il vettore è $v = (1, -4, 2, -2)$.`, r`Calcola $\|v\|_1$, $\|v\|_\infty$ e $\|v\|_2$.`, [
+          [r`Per la norma 1 togli i segni e somma tutto.`, r`\|v\|_1 = 1 + 4 + 2 + 2 = 9`],
+          [r`Per la norma infinito prendi il valore assoluto più grande.`, r`\|v\|_\infty = 4`],
+          [r`Per la norma 2 eleva ogni numero al quadrato, somma e fai la radice.`, r`\|v\|_2 = \sqrt{1 + 16 + 4 + 4} = 5`],
         ]),
         trap(r`Nella norma 1 si sommano i **valori assoluti**. Sommando con i segni verrebbe $-3$, e fra le alternative del quiz c’è quasi sempre un $3$ che aspetta.`),
-        ex('Errore relativo in norma infinito', r`$v = (10^6, 5)^T$ approssimato da $\tilde v = (999998, 2)^T$.`, [
-          [r`v - \tilde v = (2, 3)^T \qquad \|v - \tilde v\|_\infty = 3`],
-          [r`\frac{3}{\|v\|_\infty} = \frac{3}{10^6} = 3 \cdot 10^{-6}`, r`La seconda componente da sola è sbagliata del 60%, ma questa norma guarda solo la più grande.`],
+        ex('Errore relativo in norma infinito', r`Il vettore $v = (10^6, 5)^T$ è stato approssimato con $\tilde v = (999998, 2)^T$.`, r`Calcola l’errore relativo con la norma infinito.`, [
+          [r`Sottrai i due vettori e prendi il valore assoluto più grande.`, r`v - \tilde v = (2, 3)^T \qquad \|v - \tilde v\|_\infty = 3`],
+          [r`Dividi per la norma infinito di $v$.`, r`\frac{3}{\|v\|_\infty} = \frac{3}{10^6} = 3 \cdot 10^{-6}`, r`La seconda componente da sola è sbagliata del 60%, ma questa norma guarda solo la più grande.`],
         ]),
       ],
     },
@@ -55,9 +55,9 @@ Una matrice rettangolare alta può avere le colonne ortonormali, come quella for
           r`Per il determinante, $1 = \det I = \det(Q^T Q) = \det(Q^T)\det(Q) = (\det Q)^2$. Un numero reale con quadrato 1 è $1$ oppure $-1$.`,
         ]),
         p(r`Le rotazioni hanno determinante $1$, le riflessioni $-1$. Per controllare se una matrice è ortogonale si fanno due verifiche. Ogni colonna deve avere somma dei quadrati uguale a 1, e ogni coppia di colonne deve avere prodotto scalare 0. Se una colonna sola ha norma diversa da 1 hai già finito.`),
-        ex('È ortogonale?', r`$U = \dfrac13\begin{pmatrix} 2 & 1 & 2 \\ 2 & -2 & -1 \\ 1 & 2 & -2 \end{pmatrix}$. Conviene lavorare sugli interi e pensare al $\tfrac13$ alla fine.`, [
-          [r`4 + 4 + 1 = 9,\quad\br 1 + 4 + 4 = 9,\quad\br 4 + 1 + 4 = 9`, r`Diviso $3^2$ viene 1 per ogni colonna.`],
-          [r`2 - 4 + 2 = 0,\quad\br 4 - 2 - 2 = 0,\quad\br 2 + 2 - 4 = 0`, r`Le colonne sono ortogonali a due a due. Quindi $U$ è ortogonale.`],
+        ex('È ortogonale?', r`La matrice è $U = \dfrac13\begin{pmatrix} 2 & 1 & 2 \\ 2 & -2 & -1 \\ 1 & 2 & -2 \end{pmatrix}$.`, r`Controlla se $U$ è ortogonale, cioè se le sue colonne sono lunghe 1 e perpendicolari fra loro.`, [
+          [r`Lascia da parte il $\tfrac13$. Per ogni colonna somma i quadrati dei tre numeri.`, r`4 + 4 + 1 = 9,\quad\br 1 + 4 + 4 = 9,\quad\br 4 + 1 + 4 = 9`, r`Il $\tfrac13$ al quadrato divide tutto per $9$, quindi ogni colonna è lunga 1.`],
+          [r`Fai il prodotto scalare di ogni coppia di colonne.`, r`2 - 4 + 2 = 0,\quad\br 4 - 2 - 2 = 0,\quad\br 2 + 2 - 4 = 0`, r`Viene sempre zero, quindi le colonne sono perpendicolari. $U$ è ortogonale.`],
         ]),
         trap(r`Ortogonale non vuol dire simmetrica, né uguale alla propria inversa. La rotazione $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ è ortogonale e non è nessuna delle due. Quello che segue sempre è che è **non singolare**. E attenzione alla frase *le colonne sono vettori ortogonali*, che non basta, devono anche avere norma 1.`),
         q(r`$U$ è una matrice ortogonale. Quale affermazione è sempre vera?`, [r`$U = U^{-1}$`, r`$U$ è simmetrica`, r`$U$ è non singolare`], 2, r`$\det U = \pm 1$, che non è zero. Le altre due valgono solo per qualche matrice ortogonale, non per tutte.`),
@@ -77,10 +77,10 @@ Una matrice rettangolare alta può avere le colonne ortonormali, come quella for
 3. Se la diagonale va bene, calcola i minori di testa. Devono essere tutti positivi.
 
 C’è anche un modo con gli autovalori, e lo trovi alla fine della prossima sezione.`),
-        ex('Sylvester passo per passo', r`$S = \begin{pmatrix} 4 & 2 & 2 \\ 2 & 5 & 1 \\ 2 & 1 & 5 \end{pmatrix}$`, [
-          [r`4 > 0`],
-          [r`4 \cdot 5 - 2 \cdot 2 = 16 > 0`],
-          [r`4\,(25 - 1) - 2\,(10 - 2) + 2\,(2 - 10) \br = 96 - 16 - 16 = 64 > 0`, r`Tutti positivi, quindi $S$ è definita positiva.`],
+        ex('Sylvester passo per passo', r`La matrice $S = \begin{pmatrix} 4 & 2 & 2 \\ 2 & 5 & 1 \\ 2 & 1 & 5 \end{pmatrix}$ è simmetrica.`, r`Stabilisci se $S$ è definita positiva con il criterio di Sylvester.`, [
+          [r`Si guardano i quadrati che partono dall’angolo in alto a sinistra. Il primo è $1 \times 1$, cioè solo il primo numero.`, r`4 > 0`],
+          [r`Calcola il determinante del quadrato $2 \times 2$ in alto a sinistra.`, r`4 \cdot 5 - 2 \cdot 2 = 16 > 0`],
+          [r`Calcola il determinante di tutta la matrice, sviluppando lungo la prima riga.`, r`4\,(25 - 1) - 2\,(10 - 2) + 2\,(2 - 10) \br = 96 - 16 - 16 = 64 > 0`, r`I tre determinanti sono tutti positivi, quindi $S$ è definita positiva.`],
         ]),
         q(r`$A = \begin{pmatrix} 2 & 2 & -1 \\ 2 & 0 & 2 \\ -1 & 2 & 3 \end{pmatrix}$. Che cosa puoi dire?`, ['È simmetrica e definita positiva', 'È simmetrica ma non definita positiva', 'Non è simmetrica'], 1, r`È simmetrica, ma $a_{22} = 0$. Con $x = e_2$ si ottiene $x^T A x = 0$, e per la definizione serve strettamente maggiore. Non occorre nessun determinante.`),
       ],
@@ -99,11 +99,11 @@ C’è anche un modo con gli autovalori, e lo trovi alla fine della prossima sez
 $$\lambda^2 - (\operatorname{tr} A)\,\lambda + \det A = 0$$
 
 dove la **traccia** è la somma della diagonale. Se la matrice è diagonale o triangolare non serve nemmeno l’equazione, gli autovalori sono gli elementi diagonali. In generale la somma degli autovalori è la traccia e il loro prodotto è il determinante.`),
-        ex('Autovalori di una 2 per 2', r`$A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$`, [
-          [r`\operatorname{tr} A = 4 \qquad \det A = 3`],
-          [r`\lambda^2 - 4\lambda + 3 = (\lambda - 1)(\lambda - 3) = 0`, r`Quindi $\lambda_1 = 3$ e $\lambda_2 = 1$.`],
-          [r`(A - 3I)v = 0 \;\Rightarrow\; v_1 = v_2 \;\Rightarrow\; v = (1, 1)^T`],
-          [r`A(1,1)^T = (3, 3)^T`, r`Il controllo costa una moltiplicazione e va sempre fatto.`],
+        ex('Autovalori di una 2 per 2', r`La matrice è $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$.`, r`Trova gli autovalori di $A$ e un autovettore per il più grande.`, [
+          [r`Calcola la traccia, cioè la somma della diagonale, e il determinante.`, r`\operatorname{tr} A = 4 \qquad \det A = 3`],
+          [r`Scrivi l’equazione $\lambda^2 - (\operatorname{tr} A)\,\lambda + \det A = 0$ e trova le due soluzioni.`, r`\lambda^2 - 4\lambda + 3 = (\lambda - 1)(\lambda - 3) = 0`, r`Quindi $\lambda_1 = 3$ e $\lambda_2 = 1$.`],
+          [r`Per $\lambda = 3$ cerca un vettore $v$ diverso da zero con $(A - 3I)v = 0$.`, r`(A - 3I)v = 0 \;\Rightarrow\; v_1 = v_2 \;\Rightarrow\; v = (1, 1)^T`, r`Vanno bene anche tutti i suoi multipli.`],
+          [r`Controlla moltiplicando $A$ per il vettore trovato.`, r`A(1,1)^T = (3, 3)^T`, r`È proprio $3$ volte $(1, 1)^T$. Questo controllo costa una moltiplicazione e va sempre fatto.`],
         ]),
         thm('Teorema spettrale', r`Se $A$ è reale e **simmetrica**, i suoi autovalori sono reali e si può scegliere una base **ortonormale** di autovettori. In formule $A = V \Lambda V^T$ con $V$ ortogonale e $\Lambda$ diagonale.`),
         p(r`Qui si chiude il discorso delle definite positive. Una matrice simmetrica è definita positiva **se e solo se** tutti i suoi autovalori sono strettamente positivi. Per esempio $\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ ha autovalori $3$ e $1$, quindi lo è.`),
@@ -123,10 +123,10 @@ $$\|A\| = \max_{x \ne 0} \frac{\|Ax\|}{\|x\|}$$`),
         thm('Le tre norme indotte', r`$$\|A\|_1 = \max_j \sum_i |a_{ij}| \qquad \|A\|_\infty = \max_i \sum_j |a_{ij}| \qquad \|A\|_2 = \sqrt{\rho(A^T A)}$$`),
         p(r`Per ricordare chi somma che cosa basta la forma del simbolo. L’1 è un tratto verticale, quindi si sommano le **colonne**. Il simbolo $\infty$ è sdraiato, quindi si sommano le **righe**.`),
         w('norme-matrice'),
-        ex('La norma 2 a mano', r`$A = \begin{pmatrix} 3 & 0 \\ 4 & 5 \end{pmatrix}$`, [
-          [r`A^T A = \begin{pmatrix} 25 & 20 \\ 20 & 25 \end{pmatrix}`],
-          [r`\lambda^2 - 50\lambda + 225 = 0 \;\Rightarrow\; \lambda = 45,\ 5`, r`Traccia 50, determinante $625 - 400 = 225$.`],
-          [r`\|A\|_2 = \sqrt{45} = 3\sqrt5 \approx 6.71`, r`Se $A$ fosse diagonale basterebbe prendere il più grande elemento in modulo.`],
+        ex('La norma 2 a mano', r`La matrice è $A = \begin{pmatrix} 3 & 0 \\ 4 & 5 \end{pmatrix}$.`, r`Calcola $\|A\|_2$, cioè la radice dell’autovalore più grande di $A^TA$.`, [
+          [r`Calcola $A^TA$.`, r`A^T A = \begin{pmatrix} 25 & 20 \\ 20 & 25 \end{pmatrix}`],
+          [r`Trova i suoi autovalori con la traccia e il determinante.`, r`\lambda^2 - 50\lambda + 225 = 0 \;\Rightarrow\; \lambda = 45,\ 5`, r`Traccia 50, determinante $625 - 400 = 225$.`],
+          [r`Prendi il più grande e fai la radice.`, r`\|A\|_2 = \sqrt{45} = 3\sqrt5 \approx 6.71`, r`Se $A$ fosse diagonale basterebbe prendere il più grande elemento in modulo.`],
         ]),
         trap(r`Nella norma 2 la **radice** c’è. $\|A\|_2 = \rho(A^TA)$ senza radice è falso, basta provare $A = 2I$, che ha norma 2 e $\rho(A^TA) = 4$. Qualche vecchia chiave del quiz lo dà per buono, e negli appelli successivi per la stessa domanda la risposta accettata è *nessuna delle precedenti*.`),
         def('Norma di Frobenius', r`$$\|A\|_F = \sqrt{\sum_{i,j} a_{ij}^2}$$
@@ -155,9 +155,9 @@ print(np.linalg.norm(A, 'fro'))   # la norma di Frobenius`, `
         thm('Il conto torna sempre', r`$$\operatorname{rg}(A) + \dim \ker(A) = n \qquad\qquad \operatorname{rg}(A) \le \min(m, n)$$
 
 dove $n$ è il numero di **colonne**.`),
-        ex('Rango e nucleo a occhio', r`$A = \begin{pmatrix} 1 & 2 \\ 2 & 4 \\ 3 & 6 \end{pmatrix}$. La seconda colonna è il doppio della prima.`, [
-          [r`\operatorname{rg}(A) = 1 \qquad \dim\ker(A) = 2 - 1 = 1`],
-          [r`2\cdot\text{col}_1 - \text{col}_2 = 0 \;\Rightarrow\; A(2, -1)^T = 0`, r`La relazione fra le colonne dice già qual è il vettore del nucleo.`],
+        ex('Rango e nucleo a occhio', r`La matrice è $A = \begin{pmatrix} 1 & 2 \\ 2 & 4 \\ 3 & 6 \end{pmatrix}$.`, r`Trova il rango di $A$ e un vettore $x$ diverso da zero con $Ax = 0$.`, [
+          [r`Confronta le due colonne e conta quante sono indipendenti. Quello è il rango. Le colonne che avanzano danno la dimensione del nucleo.`, r`\operatorname{rg}(A) = 1 \qquad \dim\ker(A) = 2 - 1 = 1`, r`La seconda colonna è il doppio della prima, quindi quella indipendente è una sola.`],
+          [r`Scrivi il legame fra le colonne come una somma che vale zero. I numeri davanti alle colonne sono il vettore cercato.`, r`2\cdot\text{col}_1 - \text{col}_2 = 0 \;\Rightarrow\; A(2, -1)^T = 0`, r`La relazione fra le colonne dice già qual è il vettore del nucleo.`],
         ]),
         p(r`Se $\operatorname{rg}(A) = n$ la matrice ha **rango massimo per colonne**, le colonne sono indipendenti e il nucleo contiene solo lo zero. Nel capitolo 8 questa condizione deciderà se la soluzione ai minimi quadrati è una sola.`),
         q(r`$A$ è una matrice $5 \times 3$ con rango $2$. Che dimensione ha il nucleo?`, ['$1$', '$2$', '$3$'], 0, r`Si usa il numero di colonne. $3 - 2 = 1$. Chi usa le righe risponde $3$.`),

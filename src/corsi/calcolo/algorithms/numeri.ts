@@ -15,6 +15,7 @@ export const binario: Algorithm = {
   chapter: 1,
   important: true,
   blurb: 'A sinistra della virgola si divide per 2, a destra si moltiplica per 2. I resti e le cifre che escono sono il numero in base due.',
+  consegna: 'Scrivi il numero decimale in base 2.',
   pseudo: [
     'def binario(x, massimo=12):',
     '    intero = int(x)',
@@ -111,6 +112,7 @@ export const sommaMacchina: Algorithm = {
   chapter: 1,
   important: true,
   blurb: 'Si tagliano i due numeri, si fa il conto esatto, si taglia il risultato. Sono i tre passaggi che chiede l’esame.',
+  consegna: 'Calcola il risultato che dà la macchina, tenendo solo le cifre che ci stanno.',
   pseudo: (d) => ['def operazione(x, y, t):', '    fx = fl(x, t)', '    fy = fl(y, t)', `    z = fx ${d.op} fy`, '    return fl(z, t)'],
   fields: [
     { key: 'x', label: 'Primo numero', type: 'text' },

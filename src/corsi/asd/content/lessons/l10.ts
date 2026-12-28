@@ -21,10 +21,10 @@ export const l10: Lesson = {
       title: 'Divide-et-impera',
       blocks: [
         p(r`Nelle **torri di Hanoi**, per spostare $n$ dischi, sposta gli $n-1$ più piccoli sul piolo di appoggio, poi il grande, poi di nuovo gli $n - 1$. $T(n) = 2T(n-1) + 1 = 2^n - 1$, e meno mosse non si può.`),
-        ex('Karatsuba, tre prodotti al posto di quattro', r`Moltiplicare due numeri di $n$ cifre. Si spezzano a metà, con $X = X_1 10^{n/2} + X_0$, e $Y$ allo stesso modo.`, [
-          [r`XY = \ink{a}{X_1Y_1}\,10^n + \ink{b}{(X_1Y_0 + X_0Y_1)}\,10^{n/2} + \ink{c}{X_0Y_0}`, r`Quattro prodotti da $n/2$ cifre danno $4T(n/2) + n = \Theta(n^2)$, nessun guadagno.`],
-          [r`\ink{b}{X_1Y_0 + X_0Y_1} = \br (X_1 + X_0)(Y_1 + Y_0) - \ink{a}{X_1Y_1} - \ink{c}{X_0Y_0}`, r`Il pezzo centrale si ricava dagli altri due con un prodotto solo.`],
-          [r`T(n) = 3T(n/2) + n = \Theta(n^{\log_2 3}) \approx \Theta(n^{1{,}585})`, r`Togliere una chiamata cambia l’esponente.`],
+        ex('Karatsuba, tre prodotti al posto di quattro', r`Due numeri $X$ e $Y$ di $n$ cifre si spezzano a metà, con $X = X_1 10^{n/2} + X_0$ e $Y = Y_1 10^{n/2} + Y_0$.`, r`Calcola $XY$ con tre prodotti da $n/2$ cifre e trova quanto costa.`, [
+          [r`Moltiplica le due somme e conta quanti prodotti servono.`, r`XY = \ink{a}{X_1Y_1}\,10^n + \ink{b}{(X_1Y_0 + X_0Y_1)}\,10^{n/2} + \ink{c}{X_0Y_0}`, r`Quattro prodotti da $n/2$ cifre danno $4T(n/2) + n = \Theta(n^2)$, nessun guadagno.`],
+          [r`Ricava il pezzo centrale dagli altri due, con un prodotto solo in più.`, r`\ink{b}{X_1Y_0 + X_0Y_1} = \br (X_1 + X_0)(Y_1 + Y_0) - \ink{a}{X_1Y_1} - \ink{c}{X_0Y_0}`, r`Il pezzo centrale si ricava dagli altri due con un prodotto solo.`],
+          [r`Scrivi la ricorrenza con tre chiamate e risolvila con il Master Theorem.`, r`T(n) = 3T(n/2) + n = \Theta(n^{\log_2 3}) \approx \Theta(n^{1{,}585})`, r`Togliere una chiamata cambia l’esponente.`],
         ]),
         p(r`Il **sottovettore di somma massima** sta tutto a sinistra, tutto a destra o a cavallo della metà. Il terzo caso si calcola in $\Theta(n)$ allargandosi dal centro, quindi $2T(n/2) + n = \Theta(n \log n)$. Tra poco la programmazione dinamica farà di meglio.`),
         algo('hanoi', 'karatsuba'),
@@ -55,12 +55,12 @@ export const l10: Lesson = {
           ['b', 'd_T(c)', r`La sua profondità nell’albero, cioè la lunghezza del suo codice.`],
         ]),
         p(r`L’algoritmo fa così. Metti tutti i caratteri in una coda di priorità, estrai i **due meno frequenti**, uniscili sotto un nodo con la somma delle frequenze, rimetti il nodo in coda. Dopo $n - 1$ fusioni resta la radice, e il costo è $\Theta(n \log n)$.`),
-        ex('Un esempio con sei caratteri', r`Le frequenze sono a 45, b 13, c 12, d 16, e 9, f 5.`, [
-          [r`f_5 + e_9 = 14`, r`I due più rari.`],
-          [r`c_{12} + b_{13} = 25`],
-          [r`14 + d_{16} = 30`],
-          [r`25 + 30 = 55,\qquad a_{45} + 55 = 100`],
-          [r`45\cdot 1 + (13 + 12 + 16)\cdot 3 + (9 + 5)\cdot 4 = 224`, r`$2{,}24$ bit per carattere, al posto dei 3 di un codice a lunghezza fissa.`],
+        ex('Un esempio con sei caratteri', r`Le frequenze su 100 caratteri sono a 45, b 13, c 12, d 16, e 9, f 5.`, r`Costruisci l’albero di Huffman e calcola quanti bit servono in media per un carattere.`, [
+          [r`Unisci i due alberi con la frequenza più bassa e scrivi la somma.`, r`f_5 + e_9 = 14`, r`I due più rari.`],
+          [r`Rifallo con i due più bassi rimasti.`, r`c_{12} + b_{13} = 25`, r`Erano rimasti 45, 13, 12, 16 e 14.`],
+          [r`Rifallo ancora.`, r`14 + d_{16} = 30`, r`Erano rimasti 45, 16, 14 e 25.`],
+          [r`Continua finché resta un albero solo.`, r`25 + 30 = 55,\qquad a_{45} + 55 = 100`],
+          [r`Per ogni carattere moltiplica la frequenza per la sua profondità nell’albero. Poi somma.`, r`45\cdot 1 + (13 + 12 + 16)\cdot 3 + (9 + 5)\cdot 4 = 224`, r`Sono 224 bit per 100 caratteri, cioè $2{,}24$ bit per carattere. Con un codice a lunghezza fissa ne servono 3.`],
         ]),
         lemma('Scelta greedy', r`Se $x$ e $y$ sono i due caratteri meno frequenti, esiste un albero ottimo in cui sono **foglie sorelle a profondità massima**.`, [
           r`Prendi un albero ottimo $T$ e due foglie sorelle $a$, $b$ di profondità massima. Poiché $x$ e $y$ sono i meno frequenti, $f(x) \le f(a)$ e $f(y) \le f(b)$.`,
@@ -80,11 +80,11 @@ export const l10: Lesson = {
 3. **Casi base.** Scrivi i valori che sai già senza calcolare.
 4. **Caso generale.** Chiediti qual è l’ultima scelta e prendi la migliore.
 5. **Risposta e ricostruzione.** Di’ in che cella sta il risultato e come risali alle scelte.`),
-        ex('L’imbianchino preciso', r`Comprare esattamente $L$ litri con meno barattoli possibile. Volumi $vol[1..n]$, quantità illimitata.`, [
-          [r`m(0) = 0`, r`Caso base.`],
-          [r`m(l) = \min_{i \,:\, vol[i] \le l} \big\{ \ink{b}{1} + \ink{a}{m(l - vol[i])} \big\}`, r`L’ultimo barattolo comprato, più il modo migliore di fare il resto.`],
-          [r`m(l) = \infty \;\text{ se nessun barattolo ci sta}`, r`È impossibile, e l’infinito si propaga da solo.`],
-          [r`\Theta(n \cdot L)`, r`$L$ celle, $n$ tentativi ciascuna.`],
+        ex('L’imbianchino preciso', r`Vuoi comprare esattamente $L$ litri con meno barattoli possibile. I volumi sono $vol[1..n]$ e di ogni barattolo ce n’è quanti ne vuoi. Il minimo per fare $l$ litri si chiama $m(l)$.`, r`Scrivi la ricorrenza di $m(l)$ e il costo dell’algoritmo.`, [
+          [r`Comincia dal caso più facile, zero litri.`, r`m(0) = 0`, r`Caso base.`],
+          [r`Pensa all’ultimo barattolo comprato. Prima di quello mancavano $l - vol[i]$ litri.`, r`m(l) = \min_{i \,:\, vol[i] \le l} \big\{ \ink{b}{1} + \ink{a}{m(l - vol[i])} \big\}`, r`L’ultimo barattolo comprato, più il modo migliore di fare il resto.`],
+          [r`Decidi che cosa scrivere quando nessun barattolo ci sta.`, r`m(l) = \infty \;\text{ se nessun barattolo ci sta}`, r`È impossibile, e l’infinito si propaga da solo.`],
+          [r`Conta le celle della tabella e i tentativi per ogni cella.`, r`\Theta(n \cdot L)`, r`$L$ celle, $n$ tentativi ciascuna.`],
         ], r`È il problema del resto senza l’ipotesi che i tagli siano canonici.`),
         thm('Sottovettore massimo in tempo lineare', r`Sia $S[i]$ la somma massima di un sottovettore non vuoto che **finisce in $i$**. Allora $S[1] = V[1]$ e
 

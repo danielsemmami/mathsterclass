@@ -87,10 +87,10 @@ Nella formula compare $\arg\min_\theta$, che si legge *il $\theta$ che rende min
         w('outlier'),
         def('Da qui ai prossimi capitoli', r`Costruire un modello predittivo vuol dire risolvere un **problema di ottimizzazione**. Con la perdita quadratica e un modello lineare nei parametri si ottengono i **minimi quadrati**, che si risolvono con l’algebra lineare. Con modelli o perdite più generali servono i metodi iterativi del capitolo 11.`),
         trap(r`Lineare *nei parametri* non vuol dire che il grafico è una retta. $\theta_0 + \theta_1 x + \theta_2 x^2$ è una parabola, ma i parametri compaiono solo sommati e moltiplicati per numeri noti, quindi rientra nei minimi quadrati lineari.`),
-        ex('Quale perdita, a mano', r`Un modello prevede $3, 5, 8$ e i valori veri sono $4, 5, 5$.`, [
-          [r`\text{scarti } f - y = -1,\ 0,\ 3 \qquad \text{somma} = 2`, r`La somma semplice mescola segni opposti.`],
-          [r`\sum (f - y)^2 = 1 + 0 + 9 = 10`, r`L’errore da 3 pesa nove volte quello da 1.`],
-          [r`\sum |f - y| = 1 + 0 + 3 = 4`, r`Qui pesa solo tre volte tanto.`],
+        ex('Quale perdita, a mano', r`Un modello prevede $3, 5, 8$ e i valori veri sono $4, 5, 5$.`, r`Misura quanto sbaglia il modello in tre modi, con la somma degli scarti, dei loro quadrati e dei loro valori assoluti.`, [
+          [r`Per ogni dato calcola lo scarto, cioè previsto meno vero. Poi somma i tre scarti.`, r`\text{scarti } f - y = -1,\ 0,\ 3 \qquad \text{somma} = 2`, r`Gli scarti di segno opposto si cancellano in parte, quindi questa somma inganna.`],
+          [r`Eleva ogni scarto al quadrato e somma.`, r`\sum (f - y)^2 = 1 + 0 + 9 = 10`, r`L’errore da 3 pesa nove volte quello da 1.`],
+          [r`Togli il segno a ogni scarto e somma.`, r`\sum |f - y| = 1 + 0 + 3 = 4`, r`Qui pesa solo tre volte tanto.`],
         ]),
         q(r`Quale perdita corrisponde ai minimi quadrati?`, [r`$\sum_i \big(f(x_i, \theta) - y_i\big)$`, r`$\sum_i \big|f(x_i, \theta) - y_i\big|$`, r`$\sum_i \big(f(x_i, \theta) - y_i\big)^2$`], 2, r`Lo dice il nome, si minimizza la somma dei quadrati degli scarti. Senza quadrato gli errori di segno opposto si cancellano.`),
       ],

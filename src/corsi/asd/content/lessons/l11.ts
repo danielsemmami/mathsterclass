@@ -49,9 +49,9 @@ Le **liste di adiacenza** tengono, per ogni vertice, la lista dei suoi vicini. I
 | Scorrere tutti gli archi | $\Theta(n^2)$ | $\Theta(n + m)$ |
 | Aggiungere un arco | $O(1)$ | $O(1)$ |
 | Togliere un arco | $O(1)$ | $O(\delta(u))$ |`),
-        ex('Perché le visite si fanno con le liste', r`Un algoritmo che per ogni vertice guarda tutti i suoi vicini.`, [
-          [r`\text{liste:}\quad \sum_{u \in V} \big(1 + \delta(u)\big) = n + 2m = \Theta(n + m)`],
-          [r`\text{matrice:}\quad \sum_{u \in V} n = \Theta(n^2)`, r`Per trovare i vicini bisogna leggere tutta la riga.`],
+        ex('Perché le visite si fanno con le liste', r`Un algoritmo guarda, per ogni vertice, tutti i suoi vicini. Il grafo ha $n$ vertici e $m$ archi.`, r`Confronta il costo con le liste di adiacenza e con la matrice.`, [
+          [r`Con le liste ogni vertice $u$ legge solo i suoi $\delta(u)$ vicini. Somma su tutti i vertici.`, r`\text{liste:}\quad \sum_{u \in V} \big(1 + \delta(u)\big) = n + 2m = \Theta(n + m)`, r`La somma dei gradi è $2m$, perché ogni arco conta per i suoi due estremi.`],
+          [r`Con la matrice ogni vertice legge tutta la sua riga. Somma su tutti i vertici.`, r`\text{matrice:}\quad \sum_{u \in V} n = \Theta(n^2)`, r`La riga ha $n$ caselle anche quando i vicini sono pochi.`],
         ], r`Se il grafo è denso le due cose coincidono. Se è sparso, le liste sono molto più veloci.`),
         q(r`Una rete sociale con un milione di utenti e in media 200 amici a testa. Come la rappresenti?`, [r`Matrice, l’accesso è $O(1)$`, r`Liste di adiacenza`, r`È indifferente`], 1, r`La matrice avrebbe $10^{12}$ celle, quasi tutte zero. Le liste hanno circa $2 \cdot 10^8$ nodi, cinquemila volte meno.`),
       ],

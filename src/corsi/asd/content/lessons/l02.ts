@@ -13,9 +13,9 @@ export const l02: Lesson = {
           ['b', 'n/b', r`Quanto è grande l’input di ogni chiamata.`],
           ['c', 'f(n)', r`Il lavoro locale, cioè dividere, combinare, fare cicli. Tutto tranne la ricorsione.`],
         ]),
-        ex('La ricerca binaria', r`~BinSearch~ guarda l’elemento centrale e poi cerca in **una sola** delle due metà.`, [
-          [r`T(n) = \begin{cases} 1 & n = 0 \\ T(n/2) + 1 & n > 0 \end{cases}`, r`Nel codice le chiamate scritte sono due, ma stanno in rami diversi di un ~if~, quindi se ne esegue una.`],
-          [r`T(n) = \Theta(\log n)`, r`Lo dimostri tra poco, in due modi.`],
+        ex('La ricerca binaria', r`~BinSearch~ guarda l’elemento centrale e poi cerca in **una sola** delle due metà.`, r`Scrivi la ricorrenza di $T(n)$ e prova a dire quanto cresce.`, [
+          [r`Scrivi quanto costa il caso base. Poi scrivi quanto costa un passo su $n$ elementi, cioè il confronto più la metà che resta.`, r`T(n) = \begin{cases} 1 & n = 0 \\ T(n/2) + 1 & n > 0 \end{cases}`, r`Nel codice le chiamate scritte sono due, ma stanno in rami diversi di un ~if~, quindi se ne esegue una.`],
+          [r`Pensa a quante volte si può dimezzare $n$ prima di arrivare a 1.`, r`T(n) = \Theta(\log n)`, r`Lo dimostri tra poco, in due modi.`],
         ]),
         trap(r`Due chiamate una dopo l’altra si **sommano**, e infatti $T(n/2) + T(n/2) = 2T(n/2)$. Se invece stanno nei due rami di un ~if~ conta solo la peggiore. Una chiamata dentro un ciclo da $k$ giri vale $k \cdot T(\dots)$.`),
         algo('binary-search'),
@@ -29,19 +29,18 @@ export const l02: Lesson = {
 2. Trova l’$i$ per cui l’argomento di $T$ arriva al caso base.
 3. Sostituisci quell’$i$.
 4. Risolvi la somma che resta.`),
-        ex('Un ramo solo, lavoro lineare', r`$T(n) = T(n/2) + n$, con $T(1) = 1$.`, [
-          [r`T(n) = T(n/2) + n`, r`Passo 1.`],
-          [r`\phantom{T(n)} = T(n/4) + \ink{b}{\tfrac n2 + n}`, r`Passo 2, dove al posto di $T(n/2)$ metti $T(n/4) + n/2$.`],
-          [r`\phantom{T(n)} = T(n/2^i) + n \sum_{k=0}^{i-1} \frac{1}{2^k}`, r`Passo $i$, ecco lo schema.`],
-          [r`n/2^i = 1 \iff \ink{d}{i = \log_2 n}`, r`Qui la ricorsione finisce.`],
-          [r`T(n) = T(1) + 2n\left(1 - \frac1n\right) = 2n - 1`, r`Somma geometrica, con $2^i = n$.`],
-          [r`T(n) = \Theta(n)`],
+        ex('Un ramo solo, lavoro lineare', r`La ricorrenza è $T(n) = T(n/2) + n$, con $T(1) = 1$.`, r`Risolvila con il metodo dell’iterazione, cioè sostituendo finché si vede lo schema.`, [
+          [r`Sostituisci una volta. Al posto di $T(n/2)$ metti $T(n/4) + \frac n2$.`, r`T(n) = T(n/4) + \ink{b}{\tfrac n2 + n}`],
+          [r`Vai avanti così e scrivi che cosa esce dopo $i$ sostituzioni.`, r`T(n) = T(n/2^i) + n \sum_{k=0}^{i-1} \frac{1}{2^k}`, r`Questo è lo schema.`],
+          [r`Trova per quale $i$ si arriva a $T(1)$.`, r`n/2^i = 1 \iff \ink{d}{i = \log_2 n}`, r`Qui la ricorsione finisce.`],
+          [r`Metti quel valore di $i$ e calcola la somma geometrica.`, r`T(n) = T(1) + 2n\left(1 - \frac1n\right) = 2n - 1`, r`La somma vale $2\left(1 - \frac1{2^i}\right)$, e $2^i = n$.`],
+          [r`Scrivi l’ordine di grandezza.`, r`T(n) = \Theta(n)`],
         ]),
-        ex('Un elemento alla volta', r`$T(n) = T(n-1) + n$, con $T(1) = 1$. È QuickSort quando va male.`, [
-          [r`T(n) = T(n-2) + (n-1) + n`],
-          [r`\phantom{T(n)} = T(n-i) + \sum_{k=0}^{i-1} (n-k)`, r`Dopo $i$ passi.`],
-          [r`n - i = 1 \iff \ink{d}{i = n-1}`],
-          [r`T(n) = 1 + 2 + \dots + n = \frac{n(n+1)}{2} = \Theta(n^2)`],
+        ex('Un elemento alla volta', r`La ricorrenza è $T(n) = T(n-1) + n$, con $T(1) = 1$. È QuickSort quando va male.`, r`Risolvila con il metodo dell’iterazione.`, [
+          [r`Sostituisci una volta. Al posto di $T(n-1)$ metti $T(n-2) + (n-1)$.`, r`T(n) = T(n-2) + (n-1) + n`],
+          [r`Vai avanti così e scrivi che cosa esce dopo $i$ sostituzioni.`, r`T(n) = T(n-i) + \sum_{k=0}^{i-1} (n-k)`],
+          [r`Trova per quale $i$ si arriva a $T(1)$.`, r`n - i = 1 \iff \ink{d}{i = n-1}`],
+          [r`Metti quel valore di $i$ e calcola la somma.`, r`T(n) = 1 + 2 + \dots + n \br = \frac{n(n+1)}{2} = \Theta(n^2)`, r`È la somma dei primi $n$ numeri.`],
         ]),
         p(r`Le somme che escono sono quasi sempre una di queste tre.
 
@@ -73,13 +72,13 @@ $$T(n) = \begin{cases} \Theta(n^\alpha) & \alpha > \beta \\ \Theta(n^\alpha \log
           r`Se $\alpha = \beta$ allora $\rho = 1$, la somma vale $\log_b n$ e resta $\Theta(n^\alpha \log n)$. Tutti i livelli pesano uguale.`,
           r`Se $\alpha > \beta$ allora $\rho > 1$, la somma è dell’ordine dell’ultimo termine, $\rho^{\log_b n} = n^{\alpha-\beta}$, e $n^\beta \cdot n^{\alpha-\beta} = n^\alpha$. Vincono le foglie.`,
         ]),
-        ex('Tre esempi, un caso ciascuno', r`Per ognuno leggi $a$, $b$ e $\beta$, calcoli $\alpha$ e lo confronti con $\beta$.`, [
-          [r`3T(n/2) + n:\quad \alpha = \log_2 3 \approx 1{,}58 > 1`, r`$\Theta(n^{\log_2 3})$. È Karatsuba.`],
-          [r`2T(n/2) + n:\quad \alpha = 1 = \beta`, r`$\Theta(n \log n)$. È MergeSort.`],
-          [r`3T(n/4) + n^2:\quad \alpha = \log_4 3 \approx 0{,}79 < 2`, r`$\Theta(n^2)$. Comanda il lavoro della radice.`],
+        ex('Tre esempi, un caso ciascuno', r`Le ricorrenze sono $3T(n/2) + n$, $2T(n/2) + n$ e $3T(n/4) + n^2$. Hanno tutte la forma $aT(n/b) + n^\beta$.`, r`Risolvile con il Master Theorem. Per ognuna calcola $\alpha = \log_b a$ e confrontalo con $\beta$.`, [
+          [r`Prima ricorrenza. Qui $a = 3$, $b = 2$ e $\beta = 1$.`, r`3T(n/2) + n:\quad \alpha = \log_2 3 \approx 1{,}58 > 1`, r`$\Theta(n^{\log_2 3})$. È Karatsuba.`],
+          [r`Seconda ricorrenza. Qui $a = 2$, $b = 2$ e $\beta = 1$.`, r`2T(n/2) + n:\quad \alpha = 1 = \beta`, r`$\Theta(n \log n)$. È MergeSort.`],
+          [r`Terza ricorrenza. Qui $a = 3$, $b = 4$ e $\beta = 2$.`, r`3T(n/4) + n^2:\quad \alpha = \log_4 3 \approx 0{,}79 < 2`, r`$\Theta(n^2)$. Comanda il lavoro della radice.`],
         ]),
         w('master'),
-        q(r`$T(n) = 4\,T(n/2) + n^2$`, [r`$\Theta(n^2)$`, r`$\Theta(n^2 \log n)$`, r`$\Theta(n^4)$`, r`$\Theta(n \log n)$`], 1, r`$\alpha = \log_2 4 = 2$ e $\beta = 2$ sono uguali, quindi compare il logaritmo.`),
+        q(r`Qual è l’ordine di crescita di $T(n) = 4\,T(n/2) + n^2$?`, [r`$\Theta(n^2)$`, r`$\Theta(n^2 \log n)$`, r`$\Theta(n^4)$`, r`$\Theta(n \log n)$`], 1, r`$\alpha = \log_2 4 = 2$ e $\beta = 2$ sono uguali, quindi compare il logaritmo.`),
       ],
     },
     {
@@ -91,11 +90,11 @@ $$T(n) = \begin{cases} \Theta(n^\alpha) & \alpha > \beta \\ \Theta(n^\alpha \log
 - $T(n) = T(n/3) + T(2n/3) + n$, perché le due parti sono diverse.
 
 In questi casi si itera, o si disegna l’albero.`),
-        ex('Le torri di Hanoi', r`$T(n) = 2T(n-1) + 1$, con $T(1) = 1$.`, [
-          [r`T(n) = 2\big(2T(n-2) + 1\big) + 1 \br = 4T(n-2) + 2 + 1`],
-          [r`\phantom{T(n)} = 2^i\,T(n-i) + \sum_{k=0}^{i-1} 2^k`, r`Dopo $i$ passi.`],
-          [r`i = n-1:\quad T(n) = 2^{n-1} + 2^{n-1} - 1`, r`La somma geometrica vale $2^{n-1} - 1$.`],
-          [r`T(n) = 2^n - 1 = \Theta(2^n)`],
+        ex('Le torri di Hanoi', r`Per spostare $n$ dischi servono $T(n) = 2T(n-1) + 1$ mosse, con $T(1) = 1$.`, r`Risolvi la ricorrenza e trova quante mosse servono.`, [
+          [r`Sostituisci una volta. Al posto di $T(n-1)$ metti $2T(n-2) + 1$.`, r`T(n) = 2\big(2T(n-2) + 1\big) + 1 \br = 4T(n-2) + 2 + 1`],
+          [r`Vai avanti così e scrivi che cosa esce dopo $i$ sostituzioni.`, r`T(n) = 2^i\,T(n-i) + \sum_{k=0}^{i-1} 2^k`],
+          [r`Metti $i = n - 1$, così si arriva a $T(1)$. Poi calcola la somma geometrica.`, r`T(n) = 2^{n-1} + 2^{n-1} - 1`, r`La somma geometrica vale $2^{n-1} - 1$.`],
+          [r`Somma i due pezzi e scrivi l’ordine di grandezza.`, r`T(n) = 2^n - 1 = \Theta(2^n)`],
         ]),
         trap(r`$2T(n/2)$ e $2T(n-1)$ si somigliano solo nella scrittura. Dimezzando si arriva in fondo in $\log n$ passi, togliendo uno in $n$ passi, e con due chiamate per passo la differenza è tra polinomiale ed esponenziale.`),
       ],

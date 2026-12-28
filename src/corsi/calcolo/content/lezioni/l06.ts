@@ -17,9 +17,9 @@ $$A = U\Sigma V^T \qquad \sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_p \ge 0, \qu
         ]),
         p(r`Per calcolare $Ax = U\Sigma V^Tx$ si parte da destra. Prima $V^T$ gira il vettore, poi $\Sigma$ lo allunga lungo gli assi, infine $U$ lo gira di nuovo. Girare non cambia le lunghezze, quindi tutto l’allungamento sta in $\Sigma$.`),
         w('svd-cerchio'),
-        ex('Il caso più semplice', r`$A = \begin{pmatrix} 3 & 0 \\ 0 & -2 \end{pmatrix}$ allunga di 3 il primo asse, allunga di 2 il secondo e lo ribalta.`, [
-          [r`\Sigma = \begin{pmatrix} 3 & 0 \\ 0 & 2 \end{pmatrix}`, r`I valori singolari sono gli allungamenti, senza segno.`],
-          [r`V = I \qquad U = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}`, r`Il segno meno finisce in $U$. Moltiplicando $U\Sigma V^T$ si ritrova $A$.`],
+        ex('Il caso più semplice', r`La matrice $A = \begin{pmatrix} 3 & 0 \\ 0 & -2 \end{pmatrix}$ allunga di 3 il primo asse, allunga di 2 il secondo e lo ribalta.`, r`Trova $U$, $\Sigma$ e $V$ con $A = U\Sigma V^T$.`, [
+          [r`Scrivi in $\Sigma$ di quanto si allunga ogni asse.`, r`\Sigma = \begin{pmatrix} 3 & 0 \\ 0 & 2 \end{pmatrix}`, r`I valori singolari sono gli allungamenti, senza segno.`],
+          [r`Prendi $V = I$ e metti in $U$ il segno che manca.`, r`V = I \qquad U = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}`, r`Il segno meno finisce in $U$. Moltiplicando $U\Sigma V^T$ si ritrova $A$.`],
         ]),
         trap(r`Ogni parola del teorema è stata usata come trabocchetto. La SVD esiste **sempre**, non serve che $A$ sia quadrata né che abbia rango massimo. I valori singolari sono **non negativi**, quindi alcuni possono essere zero. $\Sigma$ è **diagonale**, non ortogonale.`),
         p(r`Letta colonna per colonna, la formula dice che $A$ manda ogni $v_i$ in un multiplo di $u_i$.
@@ -41,10 +41,10 @@ Al centro resta una matrice diagonale con i numeri $\sigma_i^2$. È la forma del
 $$\sigma_i = \sqrt{\lambda_i(A^T A)}$$
 
 $A^TA$ dipende solo da $A$, e per questo i valori singolari sono unici. I $v_i$ sono autovettori di $A^TA$, gli $u_i$ sono autovettori di $AA^T$. Le due matrici hanno gli stessi autovalori **non nulli** $\sigma_1^2, \dots, \sigma_r^2$, e la più grande delle due ha in più degli zeri.`),
-        ex('Una SVD a mano', r`$A = \begin{pmatrix} 3 & 0 \\ 4 & 5 \end{pmatrix}$. Dal capitolo 4 sappiamo che $A^TA = \begin{pmatrix} 25 & 20 \\ 20 & 25 \end{pmatrix}$ ha autovalori $45$ e $5$.`, [
-          [r`\sigma_1 = \sqrt{45} = 3\sqrt5 \qquad \sigma_2 = \sqrt5`],
-          [r`v_1 = \tfrac{1}{\sqrt2}(1, 1)^T \qquad v_2 = \tfrac{1}{\sqrt2}(1, -1)^T`, r`Gli autovettori di $A^TA$, normalizzati.`],
-          [r`u_i = \frac{Av_i}{\sigma_i} \;\Rightarrow\; u_1 = \tfrac{1}{\sqrt{10}}(1, 3)^T \qquad u_2 = \tfrac{1}{\sqrt{10}}(3, -1)^T`, r`Norma 1 e prodotto scalare $3 - 3 = 0$, come deve essere.`],
+        ex('Una SVD a mano', r`La matrice è $A = \begin{pmatrix} 3 & 0 \\ 4 & 5 \end{pmatrix}$. Nel capitolo 4 si è visto che $A^TA = \begin{pmatrix} 25 & 20 \\ 20 & 25 \end{pmatrix}$ ha autovalori $45$ e $5$.`, r`Trova i valori singolari $\sigma_1, \sigma_2$, le colonne $v_1, v_2$ di $V$ e le colonne $u_1, u_2$ di $U$.`, [
+          [r`I valori singolari sono le radici degli autovalori di $A^TA$. Mettili dal più grande al più piccolo.`, r`\sigma_1 = \sqrt{45} = 3\sqrt5 \qquad \sigma_2 = \sqrt5`],
+          [r`Trova gli autovettori di $A^TA$ e dividi ognuno per la sua lunghezza.`, r`v_1 = \tfrac{1}{\sqrt2}(1, 1)^T \qquad v_2 = \tfrac{1}{\sqrt2}(1, -1)^T`, r`$(1, 1)^T$ e $(1, -1)^T$ sono lunghi $\sqrt2$.`],
+          [r`Calcola $u_i = \dfrac{Av_i}{\sigma_i}$, prima con $i = 1$ e poi con $i = 2$.`, r`u_1 = \tfrac{1}{\sqrt{10}}(1, 3)^T \br \qquad u_2 = \tfrac{1}{\sqrt{10}}(3, -1)^T`, r`Sono lunghi 1 e il prodotto scalare è $3 - 3 = 0$, come deve essere.`],
         ]),
         trap(r`I valori singolari **non** sono gli autovalori di $A$, né quelli di $A^TA$. Sono le radici di questi ultimi. La matrice $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ ha autovalori $0, 0$ e valori singolari $1, 0$. Coincidono con gli autovalori di $A$ solo se $A$ è simmetrica semidefinita positiva.`),
         q(r`Quale affermazione è vera per la SVD $A = U\Sigma V^T$?`, [r`$U$ e $V$ sono determinate in modo unico da $A$`, r`I valori singolari sono determinati in modo unico da $A$`, r`Esiste solo se $A$ ha rango massimo`], 1, r`I $\sigma_i^2$ sono autovalori di $A^TA$, che dipende solo da $A$. I segni di $u_i$ e $v_i$ si possono invece cambiare a coppie.`),
@@ -62,9 +62,9 @@ $A^TA$ dipende solo da $A$, e per questo i valori singolari sono unici. I $v_i$ 
 - $\|A\|_F = \sqrt{\sigma_1^2 + \dots + \sigma_r^2}$,
 - $K_2(A) = \dfrac{\sigma_1}{\sigma_n}$, il più grande diviso il più piccolo, se nessuno è zero. È il numero di condizione, spiegato nel capitolo 7,
 - $\operatorname{Im}(A)$ è generata da $u_1, \dots, u_r$ e $\ker(A)$ da $v_{r+1}, \dots, v_n$.`),
-        ex('Una domanda tipica', r`$A$ ha valori singolari $4, 3, 2, 2$.`, [
-          [r`\operatorname{rg}(A) = 4 \qquad \|A\|_2 = 4`],
-          [r`K_2(A) = \tfrac42 = 2 \qquad \|A\|_F = \sqrt{16 + 9 + 4 + 4} = \sqrt{33}`],
+        ex('Una domanda tipica', r`La matrice $A$ è $4 \times 4$ e ha valori singolari $4, 3, 2, 2$.`, r`Trova il rango, la norma 2, il numero di condizione $K_2$ e la norma di Frobenius.`, [
+          [r`Il rango è quanti valori singolari sono diversi da zero. La norma 2 è il più grande.`, r`\operatorname{rg}(A) = 4 \qquad \|A\|_2 = 4`],
+          [r`Per $K_2$ dividi il più grande per il più piccolo. Per Frobenius somma i quadrati e fai la radice.`, r`K_2(A) = \tfrac42 = 2 \qquad \|A\|_F = \sqrt{16 + 9 + 4 + 4} = \sqrt{33}`],
         ]),
         q(r`$A \in \R^{5\times3}$ ha valori singolari $6, 2, 0$. Allora…`, [r`$\operatorname{rg}(A) = 3$ e $\|A\|_2 = 6$`, r`$\operatorname{rg}(A) = 2$ e $\|A\|_F = \sqrt{40}$`, r`$\operatorname{rg}(A) = 2$ e $\|A\|_2 = 8$`], 1, r`Due valori singolari non nulli, quindi rango 2. $\|A\|_F = \sqrt{36 + 4} = \sqrt{40}$ e $\|A\|_2 = 6$, il più grande, non la somma.`),
         p(r`Nei conti al computer un valore singolare non viene quasi mai esattamente zero. Il rango si decide confrontandoli con una soglia piccola in proporzione a $\sigma_1$.`),
@@ -110,10 +110,10 @@ $$\|A - A_k\|_2 = \sigma_{k+1} \qquad \|A - A_k\|_F = \sqrt{\sigma_{k+1}^2 + \do
           r`Per la formula dell’errore basta guardare che cosa resta. $A - A_k = \sigma_{k+1}u_{k+1}v_{k+1}^T + \dots + \sigma_r u_r v_r^T$ è già scritta come SVD, con valori singolari $\sigma_{k+1}, \dots, \sigma_r$.`,
           r`La norma 2 di una matrice è il suo valore singolare più grande, quindi $\sigma_{k+1}$. La norma di Frobenius è la radice della somma dei quadrati di tutti quelli rimasti.`,
         ]),
-        ex('Con i numeri', r`Valori singolari $8, 4, 2, 1$. Ci si ferma a $k = 2$.`, [
-          [r`\|A - A_2\|_2 = \sigma_3 = 2`, r`Il primo **scartato**.`],
-          [r`\|A - A_2\|_F = \sqrt{2^2 + 1^2} = \sqrt5`],
-          [r`\frac{\|A - A_2\|_2}{\|A\|_2} = \frac28 = 0.25`, r`L’errore relativo.`],
+        ex('Con i numeri', r`La matrice $A$ ha valori singolari $8, 4, 2, 1$. Si tengono i primi due e si ottiene l’approssimazione $A_2$.`, r`Calcola quanto si sbaglia mettendo $A_2$ al posto di $A$, in norma 2, in norma di Frobenius e come errore relativo in norma 2.`, [
+          [r`In norma 2 l’errore è il primo valore singolare scartato.`, r`\|A - A_2\|_2 = \sigma_3 = 2`],
+          [r`In norma di Frobenius contano tutti i valori scartati. Somma i loro quadrati e fai la radice.`, r`\|A - A_2\|_F = \sqrt{2^2 + 1^2} = \sqrt5`],
+          [r`Dividi l’errore in norma 2 per $\|A\|_2$, che è il valore singolare più grande.`, r`\frac{\|A - A_2\|_2}{\|A\|_2} = \frac28 = 0.25`, r`Si sbaglia del 25%.`],
         ]),
         trap(r`L’errore è $\sigma_{k+1}$. Le alternative $\sigma_k$ e $\sigma_1$ sono quelle preparate per chi va di fretta, e se compaiono solo loro la risposta giusta è *nessuna delle altre*.`),
         def('Quanto si risparmia', r`Una matrice $m \times n$ contiene $mn$ numeri. $A_k$ ne richiede $k(m + n + 1)$, cioè $k$ colonne di $U$, $k$ colonne di $V$ e $k$ valori singolari. Conviene finché
@@ -133,9 +133,9 @@ La **pseudoinversa** inverte solo quello che si può invertire. Tiene i valori s
 $$A^+ = V_r\,\Sigma_r^{-1}\,U_r^T \qquad \Sigma_r^{-1} = \operatorname{diag}(1/\sigma_1, \dots, 1/\sigma_r)$$
 
 Ha dimensioni $n \times m$, scambiate rispetto ad $A$. Se $A$ è quadrata e invertibile, $A^+ = A^{-1}$.`),
-        ex('Due pseudoinverse a mano', r`Con le matrici diagonali si vede subito che cosa succede.`, [
-          [r`\begin{pmatrix} 4 & 0 \\ 0 & 0 \end{pmatrix}^+ = \begin{pmatrix} \tfrac14 & 0 \\ 0 & 0 \end{pmatrix}`, r`Il 4 si inverte, lo zero resta zero.`],
-          [r`\begin{pmatrix} 3 & 0 \\ 0 & 2 \\ 0 & 0 \end{pmatrix}^+ = \begin{pmatrix} \tfrac13 & 0 & 0 \\ 0 & \tfrac12 & 0 \end{pmatrix}`, r`Da $3 \times 2$ a $2 \times 3$, con i due valori invertiti.`],
+        ex('Due pseudoinverse a mano', r`Le matrici sono $B = \begin{pmatrix} 4 & 0 \\ 0 & 0 \end{pmatrix}$ e $C = \begin{pmatrix} 3 & 0 \\ 0 & 2 \\ 0 & 0 \end{pmatrix}$, tutte e due diagonali.`, r`Trova le pseudoinverse $B^+$ e $C^+$.`, [
+          [r`In $B$ inverti il $4$ e lascia zero dove c’è zero.`, r`B^+ = \begin{pmatrix} \tfrac14 & 0 \\ 0 & 0 \end{pmatrix}`, r`Uno zero non si può invertire, quindi resta zero.`],
+          [r`In $C$ scambia righe e colonne, poi inverti $3$ e $2$.`, r`C^+ = \begin{pmatrix} \tfrac13 & 0 & 0 \\ 0 & \tfrac12 & 0 \end{pmatrix}`, r`Da $3 \times 2$ diventa $2 \times 3$.`],
         ]),
         p(r`Nel capitolo 8 la pseudoinversa darà la soluzione ai minimi quadrati più corta.`),
       ],

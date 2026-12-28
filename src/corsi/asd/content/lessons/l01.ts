@@ -10,10 +10,10 @@ export const l01: Lesson = {
         p(r`Il tempo misurato in secondi dipende dal processore, dal linguaggio, da quello che il computer sta facendo intanto. Per questo si conta il numero di **operazioni elementari**, cioè confronti, assegnamenti, somme e accessi a una cella. Ognuna costa una quantità costante di tempo, qualunque sia l’input.
 
 Il conto si scrive come funzione $T(n)$ della **dimensione dell’input** $n$, che può essere il numero di elementi di un array, di nodi di un albero o di cifre di un numero.`),
-        ex('Quanto costa cercare il massimo?', r`L’algoritmo parte da $A[1]$ e confronta tutti gli altri elementi con il massimo trovato finora.`, [
-          [r`T(n) = \ink{a}{c_1} + \ink{b}{c_2\,(n-1)}`, r`$c_1$ per l’inizializzazione, poi $n-1$ giri di ciclo che costano $c_2$ l’uno.`],
-          [r`T(n) = c_2\, n + (c_1 - c_2)`, r`È una retta. Le costanti dipendono dal computer, la forma no.`],
-          [r`T(n) = \Theta(n)`, r`Ci interessa solo la forma. Se $n$ raddoppia, raddoppia anche il tempo.`],
+        ex('Quanto costa cercare il massimo?', r`L’algoritmo lavora su un array di $n$ elementi. Parte da $A[1]$ e confronta tutti gli altri con il massimo trovato finora.`, r`Scrivi il tempo $T(n)$ e il suo ordine di grandezza.`, [
+          [r`Chiama $c_1$ il costo della partenza e $c_2$ il costo di un giro del ciclo. Conta i giri e scrivi il totale.`, r`T(n) = \ink{a}{c_1} + \ink{b}{c_2\,(n-1)}`, r`$c_1$ per l’inizializzazione, poi $n-1$ giri di ciclo che costano $c_2$ l’uno.`],
+          [r`Togli la parentesi e guarda che tipo di funzione è.`, r`T(n) = c_2\, n + (c_1 - c_2)`, r`È una retta. Le costanti dipendono dal computer, la forma no.`],
+          [r`Butta via le costanti e scrivi l’ordine.`, r`T(n) = \Theta(n)`, r`Ci interessa solo la forma. Se $n$ raddoppia, raddoppia anche il tempo.`],
         ]),
         p(r`Che le costanti si possano ignorare non è ovvio. Prova qui sotto con un computer mille volte più veloce. La riga di $n^2$ si sposta indietro di qualche tacca, ma la classifica fra gli ordini di crescita resta la stessa.`),
         w('tempi'),
@@ -50,11 +50,11 @@ $f$ e $g$ hanno lo **stesso ordine di crescita**.`),
           r`Viceversa, da $f = O(g)$ prendi $c_2$ e $n_0'$, da $f = \Omega(g)$ prendi $c_1$ e $n_0''$.`,
           r`Con $n_0 = \max(n_0', n_0'')$ valgono tutte e due le disuguaglianze insieme, cioè $f = \Theta(g)$.`,
         ]),
-        ex('Una dimostrazione con la definizione', r`Dimostra che $n^3 + 2n^2 = \Theta(n^3)$ usando la definizione.`, [
-          [r`n^3 + 2n^2 \;\ge\; \ink{b}{1}\cdot n^3`, r`Per ogni $n \ge 0$, perché $2n^2$ non è negativo. Quindi $c_1 = 1$.`],
-          [r`2n^2 \;\le\; 2n^3 \qquad \text{per } n \ge \ink{d}{1}`, r`Il trucco è alzare ogni termine fino alla potenza più grande.`],
-          [r`n^3 + 2n^2 \;\le\; n^3 + 2n^3 = \ink{b}{3}\cdot n^3`, r`Quindi $c_2 = 3$.`],
-          [r`c_1 = 1,\quad c_2 = 3,\quad n_0 = 1`, r`Le tre costanti esibite sono la dimostrazione.`],
+        ex('Una dimostrazione con la definizione', r`Per la definizione servono tre costanti positive $c_1$, $c_2$, $n_0$ con $c_1n^3 \le n^3 + 2n^2 \le c_2n^3$ per ogni $n \ge n_0$.`, r`Dimostra che $n^3 + 2n^2 = \Theta(n^3)$ trovando le tre costanti.`, [
+          [r`Trova $c_1$. Serve un multiplo di $n^3$ che stia sotto a $n^3 + 2n^2$.`, r`n^3 + 2n^2 \;\ge\; \ink{b}{1}\cdot n^3`, r`Per ogni $n \ge 0$, perché $2n^2$ non è negativo. Quindi $c_1 = 1$.`],
+          [r`Per il lato di sopra confronta $2n^2$ con $2n^3$ e trova da quale $n$ in poi è più piccolo.`, r`2n^2 \;\le\; 2n^3 \qquad \text{per } n \ge \ink{d}{1}`, r`Il trucco è alzare ogni termine fino alla potenza più grande.`],
+          [r`Somma $n^3$ da tutte e due le parti e trova $c_2$.`, r`n^3 + 2n^2 \;\le\; n^3 + 2n^3 = \ink{b}{3}\cdot n^3`, r`Quindi $c_2 = 3$.`],
+          [r`Scrivi le tre costanti insieme.`, r`c_1 = 1,\quad c_2 = 3,\quad n_0 = 1`, r`Le tre costanti esibite sono la dimostrazione.`],
         ], r`Scrivi sempre le costanti che hai trovato. Dire che basta prendere $c$ grande non è una risposta.`),
         p(r`Se ti perdi tra i simboli, leggili come confronti tra numeri.
 
@@ -76,9 +76,9 @@ L’analogia aiuta a ricordare le proprietà. $O$, $\Omega$ e $\Theta$ sono tran
           ['c', r`\ell > 0`, r`Finito e diverso da zero, quindi stesso ordine di crescita.`],
           ['b', r`+\infty`, r`Vince il numeratore, quindi $f$ cresce strettamente più di $g$.`],
         ]),
-        ex('Chi cresce di più?', r`Confronta $f(n) = 3n^2 + 100n$ con $g(n) = n^2$.`, [
-          [r`\frac{3n^2 + 100n}{n^2} = 3 + \frac{100}{n}`],
-          [r`\lim_{n \to \infty}\left(3 + \frac{100}{n}\right) = 3`, r`Finito e positivo, quindi $f = \Theta(n^2)$. Il $100n$ è sparito.`],
+        ex('Chi cresce di più?', r`Le funzioni sono $f(n) = 3n^2 + 100n$ e $g(n) = n^2$.`, r`Stabilisci quale cresce di più, usando il limite del rapporto.`, [
+          [r`Dividi $f$ per $g$ e semplifica.`, r`\frac{3n^2 + 100n}{n^2} = 3 + \frac{100}{n}`],
+          [r`Fai crescere $n$ all’infinito e guarda che cosa resta.`, r`\lim_{n \to \infty}\left(3 + \frac{100}{n}\right) = 3`, r`Il limite è finito e positivo, quindi $f = \Theta(n^2)$. Crescono allo stesso modo e il $100n$ è sparito.`],
         ]),
         p(r`Dalla regola escono le due semplificazioni che userai sempre. Si tolgono **le costanti moltiplicative** e **i termini di ordine inferiore**. Ne viene fuori questa scala, che conviene sapere a memoria.
 
@@ -96,10 +96,10 @@ $$1 \prec \log n \prec \sqrt n \prec n \prec n\log n \br \prec n^2 \prec n^3 \pr
 - Il caso **ottimo** è l’input che costa meno.
 - Il caso **pessimo** è l’input che costa di più. È una garanzia, e per questo è il più usato.
 - Il caso **medio** è la media dei costi, pesata con la probabilità di ogni input.`),
-        ex('Ricerca lineare, caso medio', r`La chiave c’è, e ogni posizione ha la stessa probabilità $1/n$.`, [
-          [r`T_{\text{medio}}(n) = \sum_{i=1}^{n} \ink{a}{\frac1n} \cdot \ink{b}{i}`, r`Probabilità che sia in posizione $i$, per i confronti che servono.`],
-          [r`= \frac1n \cdot \frac{n(n+1)}{2} = \frac{n+1}{2}`, r`La somma di Gauss.`],
-          [r`= \Theta(n)`, r`In media si guarda mezzo array. È metà del lavoro, ma l’ordine è lo stesso.`],
+        ex('Ricerca lineare, caso medio', r`La chiave c’è e può stare in ognuna delle $n$ posizioni con la stessa probabilità $1/n$. Se sta in posizione $i$ servono $i$ confronti.`, r`Calcola quanti confronti servono in media.`, [
+          [r`Per ogni posizione moltiplica la probabilità per i confronti. Poi somma.`, r`T_{\text{medio}}(n) = \sum_{i=1}^{n} \ink{a}{\frac1n} \cdot \ink{b}{i}`],
+          [r`Porta fuori $\frac1n$ e usa la somma dei primi $n$ numeri, $\frac{n(n+1)}{2}$.`, r`T_{\text{medio}}(n) = \frac1n \cdot \frac{n(n+1)}{2} = \frac{n+1}{2}`],
+          [r`Scrivi l’ordine di grandezza.`, r`T_{\text{medio}}(n) = \Theta(n)`, r`In media si guarda mezzo array. È metà del lavoro, ma l’ordine è lo stesso.`],
         ]),
         trap(r`$O$ non vuol dire “caso pessimo” e $\Omega$ non vuol dire “caso ottimo”. Il caso dice quale input stai guardando, la notazione dice quale limite stai dando, e sono due scelte indipendenti. Il caso **ottimo** di InsertionSort è $\Theta(n)$, il caso **pessimo** è $\Theta(n^2)$, e di ognuno dei due puoi dare sia $O$ sia $\Omega$.`),
       ],
@@ -115,15 +115,15 @@ $$1 \prec \log n \prec \sqrt n \prec n \prec n\log n \br \prec n^2 \prec n^3 \pr
 | ~if~ … ~else~ | test più il ramo più costoso (caso pessimo) |
 | Ciclo | somma del costo del corpo su tutte le iterazioni |
 | Chiamata | costo della funzione chiamata, con la dimensione che riceve |`),
-        ex('Due cicli che non sono n per n', r`~for i = 1..n~, dentro ~for j = i..n~, dentro un’operazione.`, [
-          [r`T(n) = \sum_{i=1}^{n} \ink{b}{(n - i + 1)}`, r`Il ciclo interno fa $n-i+1$ giri, quindi dipende da $i$.`],
-          [r`= n + (n-1) + \dots + 1 = \frac{n(n+1)}{2}`, r`È metà di un quadrato $n \times n$.`],
-          [r`= \Theta(n^2)`],
+        ex('Due cicli che non sono n per n', r`Il ciclo esterno è ~for i = 1..n~. Dentro c’è ~for j = i..n~, che a ogni giro fa una sola operazione.`, r`Conta le operazioni in tutto e scrivi l’ordine di grandezza.`, [
+          [r`Con $i$ fisso conta i giri del ciclo interno. Poi somma su tutti gli $i$.`, r`T(n) = \sum_{i=1}^{n} \ink{b}{(n - i + 1)}`, r`Il ciclo interno fa $n-i+1$ giri, quindi dipende da $i$.`],
+          [r`Scrivi la somma per esteso e calcolala.`, r`T(n) = n + (n-1) + \dots + 1 \br = \frac{n(n+1)}{2}`, r`È metà di un quadrato $n \times n$.`],
+          [r`Tieni solo la potenza più grande.`, r`T(n) = \Theta(n^2)`, r`La metà è una costante e non conta.`],
         ]),
-        ex('Un ciclo che raddoppia', r`~i = 1~, poi ~while i < n do i = 2·i~.`, [
-          [r`i = 1,\, 2,\, 4,\, 8,\, \dots,\, 2^k`, r`Dopo $k$ giri $i$ vale $2^k$.`],
-          [r`2^k \ge n \iff k \ge \log_2 n`, r`Il ciclo si ferma qui.`],
-          [r`T(n) = \Theta(\log n)`, r`Ogni volta che un indice si moltiplica o si divide, pensa a un logaritmo.`],
+        ex('Un ciclo che raddoppia', r`Il codice è ~i = 1~, poi ~while i < n do i = 2·i~.`, r`Trova quanti giri fa il ciclo.`, [
+          [r`Scrivi quanto vale $i$ dopo ogni giro.`, r`i = 1,\, 2,\, 4,\, 8,\, \dots,\, 2^k`, r`Dopo $k$ giri $i$ vale $2^k$.`],
+          [r`Il ciclo si ferma quando $i$ arriva almeno a $n$. Ricava $k$.`, r`2^k \ge n \iff k \ge \log_2 n`, r`Il ciclo si ferma qui.`],
+          [r`Scrivi l’ordine di grandezza.`, r`T(n) = \Theta(\log n)`, r`Ogni volta che un indice si moltiplica o si divide, pensa a un logaritmo.`],
         ]),
         q(r`~for i = 1..n~ con dentro ~j = n~ e ~while j > 1 do j = j/2~. Quanto costa?`, [r`$\Theta(n)$`, r`$\Theta(n \log n)$`, r`$\Theta(n^2)$`, r`$\Theta(\log^2 n)$`], 1, r`Il ciclo interno costa $\Theta(\log n)$ a ogni giro, sempre lo stesso perché riparte da $n$. Quello esterno lo ripete $n$ volte.`),
       ],

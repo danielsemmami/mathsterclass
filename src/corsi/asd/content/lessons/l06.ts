@@ -63,11 +63,11 @@ Il nome del caso dice dove si trova il peso di troppo, cioè **S**inistra o **D*
           r`La rotazione, semplice o doppia, riporta il sottoalbero esattamente all’altezza che aveva **prima** dell’inserimento.`,
           r`Gli antenati di $p$ vedono la stessa altezza di prima, quindi i loro fattori di bilanciamento non cambiano e nessun altro nodo si sbilancia.`,
         ]),
-        ex('Tre inserimenti, una doppia rotazione', r`Inserisci 30, 10, 20 in un AVL vuoto.`, [
-          [r`30 \to 10 \text{ (sinistra)} \to 20 \text{ (destra di 10)}`, r`Il peso è dentro, a zig-zag.`],
-          [r`\beta(30) = 1 - (-1) = +2,\quad \beta(10) = -1`, r`I segni sono discordi, è il caso SD.`],
-          [r`\text{sinistra su } 10,\ \text{destra su } 30`],
-          [r`\text{radice } 20,\ \text{figli } 10 \text{ e } 30`, r`Tutti i fattori sono zero.`],
+        ex('Tre inserimenti, una doppia rotazione', r`In un AVL vuoto si inseriscono $30$, $10$ e $20$, in quest’ordine.`, r`Trova quale nodo si sbilancia, riconosci il caso e disegna l’albero dopo le rotazioni.`, [
+          [r`Inserisci le tre chiavi come in un albero di ricerca qualsiasi e scrivi dove finiscono.`, r`30 \to 10 \text{ (sinistra)} \to 20 \text{ (destra di 10)}`, r`I tre nodi fanno uno zig-zag.`],
+          [r`Calcola il fattore $\beta$ di $30$ e di $10$, cioè altezza a sinistra meno altezza a destra. Un sottoalbero vuoto ha altezza $-1$.`, r`\beta(30) = 1 - (-1) = +2,\quad \beta(10) = -1`, r`I segni sono discordi, è il caso SD.`],
+          [r`Scrivi le due rotazioni del caso SD, prima quella sul figlio e poi quella sul nodo sbilanciato.`, r`\text{sinistra su } 10,\ \text{destra su } 30`],
+          [r`Scrivi l’albero finale e ricontrolla i fattori.`, r`\text{radice } 20,\ \text{figli } 10 \text{ e } 30`, r`Tutti i fattori sono zero.`],
         ]),
         trap(r`Con la **cancellazione** il teorema non vale. La rotazione può abbassare il sottoalbero di un livello e sbilanciare un antenato, quindi si continua fino alla radice, con $O(\log n)$ rotazioni nel caso pessimo.`),
         p(r`Search, Insert e Delete costano tutte $O(\log n)$ nel caso pessimo. È la prima struttura vista finora che garantisce tempo logaritmico su tutte e tre.`),

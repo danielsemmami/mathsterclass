@@ -202,6 +202,7 @@ export interface Algorithm {
   name: string
   chapter: number
   blurb: string
+  consegna: string // che cosa si chiede in “Prova tu”
   pseudo: string[] | ((input: Input) => string[])
   fields: Field[]
   defaults: Input

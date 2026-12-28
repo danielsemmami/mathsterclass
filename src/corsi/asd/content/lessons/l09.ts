@@ -41,11 +41,11 @@ Partendo da $n$ insiemi di un elemento si possono fare **al più $n - 1$ union**
           r`Siano $A$ e $B$ gli insiemi da unire, con $|A| \le |B|$. Si spostano gli elementi di $A$.`,
           r`Sono disgiunti, quindi $|A \cup B| = |A| + |B| \ge |A| + |A| = 2|A|$.`,
         ]),
-        ex('Costo ammortizzato di union', r`Quanti cambi di padre ci sono in tutto?`, [
-          [r`1 \to 2 \to 4 \to \dots \to 2^k \le n`, r`Un elemento, a ogni spostamento, raddoppia almeno la compagnia.`],
-          [r`k \le \log_2 n`, r`Quindi si sposta al più $\log_2 n$ volte.`],
-          [r`n \cdot \log_2 n \;\text{ cambi in tutto}`, r`Sommando sugli $n$ elementi.`],
-          [r`\frac{O(n \log n)}{n - 1} = O(\log n)`, r`Diviso il numero massimo di union.`],
+        ex('Costo ammortizzato di union', r`Si parte da $n$ insiemi con un elemento solo. Ogni union sposta gli elementi dell’insieme più piccolo.`, r`Trova quanto costa in media una union, contando quanti elementi cambiano padre.`, [
+          [r`Segui un elemento solo. Ogni volta che cambia padre il suo insieme almeno raddoppia. Scrivi quanto può diventare grande.`, r`1 \to 2 \to 4 \to \dots \to 2^k \le n`, r`Dopo $k$ spostamenti l’insieme ha almeno $2^k$ elementi, e non può averne più di $n$.`],
+          [r`Ricava quante volte può cambiare padre.`, r`k \le \log_2 n`, r`Quindi si sposta al più $\log_2 n$ volte.`],
+          [r`Moltiplica per tutti gli $n$ elementi.`, r`n \cdot \log_2 n \;\text{ cambi in tutto}`, r`Sommando sugli $n$ elementi.`],
+          [r`Dividi per il numero di union, che sono al massimo $n - 1$.`, r`\frac{O(n \log n)}{n - 1} = O(\log n)`, r`È il costo medio di una union.`],
         ]),
       ],
     },

@@ -19,6 +19,7 @@ export const centroide: Algorithm = {
   name: 'Il centroide più vicino',
   chapter: 3,
   blurb: 'Il classificatore più semplice che ci sia. Per ogni classe si calcola il punto medio, poi vince quello più vicino.',
+  consegna: 'Decidi a quale classe appartiene il punto nuovo, guardando il centroide più vicino.',
   pseudo: [
     'def addestra(X, y):',
     '    classi = np.unique(y)',
@@ -85,6 +86,7 @@ export const regressione: Algorithm = {
   chapter: 9,
   important: true,
   blurb: 'Quattro somme e un sistema 2 per 2. È il conto di regressione che si riesce a fare su un foglio.',
+  consegna: 'Trova la retta $\\theta_0 + \\theta_1x$ che passa più vicina ai punti.',
   pseudo: [
     'def retta(x, y):',
     '    m = len(x)',
@@ -187,6 +189,7 @@ export const convoluzione: Algorithm = {
   chapter: 13,
   important: true,
   blurb: 'Si appoggia il nucleo su un pixel, si moltiplicano le caselle che si sovrappongono e si somma. Poi si passa al pixel dopo.',
+  consegna: 'Applica il nucleo all’immagine e calcola i nuovi numeri, uno per volta.',
   pseudo: [
     'def filtra(A, K):',
     '    M, N = A.shape',

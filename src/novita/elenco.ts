@@ -8,6 +8,34 @@ export interface Novita {
 export const NOVITA: Novita[] = [
   {
     data: '2026-12-28',
+    titolo: 'Esempi svolti con la consegna',
+    gruppi: [
+      {
+        nome: 'Lezioni',
+        voci: [
+          { t: 'Ogni esempio svolto comincia dalla consegna, con i dati e la richiesta.', to: '/studia/5' },
+          { t: 'Ogni passo dice che cosa fare. Il risultato resta coperto finché non lo chiedi.' },
+        ],
+      },
+      {
+        nome: 'Metodi ed esercizi',
+        voci: [
+          { t: 'In «Prova tu» c’è scritto che cosa bisogna trovare.' },
+          { t: 'Quando una domanda si ferma a metà c’è scritto di completare la frase.', to: '/esercizi' },
+        ],
+      },
+      {
+        nome: 'Correzioni',
+        corso: 'calcolo',
+        voci: [
+          { t: 'Nel capitolo 5 gli esempi con il pivoting e con Cholesky finiscono con le matrici scritte per intero.', to: '/studia/5' },
+          { t: 'Nel capitolo 11 le incognite e i passi del gradiente hanno nomi diversi.', to: '/studia/11' },
+        ],
+      },
+    ],
+  },
+  {
+    data: '2026-12-28',
     titolo: 'Calcolo numerico spiegato meglio',
     gruppi: [
       {
@@ -21,7 +49,7 @@ export const NOVITA: Novita[] = [
           { t: 'Il capitolo 8 parte dalle equazioni normali. Poi mostra passo per passo da dove viene la formula con la SVD e che cos’è $x^\\dagger$.', to: '/studia/8' },
           { t: 'Nel capitolo 9 la matrice dei dati si chiama sempre $X$ e si costruisce una riga alla volta.', to: '/studia/9' },
           { t: 'Nel capitolo 10 ci sono i passaggi della bisezione, il motivo per cui servono le derivate, la convergenza lineare con i numeri e che cosa succede in un minimo.', to: '/studia/10' },
-          { t: 'Capitoli 11, 12 e 13 ripuliti, con un esempio piccolo prima di ogni formula.', to: '/studia/11' },
+          { t: 'Capitoli 11, 12 e 13 più chiari, con esempi piccoli accanto alle formule.', to: '/studia/11' },
           { t: 'Nelle lezioni ogni codice ha i commenti, compresi i parametri strani come ~rcond=None~.', to: '/studia/8' },
         ],
       },
@@ -64,4 +92,4 @@ export const NOVITA: Novita[] = [
   },
 ]
 /** Il segno che resta quando si apre la pagina o si chiude l'avviso. */
-export const chiaveNovita = `novita:${NOVITA[0].data}`
+export const chiaveNovita = `novita:${NOVITA[0].data}-${NOVITA.filter((n) => n.data === NOVITA[0].data).length}`

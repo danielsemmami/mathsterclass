@@ -30,6 +30,7 @@ export const bisezione: Algorithm = {
   chapter: 10,
   important: true,
   blurb: 'Si dimezza l’intervallo e si tiene la metà in cui la funzione cambia segno. Lenta, e quando parte arriva sempre.',
+  consegna: 'Trova uno zero di $f$ nell’intervallo, cioè un punto in cui $f$ vale 0.',
   pseudo: [
     'def bisezione(f, a, b, tol):',
     '    while (b - a) / 2 > tol:',
@@ -80,7 +81,7 @@ export const bisezione: Algorithm = {
         ...altro,
       }
     }
-    const segno = (v: number) => (v > 0 ? 'positivo' : v < 0 ? 'negativo' : 'zero')
+    const segno = (v: number) => (v > 0 ? 'positiva' : v < 0 ? 'negativa' : 'zero')
     const [fa0, fb0] = [f(a), f(b)]
     const frames: Frame[] = [{
       view: scena(),
@@ -99,7 +100,7 @@ export const bisezione: Algorithm = {
       frames.push({
         view: scena({ punti, seg: [{ da: [c, 0], a: [c, fc], tinta: 'b', tratti: true }] }),
         line: 3,
-        msg: `Passo ${k}. Il punto medio è $c = ${cifra(c, 6)}$ e lì $f(c) = ${cifra(fc, 4)}$, ${segno(fc)}.`,
+        msg: `Passo ${k}. Il punto medio è $c = ${cifra(c, 6)}$ e lì la funzione è ${segno(fc)}, $f(c) = ${cifra(fc, 4)}$.`,
         vars: { a: cifra(a, 6), b: cifra(b, 6), c: cifra(c, 6) },
         ask: Math.abs(fc) > 1e-12 && k <= 4 ? scegli(`In $a$ la funzione è ${segno(f(a))}, in $c$ è ${segno(fc)}. Quale metà si tiene?`, f(a) * fc < 0 ? ['Quella da $a$ a $c$', 'Quella da $c$ a $b$'] : ['Quella da $c$ a $b$', 'Quella da $a$ a $c$'], k + Math.round(b * 4), 'La radice sta dove il segno cambia.') : undefined,
       })
@@ -155,6 +156,7 @@ export const puntoFisso: Algorithm = {
   chapter: 10,
   important: true,
   blurb: 'Si dà a g il suo stesso risultato, ancora e ancora. Se la pendenza vicino al punto fisso è minore di 1 si arriva.',
+  consegna: 'Trova il punto fisso di $g$, cioè la $x$ con $g(x) = x$, partendo da $x_0$.',
   pseudo: [
     'def punto_fisso(g, x, tol, massimo):',
     '    for k in range(massimo):',
@@ -204,8 +206,8 @@ export const puntoFisso: Algorithm = {
     const frames: Frame[] = [{ view: scena(0, false), line: 1, msg: `La curva è $g(x) = ${s.tex}$, la linea tratteggiata è $y = x$. Dove si incontrano c’è il punto fisso. Si parte da $x_0 = ${cifra(xs[0])}$.`, vars: { x: cifra(xs[0]) } }]
     for (let k = 0; k < xs.length - 1; k++) {
       frames[frames.length - 1].ask = k < 2 && Math.abs(xs[k + 1]) < 60 ? quanto(`Quanto vale $x_{${k + 1}} = g(${cifra(xs[k])})$? Due decimali bastano${id === 'cos' ? ', con la calcolatrice in radianti' : ''}.`, xs[k + 1], `Si mette $${cifra(xs[k])}$ al posto di $x$ in $${s.tex}$.`, 0.0101) : frames[frames.length - 1].ask
-      frames.push({ view: scena(k, true), line: 3, msg: `In verticale fino alla curva, $x_{${k + 1}} = g(${cifra(xs[k])}) = ${cifra(xs[k + 1])}$.`, vars: { x: cifra(xs[k]), nuovo: cifra(xs[k + 1]), k } })
-      frames.push({ view: scena(k + 1, false), line: 6, msg: `In orizzontale fino alla bisettrice. Il risultato diventa il nuovo punto di partenza.`, vars: { x: cifra(xs[k + 1]), k } })
+      frames.push({ view: scena(k, true), line: 3, msg: `Ci si muove in verticale fino alla curva e si legge $x_{${k + 1}} = g(${cifra(xs[k])}) = ${cifra(xs[k + 1])}$.`, vars: { x: cifra(xs[k]), nuovo: cifra(xs[k + 1]), k } })
+      frames.push({ view: scena(k + 1, false), line: 6, msg: `Ci si muove in orizzontale fino alla retta $y = x$. Il risultato diventa il nuovo punto di partenza.`, vars: { x: cifra(xs[k + 1]), k } })
     }
     const d = s.d(s.p)
     const via = Math.abs(d) >= 1
@@ -246,6 +248,7 @@ export const newtonAlgo: Algorithm = {
   chapter: 10,
   important: true,
   blurb: 'Si segue la tangente fino all’asse e si ricomincia da lì. Vicino alla radice le cifre giuste raddoppiano a ogni passo.',
+  consegna: 'Trova uno zero di $f$, cioè un punto in cui $f$ vale 0, partendo da $x_0$.',
   pseudo: [
     'def newton(f, df, x, tol, massimo):',
     '    for k in range(massimo):',
@@ -356,6 +359,7 @@ export const gradienteAlgo: Algorithm = {
   chapter: 11,
   important: true,
   blurb: 'Si guarda da che parte la funzione sale di più e si fa un passo dalla parte opposta. Tutto sta nella lunghezza del passo.',
+  consegna: 'Avvicinati al minimo di $f$ partendo da $x_0$ e calcola i punti uno per volta.',
   pseudo: [
     'def gradiente(grad, x, alfa, tol, massimo):',
     '    for k in range(massimo):',
@@ -457,6 +461,7 @@ export const armijoAlgo: Algorithm = {
   name: 'Backtracking di Armijo',
   chapter: 11,
   blurb: 'Si prova un passo lungo. Se la discesa non è abbastanza decisa lo si dimezza, finché va bene.',
+  consegna: 'Trova un passo $\\alpha$ che faccia scendere abbastanza la funzione.',
   pseudo: [
     'def armijo(f, grad, x, p, alfa=1, rho=0.5, c1=0.25):',
     '    fx = f(x)',
@@ -542,6 +547,7 @@ export const euleroAlgo: Algorithm = {
   chapter: 12,
   important: true,
   blurb: 'Si legge la pendenza dove si è, si fa un passo dritto in quella direzione e si ricomincia.',
+  consegna: 'Calcola $y_1, y_2, \\dots$, cioè i valori della soluzione nei nodi.',
   pseudo: [
     'def eulero(f, t, y, h, N):',
     '    punti = [(t, y)]',
@@ -594,7 +600,7 @@ export const euleroAlgo: Algorithm = {
         vars: { t: cifra(t), y: cifra(v), m: cifra(m) },
         ask: k < 3 ? quanto(`Quanto vale $y_{${k + 1}}$?`, pts[k + 1][1], `$${cifra(v)} + ${cifra(h)} \\cdot ${m < 0 ? `(${cifra(m)})` : cifra(m)}$`, 0.0051) : undefined,
       })
-      frames.push({ view: pila(scena(k + 1, false), formula(`y_{${k + 1}} = ${cifra(v)} + ${cifra(h)} \\cdot ${m < 0 ? `(${cifra(m)})` : cifra(m)} = ${cifra(pts[k + 1][1])}`)), line: 5, msg: `$t_{${k + 1}} = ${cifra(pts[k + 1][0])}$ e $y_{${k + 1}} = ${cifra(pts[k + 1][1])}$. Il valore vero sarebbe $${cifra(s.y(pts[k + 1][0], Number(y0)))}$.`, vars: { t: cifra(pts[k + 1][0]), y: cifra(pts[k + 1][1]) } })
+      frames.push({ view: pila(scena(k + 1, false), formula(`y_{${k + 1}} = ${cifra(v)} + ${cifra(h)} \\cdot ${m < 0 ? `(${cifra(m)})` : cifra(m)} = ${cifra(pts[k + 1][1])}`)), line: 5, msg: `Il nuovo punto è $t_{${k + 1}} = ${cifra(pts[k + 1][0])}$ e $y_{${k + 1}} = ${cifra(pts[k + 1][1])}$. Il valore vero sarebbe $${cifra(s.y(pts[k + 1][0], Number(y0)))}$.`, vars: { t: cifra(pts[k + 1][0]), y: cifra(pts[k + 1][1]) } })
     }
     const err = Math.abs(pts[n][1] - s.y(T, Number(y0)))
     frames[frames.length - 1].ask = scegli('Se $h$ si dimezza, che cosa succede all’errore finale?', ['Circa si dimezza', 'Si divide circa per quattro', 'Non cambia'], n, 'Eulero ha ordine 1.')
@@ -628,6 +634,7 @@ export const euleroImplicitoAlgo: Algorithm = {
   name: 'Eulero implicito',
   chapter: 12,
   blurb: 'Si usa la pendenza del punto d’arrivo. Costa un’equazione da risolvere a ogni passo e in cambio non esplode mai.',
+  consegna: 'Calcola $y_1, y_2, \\dots$, cioè i valori della soluzione nei nodi, usando la pendenza del punto d’arrivo.',
   pseudo: [
     'def eulero_implicito(lam, y, h, N):',
     '    valori = [y]',
@@ -671,7 +678,7 @@ export const euleroImplicitoAlgo: Algorithm = {
       { view: pila(scena(0, false), formula(`y_{n+1} = y_n + h\\lambda\\,y_{n+1}`)), line: 1, msg: `$y' = ${l}\\,y$ con $y(0) = 1$ e $h = ${cifra(h)}$. Il valore nuovo compare da tutte e due le parti, quindi va ricavato.`, ask: scegli('Ricavando $y_{n+1}$ che cosa si ottiene?', ['$y_{n+1} = \\frac{y_n}{1 - h\\lambda}$', '$y_{n+1} = (1 + h\\lambda)\\,y_n$', '$y_{n+1} = \\frac{y_n}{1 + h\\lambda}$'], n, 'Si porta $h\\lambda y_{n+1}$ a sinistra e si raccoglie.') },
       { view: pila(scena(0, false), formula(`y_{n+1} = \\dfrac{y_n}{1 - h\\lambda} = \\dfrac{y_n}{1 - ${cifra(h)} \\cdot (${l})} = \\dfrac{y_n}{${cifra(den)}}`)), line: 4, msg: `Ogni passo divide per $${cifra(den)}$, che è più grande di 1 qualunque sia $h$. La soluzione può solo scendere.`, ask: quanto('Quanto vale $y_1$? Tre decimali bastano.', im[1][1], `$1 / ${cifra(den)}$`, 0.0011) },
     ]
-    for (let k = 1; k <= n; k++) frames.push({ view: scena(k, false), line: 4, msg: `$y_{${k}} = ${cifra(im[k][1], 6)}$, il valore vero è $${cifra(Math.exp(l * k * h), 6)}$.`, vars: { n: k, y: cifra(im[k][1], 6) } })
+    for (let k = 1; k <= n; k++) frames.push({ view: scena(k, false), line: 4, msg: `Si divide $y_{${k - 1}}$ per $${cifra(den)}$ e viene $y_{${k}} = ${cifra(im[k][1], 6)}$. Il valore vero è $${cifra(Math.exp(l * k * h), 6)}$.`, vars: { n: k, y: cifra(im[k][1], 6) } })
     frames[frames.length - 1].ask = scegli(`E Eulero esplicito con lo stesso passo? Moltiplica ogni volta per $1 + h\\lambda = ${cifra(amp)}$.`, Math.abs(amp) > 1 + 1e-9 ? ['Oscilla e cresce', 'Va a zero oscillando', 'Va a zero senza oscillare'] : Math.abs(amp) > 1 - 1e-9 ? ['Oscilla senza smorzarsi', 'Oscilla e cresce', 'Va a zero'] : amp < 0 ? ['Va a zero oscillando', 'Oscilla e cresce', 'Va a zero senza oscillare'] : ['Va a zero senza oscillare', 'Oscilla e cresce', 'Va a zero oscillando'], n, 'Il segno del fattore dice se si oscilla, il modulo dice se si cresce.')
     frames.push({ view: scena(n, true), line: 6, msg: Math.abs(amp) > 1 ? `Con lo stesso passo l’esplicito **esplode**, perché $|1 + h\\lambda| = ${cifra(Math.abs(amp))}$ è più grande di 1. Dovrebbe usare $h < ${cifra(2 / -l)}$.` : `Qui anche l’esplicito va bene, perché $h < 2/|\\lambda| = ${cifra(2 / -l)}$. Prova ad alzare $h$.` })
     return frames

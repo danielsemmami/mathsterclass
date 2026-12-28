@@ -131,6 +131,7 @@ export const treeTraversals: Algorithm = {
   chapter: 5,
   important: true,
   blurb: 'Quattro modi di passeggiare su un albero passando da ogni nodo una volta sola. Pre-ordine, in-ordine, post-ordine e per livelli. Prova a prevedere quale sarà il prossimo.',
+  consegna: 'Visita l’albero nell’ordine scelto e trova ogni volta il nodo successivo.',
   pseudo: (inp) => visitPseudo[inp.kind] ?? visitPseudo.pre,
   fields: [
     { key: 'kind', label: 'Visita', type: 'select', options: [
@@ -231,6 +232,7 @@ export const bstInsert: Algorithm = {
   chapter: 5,
   important: true,
   blurb: 'La nuova chiave scende dalla radice, a sinistra se è più piccola e a destra se è più grande, finché trova un posto vuoto. Costa O(h).',
+  consegna: 'Inserisci le chiavi una per volta e trova sotto quale nodo finisce ognuna.',
   pseudo: [
     'function Insert(Bst T, Key k, Data d) → Node',
     '  node = Node(k, d), prev = Nil, curr = T.root',
@@ -307,6 +309,7 @@ export const bstSearch: Algorithm = {
   name: 'Cercare in un BST, con minimo, massimo e predecessore',
   chapter: 5,
   blurb: 'A ogni nodo un confronto dice da che parte andare. Per il minimo si scende sempre a sinistra, per il massimo sempre a destra.',
+  consegna: 'Cerca una chiave nell’albero e trova i nodi che si attraversano. Poi trova minimo, massimo e predecessore.',
   pseudo: [
     'function Search(Bst T, Key k) → Node',
     '  tmp = T.root',
@@ -402,6 +405,7 @@ export const bstDelete: Algorithm = {
   chapter: 5,
   important: true,
   blurb: 'Togliere un nodo è facile se è una foglia o ha un solo figlio. Se ne ha due, prima si scambia con il predecessore.',
+  consegna: 'Cancella le chiavi dall’albero e riconosci ogni volta quale caso si applica.',
   pseudo: [
     'function delete(BST T, Key k) → Node',
     '  v = search(T, k)',
@@ -586,6 +590,7 @@ export const avlTree: Algorithm = {
   chapter: 6,
   important: true,
   blurb: 'Alberi di ricerca che si raddrizzano da soli. Dopo ogni inserimento o cancellazione le rotazioni riportano |β| ≤ 1.',
+  consegna: 'Inserisci le chiavi una per volta e, quando un nodo si sbilancia, riconosci il caso.',
   pseudo: [
     'function Insert(AVLTree T, Key k, Data d) → Node',
     '  v = BSTInsert(T, k, d)',

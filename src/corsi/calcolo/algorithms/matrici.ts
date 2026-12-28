@@ -12,6 +12,7 @@ export const prodotto: Algorithm = {
   name: 'Il prodotto A @ B',
   chapter: 2,
   blurb: 'Una riga di A incontra una colonna di B. Si moltiplica casella per casella e si somma.',
+  consegna: 'Calcola la matrice $C = AB$, una casella per volta.',
   pseudo: [
     'def prodotto(A, B):',
     '    m, n = A.shape',
@@ -48,7 +49,7 @@ export const prodotto: Algorithm = {
         frames.push({
           view: quadro(suRiga(i, n, 'active'), suColonna(j, n, 'compare'), { [`${i},${j}`]: 'frontier' }, conto),
           line: 7,
-          msg: `Riga ${i + 1} di $A$ e colonna ${j + 1} di $B$.`,
+          msg: `Si moltiplicano i numeri della riga ${i + 1} di $A$ per quelli della colonna ${j + 1} di $B$, uno per uno, e si sommano.`,
           vars: { i, j },
           ask: i === j || (i === 0 && j === 1) ? quanto(`Quanto vale $c_{${i + 1}${j + 1}}$?`, v, 'Si moltiplicano le caselle nella stessa posizione e si sommano i tre prodotti.') : undefined,
         })
@@ -80,6 +81,7 @@ export const norme: Algorithm = {
   chapter: 4,
   important: true,
   blurb: 'Colonne per la norma 1, righe per la norma infinito, tutti i quadrati per Frobenius, un autovalore per la norma 2.',
+  consegna: 'Calcola la norma 1, la norma infinito, la norma di Frobenius e la norma 2 della matrice $A$.',
   pseudo: [
     'def norme(A):',
     '    colonne = np.sum(np.abs(A), axis=0)',
@@ -164,6 +166,7 @@ export const autovalori: Algorithm = {
   chapter: 4,
   important: true,
   blurb: 'Traccia e determinante bastano. Da lì escono autovalori, raggio spettrale e segno della matrice.',
+  consegna: 'Trova gli autovalori della matrice e il raggio spettrale, partendo da traccia e determinante.',
   pseudo: [
     'def autovalori(A):',
     '    (a, b), (c, d) = A',
@@ -266,6 +269,7 @@ export const lu: Algorithm = {
   chapter: 5,
   important: true,
   blurb: 'L’eliminazione di Gauss che si ricorda i moltiplicatori. Con gli scambi di righe non si ferma mai.',
+  consegna: 'Trova $L$ e $U$ con $PA = LU$. $P$ ricorda gli scambi di righe.',
   pseudo: (d) => (d.piv === 'no' ? LU_SENZA : LU_CON),
   fields: [
     { key: 'A', label: 'La matrice $A$', type: 'matrice', righe: 3, colonne: 3, max: 50 },
@@ -383,6 +387,7 @@ export const choleskyAlgo: Algorithm = {
   chapter: 5,
   important: true,
   blurb: 'Per le matrici simmetriche e definite positive ne basta una, L per la sua trasposta. Se si inceppa, la matrice non era definita positiva.',
+  consegna: 'Trova $L$ triangolare inferiore con $A = LL^T$, una colonna per volta.',
   pseudo: [
     'def cholesky(A):',
     '    n = len(A)',
@@ -439,7 +444,7 @@ export const choleskyAlgo: Algorithm = {
         const sopra = `${fr(a[i][j])}${Array.from({ length: j }, (_, k) => ` - ${tonda(v(i, k))} \\cdot ${tonda(v(j, k))}`).join('')}`
         L0[i][j] = x
         L[i][j] = x
-        frames.push({ view: quadro({ [`${i},${j}`]: 'active', [`${j},${i}`]: 'active' }, { [`${i},${j}`]: 'done', [`${j},${j}`]: 'pivot' }, `\\ell_{${i + 1}${j + 1}} = \\dfrac{${sopra}}{${radice(d)}} = ${fr(x)}`), line: 11, msg: j ? `Si toglie il prodotto fra le righe ${i + 1} e ${j + 1} di $L$, poi si divide per $\\ell_{${j + 1}${j + 1}}$.` : `$a_{${i + 1}1}$ diviso $\\ell_{11}$.`, vars: { i, j } })
+        frames.push({ view: quadro({ [`${i},${j}`]: 'active', [`${j},${i}`]: 'active' }, { [`${i},${j}`]: 'done', [`${j},${j}`]: 'pivot' }, `\\ell_{${i + 1}${j + 1}} = \\dfrac{${sopra}}{${radice(d)}} = ${fr(x)}`), line: 11, msg: j ? `Si toglie il prodotto fra le righe ${i + 1} e ${j + 1} di $L$, poi si divide per $\\ell_{${j + 1}${j + 1}}$.` : `Si divide $a_{${i + 1}1}$ per $\\ell_{11}$.`, vars: { i, j } })
       }
     }
     frames.push({ view: fila(griglia(L, 'L', Object.fromEntries([0, 1, 2].flatMap((i) => Array.from({ length: i + 1 }, (_, j) => [`${i},${j}`, 'path' as Tone])))), griglia(tr(L0).map((r) => r.map((x) => (Math.abs(x) < 1e-12 ? 0 : x))), 'Lᵀ')), line: 12, msg: 'Fatto, $A = LL^T$. Se si arriva in fondo $A$ è definita positiva, e il determinante è il quadrato del prodotto della diagonale di $L$.' })
@@ -469,6 +474,7 @@ function sostituzione(verso: 'avanti' | 'indietro'): Algorithm {
     chapter: 7,
     important: !giu,
     blurb: giu ? 'Con una matrice triangolare inferiore si parte dalla prima riga, che ha una sola incognita, e si scende.' : 'Con una matrice triangolare superiore si parte dall’ultima riga e si risale.',
+    consegna: giu ? 'Risolvi $Ly = b$, cioè trova i numeri $y_1$, $y_2$ e $y_3$ uno per volta.' : 'Risolvi $Ux = y$, cioè trova i numeri $x_1$, $x_2$ e $x_3$ uno per volta.',
     pseudo: giu
       ? ['def avanti(L, b):', '    n = len(b)', '    y = np.zeros(n)', '    for i in range(n):', '        s = np.sum(L[i, :i] * y[:i])', '        y[i] = (b[i] - s) / L[i, i]', '    return y']
       : ['def indietro(U, y):', '    n = len(y)', '    x = np.zeros(n)', '    for i in range(n - 1, -1, -1):', '        s = np.sum(U[i, i + 1:] * x[i + 1:])', '        x[i] = (y[i] - s) / U[i, i]', '    return x'],
@@ -559,6 +565,7 @@ export const svdMano: Algorithm = {
   chapter: 6,
   important: true,
   blurb: 'Si costruisce AᵀA, si trovano i suoi autovalori e se ne fa la radice. Poi U arriva quasi gratis.',
+  consegna: 'Trova i valori singolari di $A$, partendo da $A^TA$.',
   pseudo: [
     'def svd_a_mano(A):',
     '    C = A.T @ A',
@@ -620,6 +627,7 @@ export const normali: Algorithm = {
   chapter: 8,
   important: true,
   blurb: 'Quando le equazioni sono più delle incognite si cerca la x che sbaglia di meno. Basta un sistema quadrato.',
+  consegna: 'Trova la $x$ che rende più piccolo possibile $\\|Ax - b\\|_2$, risolvendo $A^TA\\,x = A^Tb$.',
   pseudo: [
     'def minimi_quadrati(A, b):',
     '    C = A.T @ A',

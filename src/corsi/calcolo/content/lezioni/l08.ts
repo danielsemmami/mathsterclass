@@ -17,9 +17,9 @@ Le prime due danno $x_1 = 1$ e $x_2 = 1$, ma allora la terza direbbe $3 = 2$. Ne
           ['a', 'b - Ax', r`Il **residuo** $r$, un vettore con un numero per ogni equazione. Dice quanto manca per soddisfarla.`],
           ['b', 'r_i(x)^2', r`Il quadrato dell’errore sulla singola equazione. $\arg\min$ indica la $x$ che rende minima la somma.`],
         ]),
-        ex('Quale retta sbaglia di meno', r`Si confrontano due scelte sui tre punti di prima.`, [
-          [r`x = (1, 1)^T \;\Rightarrow\; r = (0,\ 0,\ -1)^T, \quad\br 0 + 0 + 1 = 1`, r`Passa per due punti e sbaglia tutto sul terzo.`],
-          [r`x = \left(\tfrac76, \tfrac12\right)^T \;\Rightarrow\; r = \left(-\tfrac16,\ \tfrac13,\ -\tfrac16\right)^T, \quad\br \tfrac1{36} + \tfrac4{36} + \tfrac1{36} = \tfrac16`, r`Non passa per nessun punto e la somma dei quadrati è sei volte più piccola. È la migliore possibile.`],
+        ex('Quale retta sbaglia di meno', r`I punti sono $(0, 1)$, $(1, 2)$ e $(2, 2)$. Le due rette da provare hanno $x = (1, 1)^T$ e $x = \left(\tfrac76, \tfrac12\right)^T$.`, r`Calcola la somma dei quadrati dei residui per tutte e due e scegli la retta che sbaglia di meno.`, [
+          [r`Prendi $x = (1, 1)^T$. Per ogni punto calcola l’altezza misurata meno quella della retta, cioè $r = b - Ax$. Poi eleva al quadrato e somma.`, r`x = (1, 1)^T \;\Rightarrow\; r = (0,\ 0,\ -1)^T, \quad\br 0 + 0 + 1 = 1`, r`Passa per due punti e sbaglia tutto sul terzo.`],
+          [r`Rifai il conto con $x = \left(\tfrac76, \tfrac12\right)^T$ e confronta le due somme.`, r`x = \left(\tfrac76, \tfrac12\right)^T \;\Rightarrow\; r = \left(-\tfrac16,\ \tfrac13,\ -\tfrac16\right)^T, \quad\br \tfrac1{36} + \tfrac4{36} + \tfrac1{36} = \tfrac16`, r`Non passa per nessun punto e la somma dei quadrati è sei volte più piccola. È la migliore possibile.`],
         ]),
         w('quadrati-residui'),
         p(r`I quadrati impediscono agli errori di segno opposto di cancellarsi, puniscono di più gli errori grandi e portano a un sistema lineare. Il prezzo è che un dato anomalo pesa tantissimo. Anche $\sum|r_i|$ sarebbe sensata, ma il valore assoluto non ha derivata in zero e non porta a un sistema lineare.`),
@@ -42,10 +42,10 @@ Le prime due danno $x_1 = 1$ e $x_2 = 1$, ma allora la terza direbbe $3 = 2$. Ne
       blocks: [
         p(r`Quando $x$ varia, $Ax$ descrive l’immagine di $A$, cioè tutte le combinazioni delle sue colonne. Il vettore $b$ di solito sta fuori. Il punto dell’immagine più vicino a $b$ si trova scendendo in verticale, e si chiama **proiezione ortogonale**. Lì il residuo è perpendicolare all’immagine.`),
         w('proiezione'),
-        ex('Dal residuo perpendicolare alle equazioni normali', r`Il residuo è $r = b - Ax$. Deve essere perpendicolare a ogni colonna di $A$.`, [
-          [r`c_1^Tr = 0, \quad c_2^Tr = 0, \quad \dots, \quad c_n^Tr = 0`, r`Perpendicolare vuol dire prodotto scalare zero. Le $c_j$ sono le colonne di $A$.`],
-          [r`A^T(b - Ax) = 0`, r`Sono le stesse $n$ equazioni scritte insieme, perché le righe di $A^T$ sono le colonne di $A$.`],
-          [r`A^TA\,x = A^Tb`, r`Si porta $A^TAx$ dall’altra parte. Questo sistema si chiama **equazioni normali**.`],
+        ex('Dal residuo perpendicolare alle equazioni normali', r`Il residuo è $r = b - Ax$. Nella soluzione migliore è perpendicolare a ogni colonna di $A$. Le colonne sono $c_1, \dots, c_n$.`, r`Trasforma questa condizione in un sistema da cui si ricava $x$.`, [
+          [r`Scrivi che $r$ è perpendicolare a ogni colonna. Due vettori sono perpendicolari quando il prodotto scalare è zero.`, r`c_1^Tr = 0, \quad c_2^Tr = 0, \quad \dots, \quad c_n^Tr = 0`, r`Sono $n$ equazioni, una per colonna.`],
+          [r`Scrivi le $n$ equazioni tutte insieme con $A^T$.`, r`A^T(b - Ax) = 0`, r`Funziona perché le righe di $A^T$ sono le colonne di $A$.`],
+          [r`Togli la parentesi e porta $A^TAx$ dall’altra parte.`, r`A^TA\,x = A^Tb`, r`Questo sistema si chiama **equazioni normali**.`],
         ]),
         f(r`\ink{a}{A^TA}\,x = \ink{b}{A^Tb}`, [
           ['a', 'A^TA', r`Una matrice quadrata $n \times n$, piccola anche se i dati sono milioni. L’elemento $(i,j)$ è il prodotto scalare fra le colonne $i$ e $j$.`],
@@ -78,17 +78,17 @@ La scritta $x^* = (A^TA)^{-1}A^Tb$ dice la stessa cosa in una riga e vale solo s
 4. Risolvi il sistema $n \times n$.
 5. Calcola i residui e controlla che siano ortogonali a ogni colonna. È un controllo veloce e becca quasi tutti gli errori.`),
         w('equazioni-normali'),
-        ex('Quattro equazioni e due incognite', r`Le misure sono $1, 2, 2, 4$ ai tempi $0, 1, 2, 3$. Le colonne di $A$ sono $c_1 = (1,1,1,1)^T$ e $c_2 = (0,1,2,3)^T$, il termine noto è $b = (1,2,2,4)^T$.`, [
-          [r`A^TA = \begin{pmatrix} 4 & 6 \\ 6 & 14 \end{pmatrix} \qquad A^Tb = \begin{pmatrix} 9 \\ 18 \end{pmatrix}`, r`$4 = c_1^Tc_1$, $6 = c_1^Tc_2$, $14 = c_2^Tc_2$, $9 = c_1^Tb$ e $18 = c_2^Tb$.`],
-          [r`x_1 = \frac{9 - 6x_2}{4} \;\Rightarrow\; 13.5 + 5x_2 = 18 \br\Rightarrow\; x_2 = 0.9,\ x_1 = 0.9`, r`La retta è $0.9 + 0.9\,t$.`],
-          [r`Ax = (0.9,\ 1.8,\ 2.7,\ 3.6)^T`, r`I valori della retta ai quattro tempi.`],
-          [r`r = b - Ax = (0.1,\ 0.2,\ -0.7,\ 0.4)^T`, r`Misura meno retta, una per volta.`],
-          [r`0.1 + 0.2 - 0.7 + 0.4 = 0 \qquad 0 \cdot 0.1 + 0.2 - 1.4 + 1.2 = 0`, r`Il controllo con le due colonne.`],
+        ex('Quattro equazioni e due incognite', r`Ai tempi $0, 1, 2, 3$ si misurano i valori $1, 2, 2, 4$. Le colonne di $A$ sono $c_1 = (1,1,1,1)^T$ e $c_2 = (0,1,2,3)^T$, il termine noto è $b = (1,2,2,4)^T$.`, r`Trova la retta $x_1 + x_2t$ che passa più vicina alle misure, usando le equazioni normali. Poi calcola il residuo e controllalo.`, [
+          [r`Calcola $A^TA$ e $A^Tb$. Ogni numero è un prodotto scalare fra due colonne, oppure fra una colonna e $b$.`, r`A^TA = \begin{pmatrix} 4 & 6 \\ 6 & 14 \end{pmatrix} \qquad A^Tb = \begin{pmatrix} 9 \\ 18 \end{pmatrix}`, r`$4 = c_1^Tc_1$, $6 = c_1^Tc_2$, $14 = c_2^Tc_2$, $9 = c_1^Tb$ e $18 = c_2^Tb$.`],
+          [r`Risolvi $4x_1 + 6x_2 = 9$ e $6x_1 + 14x_2 = 18$. Ricava $x_1$ dalla prima equazione e mettilo nella seconda.`, r`x_1 = \frac{9 - 6x_2}{4} \;\Rightarrow\; 13.5 + 5x_2 = 18 \br\Rightarrow\; x_2 = 0.9,\ x_1 = 0.9`, r`La retta è $0.9 + 0.9\,t$.`],
+          [r`Calcola quanto vale la retta ai quattro tempi.`, r`Ax = (0.9,\ 1.8,\ 2.7,\ 3.6)^T`],
+          [r`Calcola il residuo, cioè misura meno retta, una per volta.`, r`r = b - Ax = (0.1,\ 0.2,\ -0.7,\ 0.4)^T`],
+          [r`Controlla che il residuo sia perpendicolare alle due colonne di $A$.`, r`0.1 + 0.2 - 0.7 + 0.4 = 0 \qquad 0 \cdot 0.1 + 0.2 - 1.4 + 1.2 = 0`, r`Tutti e due i prodotti scalari sono zero, quindi il conto è giusto.`],
         ]),
-        ex('Gli stessi numeri con Cholesky', r`Si fattorizza $A^TA = LL^T$ e si risolve in avanti e poi all’indietro.`, [
-          [r`L = \begin{pmatrix} 2 & 0 \\ 3 & \sqrt5 \end{pmatrix}`, r`$\sqrt4 = 2$, $6/2 = 3$ e $\sqrt{14 - 3^2} = \sqrt5$.`],
-          [r`Ly = A^Tb \;\Rightarrow\; y_1 = \tfrac92 = 4.5, \quad\br y_2 = \frac{18 - 3 \cdot 4.5}{\sqrt5} = \frac{4.5}{\sqrt5}`],
-          [r`L^Tx = y \;\Rightarrow\; x_2 = \frac{4.5}{5} = 0.9, \quad\br x_1 = \frac{4.5 - 3 \cdot 0.9}{2} = 0.9`],
+        ex('Gli stessi numeri con Cholesky', r`Le equazioni normali di prima hanno $A^TA = \begin{pmatrix} 4 & 6 \\ 6 & 14 \end{pmatrix}$ e $A^Tb = \begin{pmatrix} 9 \\ 18 \end{pmatrix}$.`, r`Risolvi $A^TA\,x = A^Tb$ con la fattorizzazione $A^TA = LL^T$.`, [
+          [r`Trova $L$, una colonna per volta come nel capitolo 5.`, r`L = \begin{pmatrix} 2 & 0 \\ 3 & \sqrt5 \end{pmatrix}`, r`$\sqrt4 = 2$, $6/2 = 3$ e $\sqrt{14 - 3^2} = \sqrt5$.`],
+          [r`Risolvi $Ly = A^Tb$ partendo dalla prima riga.`, r`Ly = A^Tb \;\Rightarrow\; y_1 = \tfrac92 = 4.5, \quad\br y_2 = \frac{18 - 3 \cdot 4.5}{\sqrt5} = \frac{4.5}{\sqrt5}`],
+          [r`Risolvi $L^Tx = y$ partendo dall’ultima riga.`, r`L^Tx = y \;\Rightarrow\; x_2 = \frac{4.5}{5} = 0.9, \quad\br x_1 = \frac{4.5 - 3 \cdot 0.9}{2} = 0.9`, r`Viene la stessa retta di prima.`],
         ]),
         q(r`$A = \begin{pmatrix} 1 & 1 \\ 1 & -1 \\ 1 & 0 \end{pmatrix}$ e $b = (3, 1, 2)^T$. La soluzione ai minimi quadrati è…`, [r`$(2, 1)^T$`, r`$(1, 2)^T$`, r`$(2, \tfrac12)^T$`], 0, r`$A^TA = \operatorname{diag}(3, 2)$ e $A^Tb = (6, 2)^T$, quindi $x = (2, 1)^T$. Le colonne sono ortogonali e il sistema si separa.`),
         p(r`Le equazioni normali hanno un difetto. I valori singolari di $A^TA$ sono i quadrati di quelli di $A$, quindi anche il numero di condizione si eleva al **quadrato**, $K_2(A^TA) = K_2(A)^2$. Se $K_2(A) = 10^8$ si arriva a $10^{16}$ e in doppia precisione si perde tutto.`),
@@ -98,18 +98,18 @@ La scritta $x^* = (A^TA)^{-1}A^Tb$ dice la stessa cosa in una riga e vale solo s
       title: 'La soluzione con la SVD',
       blocks: [
         p(r`Le equazioni normali si risolvono solo se le colonne sono indipendenti, ed elevano al quadrato il numero di condizione. La SVD non ha nessuno dei due problemi. L’idea è girare gli assi finché la matrice diventa diagonale. A quel punto ogni incognita sta per conto suo.`),
-        ex('Come nasce la formula, passo per passo', r`Si parte da $A = U\Sigma V^T$. Il rango è $r$, quindi solo $\sigma_1, \dots, \sigma_r$ sono diversi da zero.`, [
-          [r`\|Ax - b\|_2 = \|U^T(Ax - b)\|_2`, r`$U^T$ è ortogonale, cioè gira i vettori senza cambiarne la lunghezza (capitolo 4). Il minimo quindi non cambia.`],
-          [r`U^T(Ax - b) = \underbrace{U^TU}_{I}\Sigma V^Tx - U^Tb \br = \Sigma y - g`, r`Si danno due nomi, $y = V^Tx$ e $g = U^Tb$. Sono $x$ e $b$ visti con gli assi girati. Il numero $g_i$ è $u_i^Tb$.`],
-          [r`\Sigma y - g = (\sigma_1y_1 - g_1,\ \dots,\ \sigma_ry_r - g_r,\br {-g_{r+1}},\ \dots,\ -g_m)^T`, r`$\Sigma$ è diagonale, quindi nella riga $i$ c’è solo $y_i$. Dopo la riga $r$ i valori singolari sono zero e resta solo $-g_i$.`],
-          [r`\|Ax - b\|_2^2 = \sum_{i=1}^{r}(\sigma_iy_i - g_i)^2 \br + \sum_{i=r+1}^{m}g_i^2`, r`Il quadrato di una lunghezza è la somma dei quadrati delle componenti.`],
-          [r`y_i = \frac{g_i}{\sigma_i} = \frac{u_i^Tb}{\sigma_i} \qquad i = 1, \dots, r`, r`La seconda somma non contiene $y$ e non si può toccare. La prima è fatta di quadrati e il meglio che può fare è zero, scegliendo ogni $y_i$ così.`],
-          [r`x = Vy = \sum_{i=1}^{r}\frac{u_i^Tb}{\sigma_i}\,v_i`, r`Si torna indietro. Da $y = V^Tx$ segue $x = Vy$, che è la somma delle colonne $v_i$ moltiplicate per i numeri $y_i$. Le $y_i$ dopo la $r$ non compaiono, e qui sono messe a zero.`],
+        ex('Come nasce la formula, passo per passo', r`Si conosce la SVD $A = U\Sigma V^T$. Il rango è $r$, quindi solo $\sigma_1, \dots, \sigma_r$ sono diversi da zero.`, r`Trova la $x$ che rende più piccola possibile la lunghezza $\|Ax - b\|_2$.`, [
+          [r`Moltiplica il vettore $Ax - b$ per $U^T$ e chiediti se la sua lunghezza cambia.`, r`\|Ax - b\|_2 = \|U^T(Ax - b)\|_2`, r`$U^T$ è ortogonale, cioè gira i vettori senza cambiarne la lunghezza (capitolo 4). Il minimo quindi non cambia.`],
+          [r`Al posto di $A$ metti $U\Sigma V^T$ e semplifica $U^TU$. Per scrivere meno si danno due nomi, $y = V^Tx$ e $g = U^Tb$.`, r`U^T(Ax - b) = \underbrace{U^TU}_{I}\Sigma V^Tx - U^Tb \br = \Sigma y - g`, r`Sono $x$ e $b$ visti con gli assi girati. Il numero $g_i$ è $u_i^Tb$.`],
+          [r`Scrivi il vettore $\Sigma y - g$ una riga per volta.`, r`\Sigma y - g = (\sigma_1y_1 - g_1,\ \dots,\ \sigma_ry_r - g_r,\br {-g_{r+1}},\ \dots,\ -g_m)^T`, r`$\Sigma$ è diagonale, quindi nella riga $i$ c’è solo $y_i$. Dopo la riga $r$ i valori singolari sono zero e resta solo $-g_i$.`],
+          [r`Calcola la lunghezza al quadrato, cioè la somma dei quadrati delle righe.`, r`\|Ax - b\|_2^2 = \sum_{i=1}^{r}(\sigma_iy_i - g_i)^2 \br + \sum_{i=r+1}^{m}g_i^2`, r`Le $y_i$ stanno solo nella prima somma.`],
+          [r`Scegli le $y_i$ che rendono la somma più piccola possibile.`, r`y_i = \frac{g_i}{\sigma_i} = \frac{u_i^Tb}{\sigma_i} \qquad i = 1, \dots, r`, r`La seconda somma non si può cambiare. La prima è fatta di quadrati e il meglio che può fare è zero, scegliendo ogni $y_i$ così.`],
+          [r`Torna da $y$ a $x$. Siccome $y = V^Tx$ e $V$ è ortogonale, $x = Vy$.`, r`x = Vy = \sum_{i=1}^{r}\frac{u_i^Tb}{\sigma_i}\,v_i`, r`È la somma delle colonne $v_i$ moltiplicate per i numeri $y_i$. Le $y_i$ dopo la $r$ non compaiono nel conto, e qui sono messe a zero.`],
         ]),
-        ex('Con i numeri', r`$A = \begin{pmatrix} 3 & 0 \\ 0 & 2 \\ 0 & 0 \end{pmatrix}$ è già diagonale, quindi $U$ e $V$ sono identità. $b = (6, 4, 1)^T$.`, [
-          [r`\|Ax - b\|_2^2 = (3x_1 - 6)^2 + (2x_2 - 4)^2 + 1^2`, r`Due pezzi che si possono annullare e uno che resta.`],
-          [r`x_1 = \tfrac63 = 2 \qquad x_2 = \tfrac42 = 2`, r`Ogni volta $g_i$ diviso $\sigma_i$.`],
-          [r`\min_x \|Ax - b\|_2^2 = 1`, r`Quello che $A$ non può raggiungere, perché la terza riga è tutta zero.`],
+        ex('Con i numeri', r`La matrice $A = \begin{pmatrix} 3 & 0 \\ 0 & 2 \\ 0 & 0 \end{pmatrix}$ è già diagonale, quindi $U$ e $V$ sono identità, $\sigma_1 = 3$ e $\sigma_2 = 2$. Il termine noto è $b = (6, 4, 1)^T$.`, r`Trova la $x$ che rende minimo $\|Ax - b\|_2$ e quanto errore resta.`, [
+          [r`Scrivi $\|Ax - b\|_2^2$ come somma di tre quadrati, uno per riga.`, r`\|Ax - b\|_2^2 = (3x_1 - 6)^2 + (2x_2 - 4)^2 + 1^2`, r`Due pezzi che si possono annullare e uno che resta.`],
+          [r`Scegli $x_1$ e $x_2$ in modo da azzerare i primi due quadrati.`, r`x_1 = \tfrac63 = 2 \qquad x_2 = \tfrac42 = 2`, r`Ogni volta $g_i$ diviso $\sigma_i$.`],
+          [r`Guarda che cosa è rimasto.`, r`\min_x \|Ax - b\|_2^2 = 1`, r`È la parte che $A$ non può raggiungere, perché la terza riga è tutta zero.`],
         ]),
         thm('Tutte le soluzioni', r`Se $r = \operatorname{rg}(A)$, le soluzioni sono
 
@@ -129,10 +129,10 @@ e il minimo vale $\displaystyle\min_x\|Ax - b\|_2^2 = \sum_{i=r+1}^{m}(u_i^Tb)^2
 **Perché è uguale ad $A^+b$.** La pseudoinversa del capitolo 6 è $A^+ = V_r\Sigma_r^{-1}U_r^T$. Applicata a $b$ fa tre mosse. $U_r^Tb$ calcola i numeri $u_i^Tb$, poi $\Sigma_r^{-1}$ divide ognuno per $\sigma_i$, infine $V_r$ li usa per sommare i vettori $v_i$. È la stessa formula, letta un fattore alla volta.
 
 Se $\operatorname{rg}(A) = n$ non c’è niente di libero. $x^\dagger$ è l’unica soluzione ed è la stessa delle equazioni normali.`),
-        ex('La più corta fra infinite', r`Una sola equazione, $x_1 + x_2 = 2$. Qui $A = \begin{pmatrix} 1 & 1 \end{pmatrix}$, $b = 2$ e il rango è $1 < 2$.`, [
-          [r`(2, 0), \quad (0, 2), \quad (3, -1), \quad (1, 1), \quad \dots`, r`Le soluzioni sono infinite e tutte precise.`],
-          [r`\sigma_1 = \sqrt2 \qquad u_1 = 1 \qquad v_1 = \tfrac1{\sqrt2}(1, 1)^T`],
-          [r`x^\dagger = \frac{1 \cdot 2}{\sqrt2}\cdot\tfrac{1}{\sqrt2}(1, 1)^T = (1, 1)^T`, r`È lunga $\sqrt2$. Le altre sono più lunghe, per esempio $(2, 0)$ misura $2$.`],
+        ex('La più corta fra infinite', r`C’è una sola equazione, $x_1 + x_2 = 2$. Quindi $A = \begin{pmatrix} 1 & 1 \end{pmatrix}$, $b = 2$ e il rango è $1$, meno delle $2$ incognite.`, r`Fra tutte le soluzioni trova la più corta, $x^\dagger$.`, [
+          [r`Scrivi qualche coppia di numeri che dà $2$ e chiediti quante ce ne sono.`, r`(2, 0), \quad (0, 2), \quad (3, -1), \quad (1, 1), \quad \dots`, r`Le soluzioni sono infinite e tutte precise.`],
+          [r`Trova $\sigma_1$, $u_1$ e $v_1$. La matrice ha una riga sola, quindi $\sigma_1$ è la lunghezza di quella riga, $v_1$ è la riga divisa per la sua lunghezza e $u_1$ è $1$.`, r`\sigma_1 = \sqrt2 \qquad u_1 = 1 \qquad v_1 = \tfrac1{\sqrt2}(1, 1)^T`],
+          [r`Metti i tre numeri nella formula $x^\dagger = \dfrac{u_1^Tb}{\sigma_1}\,v_1$.`, r`x^\dagger = \frac{1 \cdot 2}{\sqrt2}\cdot\tfrac{1}{\sqrt2}(1, 1)^T = (1, 1)^T`, r`È lunga $\sqrt2$. Le altre sono più lunghe, per esempio $(2, 0)$ misura $2$.`],
         ]),
         w('norma-minima'),
         trap(r`La stessa formula con la somma fino a $n$ invece che fino al rango è l’alternativa sbagliata preferita quando $\operatorname{rg}(A) < n$. E in quel caso non esiste nemmeno $(A^TA)^{-1}$.`),

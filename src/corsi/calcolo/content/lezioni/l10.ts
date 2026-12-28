@@ -44,21 +44,21 @@ export const l10: Lesson = {
         p(r`Si parte da un intervallo in cui $f$ cambia segno. Si guarda il punto medio, si tiene la metà in cui il segno cambia ancora e si ripete.`),
         w('bisezione'),
         algo('bisezione'),
-        ex('Da dove viene il numero di passi', r`Scegli una precisione $\delta$, per esempio $10^{-3}$. Vuoi sapere dopo quanti passi l’errore è più piccolo di $\delta$.`, [
-          [r`b - a, \quad \frac{b-a}{2}, \quad \frac{b-a}{4}, \quad \dots, \quad \frac{b-a}{2^k}`, r`La lunghezza dell’intervallo. Ogni passo la dimezza.`],
-          [r`|c_k - x^*| \le \frac{b-a}{2^k}`, r`Lo zero $x^*$ sta dentro l’intervallo insieme al punto $c_k$, quindi la loro distanza non supera la lunghezza.`],
-          [r`\frac{b-a}{2^k} < \delta`, r`Si chiede che questa lunghezza sia più piccola della precisione voluta. Così lo è anche l’errore.`],
-          [r`2^k > \frac{b-a}{\delta}`, r`Si moltiplica per $2^k$ e si divide per $\delta$. Sono positivi e il verso non cambia.`],
-          [r`k > \log_2\frac{b-a}{\delta}`, r`Il logaritmo in base 2 dice a che esponente si deve elevare 2 per ottenere quel numero. Si prende il primo intero che va bene.`],
+        ex('Da dove viene il numero di passi', r`Si parte dall’intervallo $[a, b]$. Dopo $k$ passi il punto trovato è $c_k$ e lo zero vero è $x^*$. Vuoi un errore più piccolo di una precisione $\delta$, per esempio $10^{-3}$.`, r`Trova quanti passi $k$ bastano.`, [
+          [r`Scrivi quanto è lungo l’intervallo all’inizio e dopo ogni passo.`, r`b - a, \quad \frac{b-a}{2}, \quad \frac{b-a}{4}, \quad \dots, \quad \frac{b-a}{2^k}`, r`Ogni passo lo dimezza.`],
+          [r`Confronta l’errore $|c_k - x^*|$ con la lunghezza dell’intervallo.`, r`|c_k - x^*| \le \frac{b-a}{2^k}`, r`$c_k$ e $x^*$ stanno tutti e due nell’intervallo, quindi la loro distanza non supera la lunghezza.`],
+          [r`Chiedi che la lunghezza sia più piccola di $\delta$.`, r`\frac{b-a}{2^k} < \delta`, r`Così lo è anche l’errore.`],
+          [r`Isola $2^k$. Moltiplica per $2^k$ e dividi per $\delta$.`, r`2^k > \frac{b-a}{\delta}`, r`Sono numeri positivi e il verso non cambia.`],
+          [r`Ricava $k$ con il logaritmo in base 2.`, r`k > \log_2\frac{b-a}{\delta}`, r`Il logaritmo dice a che esponente si deve elevare 2 per ottenere quel numero. Si prende il primo intero che va bene.`],
         ]),
         f(r`|c_k - x^*| \;\le\; \frac{\ink{a}{b - a}}{\ink{b}{2^k}} \;<\; \ink{c}{\delta} \qquad\text{se}\qquad k > \log_2\frac{b - a}{\delta}`, [
           ['a', 'b - a', r`L’ampiezza dell’intervallo di partenza.`],
           ['b', '2^k', r`Ogni passo dimezza, quindi dopo $k$ passi si divide per $2^k$.`],
           ['c', r`\delta`, r`La precisione che vuoi garantire.`],
         ]),
-        ex('Quanti passi servono', r`$f(x) = x^2 - 4$ su $[0, 3.5]$ con errore minore di $10^{-4}$.`, [
-          [r`2^k > \frac{3.5}{10^{-4}} = 35\,000`],
-          [r`2^{15} = 32\,768 < 35\,000 < 65\,536 = 2^{16} \br\Rightarrow\; k = 16`, r`Senza calcolatrice bastano le potenze di 2. Ricorda $2^{10} = 1024 \approx 10^3$ e $2^{20} \approx 10^6$.`],
+        ex('Quanti passi servono', r`Si cerca lo zero di $f(x) = x^2 - 4$ con la bisezione, partendo da $[0, 3.5]$.`, r`Trova quanti passi servono per un errore minore di $10^{-4}$.`, [
+          [r`Metti i numeri in $2^k > \dfrac{b - a}{\delta}$.`, r`2^k > \frac{3.5}{10^{-4}} = 35\,000`],
+          [r`Cerca la prima potenza di 2 che supera quel numero.`, r`2^{15} = 32\,768 < 35\,000 < 65\,536 = 2^{16} \br\Rightarrow\; k = 16`, r`Senza calcolatrice bastano le potenze di 2. Ricorda $2^{10} = 1024 \approx 10^3$ e $2^{20} \approx 10^6$.`],
         ]),
         trap(r`Alcuni testi contano a partire da zero e scrivono $(b-a)/2^{k+1}$. Le chiavi dei quiz non sono coerenti fra loro. Calcola tutti e due i valori. Se fra le alternative c’è $(b-a)/2^k$ scegli quello, se c’è solo l’altro scegli l’altro, se non c’è nessuno dei due la risposta è *nessuna delle altre*.`),
         q(r`Quante iterazioni servono su $[0, 2]$ per avere errore minore di $10^{-3}$, con la stima $(b-a)/2^k$?`, ['10', '1000', '11'], 2, r`Serve $2^k > 2000$. $2^{10} = 1024$ non basta, $2^{11} = 2048$ sì.`),
@@ -94,17 +94,17 @@ La derivata è il numero per cui si moltiplica l’errore a ogni passo. Se $|g'(
 
 Se $g'(x^*)$ è fra 0 e 1 ci si avvicina a **scala**, sempre dallo stesso lato. Se è fra $-1$ e 0 si gira a **spirale**, una volta di qua e una di là. Se $|g'(x^*)| > 1$ ci si allontana.`),
         trap(r`Con **una sola** delle due ipotesi il teorema non vale. $g(x) = x/2 + 3$ su $[0, 1]$ è una contrazione, ma il suo punto fisso è 6, fuori dall’intervallo. In un appello comparivano le due versioni incomplete e la risposta era *nessuna delle altre*.`),
-        ex('Il criterio applicato', r`$g(x) = \cos x$ su $[0, 1]$.`, [
-          [r`g([0, 1]) = [\cos 1, 1] \approx [0.54, 1] \subset [0, 1]`, r`Prima ipotesi.`],
-          [r`|g'(x)| = |\sin x| \le \sin 1 \approx 0.84 < 1`, r`Seconda ipotesi. Converge da qualunque $x_0 \in [0, 1]$.`],
+        ex('Il criterio applicato', r`La funzione è $g(x) = \cos x$ sull’intervallo $[0, 1]$.`, r`Controlla che il metodo del punto fisso converga da qualunque $x_0$ dell’intervallo.`, [
+          [r`Prima ipotesi. Controlla che i valori di $g$ restino dentro $[0, 1]$.`, r`g([0, 1]) = [\cos 1, 1] \approx [0.54, 1] \subset [0, 1]`, r`Fra $0$ e $1$ il coseno scende da $1$ a $\cos 1$. L’ipotesi vale.`],
+          [r`Seconda ipotesi. Controlla che $|g'(x)|$ resti sempre sotto un numero minore di 1.`, r`|g'(x)| = |\sin x| \le \sin 1 \approx 0.84 < 1`, r`Vale anche questa. Il metodo converge da qualunque $x_0 \in [0, 1]$.`],
         ]),
         q(r`Sia $x^*$ un punto fisso di $g$ con $g'(x^*) = -0.5$. Partendo vicino a $x^*$ gli iterati…`, [r`convergono, alternandosi a sinistra e a destra di $x^*$`, 'convergono, sempre dallo stesso lato', 'divergono'], 0, r`$|g'| < 1$ dà la convergenza, il segno negativo dà l’alternanza.`),
         p(r`La stessa equazione si può mettere nella forma $x = g(x)$ in tanti modi. Le formule sono diverse ma la **soluzione è la stessa**, perché da ognuna, rifacendo i passaggi al contrario, si torna all’equazione di partenza. Quello che cambia è $g'(x^*)$, cioè la velocità.`),
-        ex('Quattro modi di scrivere $x^3 + 4x^2 - 10 = 0$', r`Fra $1$ e $2$ c’è una sola soluzione, $x^* \approx 1.36523$. Si parte sempre da $x_0 = 1.5$.`, [
-          [r`x = x - x^3 - 4x^2 + 10 \qquad g'(x^*) \approx -15.5`, r`Si toglie da $x$ una quantità che nella soluzione vale zero. L’errore si moltiplica per 15 a ogni passo e il metodo **diverge**.`],
-          [r`4x^2 = 10 - x^3 \;\Rightarrow\; x = \tfrac12\sqrt{10 - x^3} \qquad g'(x^*) \approx -0.51`, r`Si ricava $x$ dal termine $4x^2$. L’errore si dimezza ogni volta e ci vogliono circa 40 passi.`],
-          [r`x^2(x + 4) = 10 \;\Rightarrow\; x = \sqrt{\frac{10}{x + 4}} \qquad g'(x^*) \approx -0.13`, r`Si raccoglie $x^2$. L’errore diventa circa un ottavo e bastano 14 passi.`],
-          [r`x = x - \frac{x^3 + 4x^2 - 10}{3x^2 + 8x} \qquad g'(x^*) = 0`, r`Sotto c’è la derivata di quello che sta sopra. È il metodo di Newton della prossima sezione e di passi ne fa 5.`],
+        ex('Quattro modi di scrivere $x^3 + 4x^2 - 10 = 0$', r`Fra $1$ e $2$ c’è una sola soluzione, $x^* \approx 1.36523$. Si parte sempre da $x_0 = 1.5$.`, r`Scrivi l’equazione nella forma $x = g(x)$ in quattro modi. Per ognuno guarda $|g'(x^*)|$ e trova quale converge più in fretta.`, [
+          [r`Primo modo. Togli da $x$ tutto il polinomio. Nella soluzione vale zero, quindi non cambia niente.`, r`x = x - x^3 - 4x^2 + 10 \qquad g'(x^*) \approx -15.5`, r`L’errore si moltiplica per 15 a ogni passo e il metodo **diverge**.`],
+          [r`Secondo modo. Lascia $4x^2$ da solo e ricava $x$ con la radice.`, r`4x^2 = 10 - x^3 \;\Rightarrow\; x = \tfrac12\sqrt{10 - x^3} \qquad g'(x^*) \approx -0.51`, r`L’errore si dimezza ogni volta e ci vogliono circa 40 passi.`],
+          [r`Terzo modo. Raccogli $x^2$, dividi per $x + 4$ e ricava $x$ con la radice.`, r`x^2(x + 4) = 10 \;\Rightarrow\; x = \sqrt{\frac{10}{x + 4}} \qquad g'(x^*) \approx -0.13`, r`L’errore diventa circa un ottavo e bastano 14 passi.`],
+          [r`Quarto modo. Togli da $x$ il polinomio diviso per la sua derivata.`, r`x = x - \frac{x^3 + 4x^2 - 10}{3x^2 + 8x} \qquad g'(x^*) = 0`, r`Sotto c’è la derivata di quello che sta sopra. È il metodo di Newton della prossima sezione e di passi ne fa 5.`],
         ]),
       ],
     },
@@ -112,10 +112,10 @@ Se $g'(x^*)$ è fra 0 e 1 ci si avvicina a **scala**, sempre dallo stesso lato. 
       title: 'Il metodo di Newton',
       blocks: [
         p(r`Vicino a $x_k$ la funzione somiglia alla sua retta tangente. Lo zero della funzione è difficile da trovare, quello di una retta no. Allora si cerca dove la **tangente** taglia l’asse e si usa quel punto come nuovo tentativo.`),
-        ex('Da dove viene la formula', r`Sei in $x_k$ e conosci l’altezza $f(x_k)$ e la pendenza $f'(x_k)$.`, [
-          [r`y = f(x_k) + f'(x_k)\,(x - x_k)`, r`La retta che passa per il punto $(x_k, f(x_k))$ con quella pendenza. È la tangente.`],
-          [r`0 = f(x_k) + f'(x_k)\,(x - x_k)`, r`Taglia l’asse dove l’altezza $y$ è zero.`],
-          [r`x = x_k - \frac{f(x_k)}{f'(x_k)}`, r`Si ricava $x$. Per farlo si divide per $f'(x_k)$, che deve essere diverso da zero.`],
+        ex('Da dove viene la formula', r`Sei in $x_k$ e conosci l’altezza $f(x_k)$ e la pendenza $f'(x_k)$.`, r`Trova il punto in cui la tangente taglia l’asse $x$. Sarà il punto dopo, $x_{k+1}$.`, [
+          [r`Scrivi la retta che passa per $(x_k, f(x_k))$ con pendenza $f'(x_k)$.`, r`y = f(x_k) + f'(x_k)\,(x - x_k)`, r`È la tangente.`],
+          [r`Sull’asse $x$ l’altezza è zero. Metti $0$ al posto di $y$.`, r`0 = f(x_k) + f'(x_k)\,(x - x_k)`],
+          [r`Ricava $x$.`, r`x = x_k - \frac{f(x_k)}{f'(x_k)}`, r`Si divide per $f'(x_k)$, che deve essere diverso da zero.`],
         ]),
         f(r`x_{k+1} = x_k - \frac{\ink{a}{f(x_k)}}{\ink{b}{f'(x_k)}}`, [
           ['a', 'f(x_k)', r`A che altezza sei.`],
@@ -123,9 +123,9 @@ Se $g'(x^*)$ è fra 0 e 1 ci si avvicina a **scala**, sempre dallo stesso lato. 
         ]),
         w('newton'),
         algo('newton'),
-        ex('Due passi a mano', r`$f(x) = x^2 - 2$, $f'(x) = 2x$, $x_0 = 2$.`, [
-          [r`x_1 = 2 - \frac{4 - 2}{4} = 1.5`],
-          [r`x_2 = 1.5 - \frac{2.25 - 2}{3} = 1.41\overline6`, r`Errori $0.086$, poi $0.0025$, poi $0.000002$. Ogni volta circa il quadrato del precedente.`],
+        ex('Due passi a mano', r`La funzione è $f(x) = x^2 - 2$, con derivata $f'(x) = 2x$. Si parte da $x_0 = 2$ e lo zero vero è $\sqrt2 \approx 1.41421$.`, r`Calcola $x_1$ e $x_2$ con il metodo di Newton.`, [
+          [r`Metti $x_0 = 2$ nella formula $x_1 = x_0 - \dfrac{f(x_0)}{f'(x_0)}$.`, r`x_1 = 2 - \frac{4 - 2}{4} = 1.5`],
+          [r`Rifai lo stesso conto partendo da $x_1 = 1.5$.`, r`x_2 = 1.5 - \frac{2.25 - 2}{3} = 1.41\overline6`, r`L’errore è $0.086$ dopo un passo, $0.0025$ dopo due e $0.000002$ dopo tre. Ogni volta è circa il quadrato del precedente.`],
         ]),
         thm('Convergenza locale', r`Se $x^*$ è uno zero **semplice**, cioè $f'(x^*) \ne 0$, e $f$ ha derivata seconda continua vicino a $x^*$, partendo **abbastanza vicino** Newton converge con ordine almeno **2**.`, [
           r`Newton è un punto fisso con $g(x) = x - \dfrac{f(x)}{f'(x)}$. Derivando, $g'(x) = \dfrac{f(x)\,f''(x)}{f'(x)^2}$.`,

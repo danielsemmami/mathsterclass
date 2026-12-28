@@ -31,9 +31,9 @@ Sono i casi pessimi. In un array non ordinato e in una lista, aggiungere in fond
 | Doppia | ~next~, ~prev~ | rimozione di un nodo noto in $O(1)$, si scorre nei due versi |
 | Circolare | l’ultimo punta al primo | si può ripartire da qualunque nodo |
 | Con testa e coda | ~head~, ~tail~ | aggiunta in fondo in $O(1)$ |`),
-        ex('Togliere un nodo da una lista doppia', r`Hai già il puntatore a $x$, che non è né il primo né l’ultimo.`, [
-          [r`x.\text{prev}.\text{next} \leftarrow x.\text{next}`, r`Il precedente salta $x$.`],
-          [r`x.\text{next}.\text{prev} \leftarrow x.\text{prev}`, r`Il successivo salta $x$ dall’altra parte.`],
+        ex('Togliere un nodo da una lista doppia', r`Hai già il puntatore al nodo $x$, che non è né il primo né l’ultimo. Ogni nodo conosce il precedente, ~prev~, e il successivo, ~next~.`, r`Scrivi gli assegnamenti che tolgono $x$ dalla lista.`, [
+          [r`Il nodo prima di $x$ adesso punta a $x$. Fallo puntare a quello dopo.`, r`x.\text{prev}.\text{next} \leftarrow x.\text{next}`, r`Leggendo la lista in avanti $x$ non c’è più.`],
+          [r`Fai lo stesso con il nodo dopo $x$, nell’altro verso.`, r`x.\text{next}.\text{prev} \leftarrow x.\text{prev}`, r`Adesso $x$ è sparito anche leggendo la lista all’indietro.`],
         ], r`Due assegnamenti, $O(1)$. In una lista semplice servirebbe prima cercare il precedente, $\Theta(n)$. Se $x$ è in testa o in coda c’è da aggiornare anche ~head~ o ~tail~.`),
         q(r`Vuoi ~append~ in $O(1)$ su una lista semplice. Che cosa ti serve?`, [r`Un puntatore ~prev~ in ogni nodo`, r`Un puntatore all’ultimo nodo`, r`Tenere la lista ordinata`, r`Non si può`], 1, r`Con ~tail~ attacchi il nuovo nodo e aggiorni ~tail~, in tutto due assegnamenti. **Rimuovere** in fondo invece resta $\Theta(n)$, perché serve il penultimo.`),
       ],

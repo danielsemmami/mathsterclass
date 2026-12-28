@@ -6,7 +6,7 @@ import { ArrowDown, ArrowRight, ArrowUp, BookOpen, Check, Delete, Eye, GripVerti
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { corso } from '../corsi/attivo'
 import type { Exercise, Generator } from '../exercises/types'
-import { ORDER_SEP, checkExercise, splitSeq } from '../exercises/types'
+import { ORDER_SEP, aMeta, checkExercise, splitSeq } from '../exercises/types'
 import { celebrate } from '../lib/bus'
 import { chInk, chOnInk, chVars, medio } from '../lib/palette'
 import { useProgress } from '../lib/progress'
@@ -249,6 +249,7 @@ export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onCha
         )}
 
         <div className={`mt-5 ${shake ? 'shake' : ''}`}>
+          {ex.kind === 'choice' && aMeta(ex.prompt) && <p className="mb-2.5 font-semibold">Completa la frase</p>}
           {ex.kind === 'choice' ? (
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2" role="radiogroup" aria-label="Risposte">
               {ex.options!.map((o, i) => {

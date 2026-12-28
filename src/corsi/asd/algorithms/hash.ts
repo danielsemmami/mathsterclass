@@ -48,6 +48,7 @@ export const hashTable: Algorithm = {
   chapter: 7,
   important: true,
   blurb: 'Ogni chiave dice da sola in quale casella andare. Guarda cosa succede quando due chiavi scelgono la stessa, con le liste o cercando un’altra casella libera.',
+  consegna: 'Inserisci le chiavi nella tabella e trova in quale slot finisce ognuna.',
   pseudo: (inp) =>
     inp.method === 'chain'
       ? ['function insert(HashTab T, Key k, Data d)', '  tmp = llsearch(T[h(k)], k)', '  if tmp ≠ NIL then', '    tmp.data = d', '  else', '    llinsert(T[h(k)], k, d)   ▷ in testa, O(1)', '  end if']

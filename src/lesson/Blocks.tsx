@@ -7,6 +7,7 @@ import { Md, inline } from '../components/Md'
 import { LinkDa } from '../components/Ritorna'
 import { M } from '../components/Tex'
 import { algoDi, corso } from '../corsi/attivo'
+import { aMeta } from '../exercises/types'
 import type { Block, InkKey } from './tipi'
 import { celebrate } from '../lib/bus'
 import { useProgress } from '../lib/progress'
@@ -103,35 +104,54 @@ function Theorem({ b }: { b: Extract<Block, { k: 'thm' }> }) {
   )
 }
 
-/* ----------------------------------------------------- esempio svolto */
+/* ----------------------------------------------------- esempio svolto
+   In alto la consegna, cioè i dati e che cosa si chiede. Sotto i passi, uno
+   per volta. Ogni passo dice che cosa fare e il risultato resta coperto.   */
 function Worked({ b }: { b: Extract<Block, { k: 'ex' }> }) {
-  const [n, setN] = useState(1)
-  const done = n >= b.steps.length
+  const [n, setN] = useState(0) // passi già scoperti
+  const tot = b.steps.length
   return (
     <section className="worked">
       <h3 className="font-display text-[1.25rem] font-semibold">{inline(b.title, '', false)}</h3>
-      <Txt t={b.ask} />
-      <ol className="mt-3 flex flex-col">
-        {b.steps.slice(0, n).map(([tex, note], i) => (
+      <div className="worked-consegna">
+        <h4 className="worked-etichetta">Consegna</h4>
+        {b.dati && <Txt t={b.dati} />}
+        <Txt t={b.chiede} className="worked-chiede" />
+      </div>
+      <h4 className="worked-etichetta mt-5">Prova tu</h4>
+      <ol aria-live="polite">
+        {b.steps.slice(0, n + 1).map(([fai, tex, nota], i) => (
           <motion.li key={i} initial={i ? { opacity: 0, y: -8 } : false} animate={{ opacity: 1, y: 0 }} className="worked-step">
-            <M block inizio className="!my-0">
-              {tex}
-            </M>
-            {note && <Txt t={note} className="worked-note" />}
+            <p className="worked-passo">
+              Passo {i + 1} di {tot}
+            </p>
+            <Txt t={fai} className="worked-fai" />
+            {i < n && (
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="worked-ris">
+                <M block inizio className="!my-0">
+                  {tex}
+                </M>
+                {nota && <Txt t={nota} className="worked-note" />}
+              </motion.div>
+            )}
           </motion.li>
         ))}
       </ol>
-      {!done ? (
-        <button className="btn btn-sm mt-4" onClick={() => setN(n + 1)}>
-          <ChevronDown size={15} /> Provaci, poi scopri il passaggio
-        </button>
-      ) : (
-        b.end && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-            <Txt t={b.end} className="mt-3" />
-          </motion.div>
-        )
+      {n === tot && b.end && (
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+          <Txt t={b.end} className="mt-3" />
+        </motion.div>
       )}
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <button className="btn btn-sm" onClick={() => setN(n === tot ? 0 : n + 1)}>
+          {n === tot ? <RotateCcw size={14} /> : <Eye size={15} />} {n === tot ? 'Richiudi e rifallo' : 'Mostra il risultato'}
+        </button>
+        {tot - n > 1 && (
+          <button className="tocco text-[14px] font-medium text-ink-soft underline decoration-rule decoration-2 underline-offset-4 hover:decoration-ink" onClick={() => setN(tot)}>
+            tutti i passi
+          </button>
+        )}
+      </div>
     </section>
   )
 }
@@ -161,6 +181,7 @@ function Check1({ b, chapter }: { b: Extract<Block, { k: 'q' }>; chapter: number
   return (
     <section ref={ref} className="my-8 border-y border-line py-5">
       <Txt t={b.q} className="!text-[1.15rem] font-medium" />
+      {aMeta(b.q) && <p className="mt-3 font-semibold">Completa la frase</p>}
       <div className="mt-3 flex flex-wrap gap-2.5">
         {b.opts.map((o, i) => {
           const bad = tried.includes(i)

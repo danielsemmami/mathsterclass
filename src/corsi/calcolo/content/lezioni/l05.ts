@@ -37,11 +37,11 @@ Per tornare da $U$ ad $A$ si fa il contrario, cioè si **aggiunge** tre volte la
 $$\begin{pmatrix} 1 & 0 \\ 3 & 1 \end{pmatrix}\begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 6 & 5 \end{pmatrix} = A$$
 
 Con una matrice più grande si fa lo stesso a ogni passo, e ogni moltiplicatore va in $L$ nel posto del numero che ha annullato.`),
-        ex('Un esempio completo', r`$A = \begin{pmatrix} 2 & 1 & 1 \\ 4 & -6 & 0 \\ -2 & 7 & 2 \end{pmatrix}$`, [
-          [r`\ell_{21} = \tfrac42 = 2, \quad R_2 - 2R_1 = (0, -8, -2)`],
-          [r`\ell_{31} = \tfrac{-2}{2} = -1, \quad R_3 + R_1 = (0, 8, 3)`, r`Togliere $-1$ volte una riga vuol dire sommarla.`],
-          [r`\ell_{32} = \tfrac{8}{-8} = -1, \quad R_3 + R_2 = (0, 0, 1)`, r`Qui il pivot è $-8$, quello della matrice **aggiornata**, non il $-6$ di partenza.`],
-          [r`L = \begin{pmatrix} 1 & 0 & 0 \\ 2 & 1 & 0 \\ -1 & -1 & 1 \end{pmatrix} \qquad U = \begin{pmatrix} 2 & 1 & 1 \\ 0 & -8 & -2 \\ 0 & 0 & 1 \end{pmatrix}`, r`Controllo sulla terza riga, $-1\cdot(2,1,1) - 1\cdot(0,-8,-2) + (0,0,1) = (-2, 7, 2)$.`],
+        ex('Un esempio completo', r`La matrice è $A = \begin{pmatrix} 2 & 1 & 1 \\ 4 & -6 & 0 \\ -2 & 7 & 2 \end{pmatrix}$.`, r`Trova $L$ e $U$ con $A = LU$, dove $L$ è triangolare inferiore con tutti 1 sulla diagonale e $U$ è triangolare superiore.`, [
+          [r`Azzera il $4$ della seconda riga. Il moltiplicatore è quel numero diviso il pivot $2$. Poi togli dalla seconda riga la prima, moltiplicata per il moltiplicatore.`, r`\ell_{21} = \tfrac42 = 2, \quad \br R_2 - 2R_1 = (0, -8, -2)`],
+          [r`Fai lo stesso con il $-2$ della terza riga.`, r`\ell_{31} = \tfrac{-2}{2} = -1, \quad \br R_3 + R_1 = (0, 8, 3)`, r`Togliere $-1$ volte una riga vuol dire sommarla.`],
+          [r`Passa alla seconda colonna e azzera l’$8$ rimasto nella terza riga. Il pivot adesso è il numero sulla diagonale della seconda riga.`, r`\ell_{32} = \tfrac{8}{-8} = -1, \quad \br R_3 + R_2 = (0, 0, 1)`, r`Qui il pivot è $-8$, quello della matrice **aggiornata**, non il $-6$ di partenza.`],
+          [r`Metti i tre moltiplicatori in $L$ e le righe che hai ottenuto in $U$.`, r`L = \begin{pmatrix} 1 & 0 & 0 \\ 2 & 1 & 0 \\ -1 & -1 & 1 \end{pmatrix} \qquad U = \begin{pmatrix} 2 & 1 & 1 \\ 0 & -8 & -2 \\ 0 & 0 & 1 \end{pmatrix}`, r`Controllo sulla terza riga, $-1\cdot(2,1,1) - 1\cdot(0,-8,-2) + (0,0,1) = (-2, 7, 2)$.`],
         ]),
         trap(r`Il segno dei moltiplicatori fa sbagliare molti. In $L$ va scritto quante volte hai **sottratto** la riga del pivot. Se hai sommato la riga una volta, in $L$ ci va $-1$.`),
         algo('lu'),
@@ -80,11 +80,12 @@ $$PA = LU$$
 
 con $L$ triangolare inferiore, tutti 1 sulla diagonale, e $U$ triangolare superiore. $PA$ è la matrice $A$ con le righe scambiate. Se $A$ è non singolare si arriva in fondo in $n - 1$ passi e $U$ è non singolare.`),
         p(r`La $P$ si ottiene applicando all’identità gli stessi scambi fatti su $A$. Se si scambiano due righe quando in $L$ c’è già qualcosa, si scambiano anche i moltiplicatori già scritti. Il costo resta $n^3/3$. Nella pratica il metodo è **stabile**, cioè gli arrotondamenti restano piccoli lungo tutto il conto. Senza pivoting in generale non lo è.`),
-        ex('Pivoting a mano', r`$A = \begin{pmatrix} 0 & 2 & 1 \\ 1 & -2 & -3 \\ 2 & 3 & 1 \end{pmatrix}$. Nella prima colonna il più grande è il 2 in basso.`, [
-          [r`PA = \begin{pmatrix} 2 & 3 & 1 \\ 1 & -2 & -3 \\ 0 & 2 & 1 \end{pmatrix}`, r`Si scambiano la prima e la terza riga.`],
-          [r`\ell_{21} = \tfrac12, \quad R_2 \to \left(0, -\tfrac72, -\tfrac72\right)`],
-          [r`\left|-\tfrac72\right| > |2|`, r`Nessuno scambio al secondo passo.`],
-          [r`\ell_{32} = \frac{2}{-7/2} = -\tfrac47, \quad R_3 \to (0, 0, -1)`],
+        ex('Pivoting a mano', r`La matrice è $A = \begin{pmatrix} 0 & 2 & 1 \\ 1 & -2 & -3 \\ 2 & 3 & 1 \end{pmatrix}$.`, r`Trova $L$ e $U$ con $PA = LU$ usando il pivoting, cioè portando ogni volta sulla diagonale il numero più grande in valore assoluto.`, [
+          [r`Cerca nella prima colonna il numero più grande in valore assoluto e porta la sua riga in cima.`, r`PA = \begin{pmatrix} 2 & 3 & 1 \\ 1 & -2 & -3 \\ 0 & 2 & 1 \end{pmatrix}`, r`È il 2 in basso. Si scambiano la prima e la terza riga.`],
+          [r`Azzera i numeri sotto il pivot della prima colonna.`, r`\ell_{21} = \tfrac12, \quad \br R_2 \to \left(0, -\tfrac72, -\tfrac72\right) \quad \br \ell_{31} = 0`, r`La terza riga comincia già con zero e non cambia.`],
+          [r`Passa alla seconda colonna. Confronta i due numeri dalla diagonale in giù e decidi se serve uno scambio.`, r`\left|-\tfrac72\right| > |2|`, r`Nessuno scambio al secondo passo.`],
+          [r`Azzera il $2$ rimasto sotto il pivot $-\tfrac72$.`, r`\ell_{32} = \frac{2}{-7/2} = -\tfrac47, \quad \br R_3 \to (0, 0, -1)`],
+          [r`Metti i moltiplicatori in $L$ e le righe ottenute in $U$.`, r`L = \begin{pmatrix} 1 & 0 & 0 \\ \tfrac12 & 1 & 0 \\ 0 & -\tfrac47 & 1 \end{pmatrix} \quad \br U = \begin{pmatrix} 2 & 3 & 1 \\ 0 & -\tfrac72 & -\tfrac72 \\ 0 & 0 & -1 \end{pmatrix}`, r`Moltiplicando $LU$ si ritrova $PA$.`],
         ]),
         py(`
 import scipy.linalg
@@ -115,10 +116,11 @@ Il costo è circa $n^3/6$, la metà della LU.`),
 
 Le formule fanno paura solo a vederle scritte in generale. A mano si scrive $LL^T$ con delle incognite e si confronta con $A$, un elemento alla volta.`),
         w('cholesky-mano'),
-        ex('Una 3 per 3', r`$A = \begin{pmatrix} 4 & 2 & 2 \\ 2 & 5 & 1 \\ 2 & 1 & 5 \end{pmatrix}$, colonna per colonna.`, [
-          [r`\ell_{11} = \sqrt4 = 2, \quad\br \ell_{21} = \tfrac22 = 1, \quad\br \ell_{31} = \tfrac22 = 1`],
-          [r`\ell_{22} = \sqrt{5 - 1^2} = 2, \quad\br \ell_{32} = \frac{1 - 1\cdot1}{2} = 0`],
-          [r`\ell_{33} = \sqrt{5 - 1^2 - 0^2} = 2`, r`Sotto radice c’è sempre l’elemento diagonale meno i quadrati già trovati sulla stessa riga.`],
+        ex('Una 3 per 3', r`La matrice $A = \begin{pmatrix} 4 & 2 & 2 \\ 2 & 5 & 1 \\ 2 & 1 & 5 \end{pmatrix}$ è simmetrica e definita positiva.`, r`Trova $L$ triangolare inferiore con $A = LL^T$, una colonna per volta.`, [
+          [r`Prima colonna. In cima va la radice di $a_{11}$. I numeri sotto sono quelli di $A$ divisi per quella radice.`, r`\ell_{11} = \sqrt4 = 2, \quad\br \ell_{21} = \tfrac22 = 1, \quad\br \ell_{31} = \tfrac22 = 1`],
+          [r`Seconda colonna. Togli da $a_{22}$ il quadrato di $\ell_{21}$ e fai la radice. Poi togli da $a_{32}$ il prodotto $\ell_{31}\ell_{21}$ e dividi per $\ell_{22}$.`, r`\ell_{22} = \sqrt{5 - 1^2} = 2, \quad\br \ell_{32} = \frac{1 - 1\cdot1}{2} = 0`],
+          [r`Terza colonna. Togli da $a_{33}$ i quadrati dei due numeri già trovati sulla terza riga e fai la radice.`, r`\ell_{33} = \sqrt{5 - 1^2 - 0^2} = 2`, r`Sotto radice c’è sempre l’elemento diagonale meno i quadrati già trovati sulla stessa riga.`],
+          [r`Metti insieme le tre colonne.`, r`L = \begin{pmatrix} 2 & 0 & 0 \\ 1 & 2 & 0 \\ 1 & 0 & 2 \end{pmatrix}`, r`Moltiplicando $LL^T$ si ritrova $A$.`],
         ]),
         p(r`Se sotto una radice compare un numero negativo o zero, la matrice non era definita positiva. Quindi Cholesky è anche un **test**, il più economico che ci sia per controllare la definitezza.`),
         algo('cholesky'),

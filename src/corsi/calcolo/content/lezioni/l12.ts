@@ -22,10 +22,10 @@ L’equazione $y' = -2y$ dice che $y$ cala tanto più in fretta quanto più è g
       title: 'Il metodo di Eulero esplicito',
       blocks: [
         p(r`Si divide $[t_0, T]$ in $N$ parti uguali di ampiezza $h = (T - t_0)/N$, con nodi $t_n = t_0 + nh$. In ogni nodo si calcola la pendenza e si va avanti dritti per un tratto $h$. Si scrive $y(t_n)$ il valore vero e $y_n$ quello calcolato.`),
-        ex('Da dove viene la formula', r`Conosci $y$ nel nodo $t_n$ e lo vuoi nel nodo dopo.`, [
-          [r`y'(t_n) \approx \frac{y(t_{n+1}) - y(t_n)}{h}`, r`La derivata è quanto è cambiata $y$ diviso il tempo passato, se il tempo è poco.`],
-          [r`y(t_{n+1}) \approx y(t_n) + h\,y'(t_n)`, r`Si moltiplica per $h$ e si porta $y(t_n)$ dall’altra parte.`],
-          [r`y_{n+1} = y_n + h\,f(t_n, y_n)`, r`L’equazione dice che $y'$ è $f(t, y)$. Al posto dei valori veri si mettono quelli calcolati.`],
+        ex('Da dove viene la formula', r`L’equazione è $y' = f(t, y)$. Conosci $y$ nel nodo $t_n$, e il nodo dopo è $t_{n+1} = t_n + h$.`, r`Trova una formula per calcolare $y$ nel nodo dopo.`, [
+          [r`Scrivi la derivata come un rapporto, cioè quanto cambia $y$ diviso il tempo passato $h$.`, r`y'(t_n) \approx \frac{y(t_{n+1}) - y(t_n)}{h}`, r`La derivata è quanto è cambiata $y$ diviso il tempo passato, se il tempo è poco.`],
+          [r`Moltiplica per $h$ e porta $y(t_n)$ dall’altra parte.`, r`y(t_{n+1}) \approx y(t_n) + h\,y'(t_n)`],
+          [r`L’equazione dice che $y'$ è $f(t, y)$. Metti $f$ al posto della derivata.`, r`y_{n+1} = y_n + h\,f(t_n, y_n)`, r`I valori veri non si conoscono, quindi si usano quelli calcolati, $y_n$ e $y_{n+1}$.`],
         ]),
         f(r`y_{n+1} = \ink{a}{y_n} + \ink{b}{h}\,\ink{c}{f(t_n, y_n)}`, [
           ['a', 'y_n', r`Dove sei arrivato.`],
@@ -34,10 +34,10 @@ L’equazione $y' = -2y$ dice che $y$ cala tanto più in fretta quanto più è g
         ]),
         w('eulero-passi'),
         algo('eulero'),
-        ex('Tre passi a mano', r`$y' = t - y$, $y(0) = 1$, $h = 0.5$.`, [
-          [r`y_1 = 1 + 0.5\,(0 - 1) = 0.5`, r`$t_0 = 0$ e $y_0 = 1$, pendenza $-1$.`],
-          [r`y_2 = 0.5 + 0.5\,(0.5 - 0.5) = 0.5`, r`$t_1 = 0.5$ e $y_1 = 0.5$, pendenza $0$.`],
-          [r`y_3 = 0.5 + 0.5\,(1 - 0.5) = 0.75`, r`$t_2 = 1$ e $y_2 = 0.5$, pendenza $0.5$.`],
+        ex('Tre passi a mano', r`L’equazione è $y' = t - y$ con $y(0) = 1$. Il passo è $h = 0.5$.`, r`Calcola $y_1$, $y_2$ e $y_3$ con Eulero esplicito, cioè $y_{n+1} = y_n + h\,(t_n - y_n)$.`, [
+          [r`Primo passo. Parti da $t_0 = 0$ e $y_0 = 1$.`, r`y_1 = 1 + 0.5\,(0 - 1) = 0.5`, r`La pendenza è $-1$.`],
+          [r`Secondo passo. Adesso $t_1 = 0.5$ e $y_1 = 0.5$.`, r`y_2 = 0.5 + 0.5\,(0.5 - 0.5) = 0.5`, r`La pendenza è $0$, quindi $y$ resta dov’è.`],
+          [r`Terzo passo. Adesso $t_2 = 1$ e $y_2 = 0.5$.`, r`y_3 = 0.5 + 0.5\,(1 - 0.5) = 0.75`, r`La pendenza è $0.5$.`],
         ]),
         trap(r`Dentro $f$ va il tempo **attuale** $t_n$, non quello nuovo $t_{n+1}$. Al primo passo quindi $t$ vale $t_0$, che spesso è zero e fa sparire un termine.`),
         q(r`$y' = y - t$, $y(0) = 1$, $h = 0.1$. Quanto vale $y_2$?`, ['$1.21$', '$1.2$', '$1.22$'], 1, r`$y_1 = 1 + 0.1(1 - 0) = 1.1$ e $y_2 = 1.1 + 0.1(1.1 - 0.1) = 1.2$. Chi dimentica di aggiornare $t$ ottiene $1.21$.`),

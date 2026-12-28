@@ -41,10 +41,10 @@ Nella figura ci sono tre nuclei. I primi due fanno una **media** dei vicini e sf
           ['b', 'i + a', r`Con il più si ha la **correlazione**, cioè il nucleo si appoggia così com’è.`],
           ['c', 'i - a', r`Con il meno si ha la **convoluzione**, che equivale a girare il nucleo di 180°.`],
         ]),
-        ex('Il conto del quiz', r`$B = \begin{pmatrix} 1 & 0 & 1 & 2 \\ -3 & 1 & -\frac12 & 4 \\ 0 & 2 & -2 & 0 \\ 1 & -1 & 0 & -2 \end{pmatrix}$ e $K = \begin{pmatrix} 0 & \frac12 & 0 \\ \frac12 & 1 & \frac12 \\ 0 & \frac12 & 0 \end{pmatrix}$ applicato all’elemento $(2, 3)$.`, [
-          [r`\text{centro } -\tfrac12, \quad \text{vicini } 1,\ -2,\ 1,\ 4`, r`Sopra, sotto, a sinistra, a destra.`],
-          [r`1\cdot\left(-\tfrac12\right) + \tfrac12(1 - 2 + 1 + 4) = -\tfrac12 + 2 = \tfrac32`],
-          [r`\text{La nuova matrice ha } \tfrac32 \text{ in } (2, 3)`, r`Tutto il resto resta uguale.`],
+        ex('Il conto del quiz', r`L’immagine è $B = \begin{pmatrix} 1 & 0 & 1 & 2 \\ -3 & 1 & -\frac12 & 4 \\ 0 & 2 & -2 & 0 \\ 1 & -1 & 0 & -2 \end{pmatrix}$ e il nucleo è $K = \begin{pmatrix} 0 & \frac12 & 0 \\ \frac12 & 1 & \frac12 \\ 0 & \frac12 & 0 \end{pmatrix}$.`, r`Applica $K$ all’elemento $(2, 3)$ di $B$, cioè riga 2 e colonna 3, e trova il numero che prende il suo posto.`, [
+          [r`Appoggia il centro di $K$ sull’elemento $(2, 3)$. Leggi in $B$ il numero al centro e i quattro vicini.`, r`\text{centro } -\tfrac12, \quad \text{vicini } 1,\ -2,\ 1,\ 4`, r`I vicini sono sopra, sotto, a sinistra e a destra. Gli angoli di $K$ sono zero e non contano.`],
+          [r`Moltiplica ogni numero per il peso di $K$ che ci sta sopra e somma.`, r`1\cdot\left(-\tfrac12\right) + \tfrac12(1 - 2 + 1 + 4) = -\tfrac12 + 2 = \tfrac32`],
+          [r`Scrivi il risultato al posto dell’elemento $(2, 3)$.`, r`\text{La nuova matrice ha } \tfrac32 \text{ in } (2, 3)`, r`Tutto il resto resta uguale.`],
         ]),
         trap(r`Cambia **solo** l’elemento a cui si applica il nucleo. Fra le alternative c’è spesso una matrice con il numero giusto al posto giusto e un altro elemento ritoccato di nascosto. In quel caso la risposta è *nessuna delle altre*.`),
         trap(r`Con nuclei simmetrici correlazione e convoluzione coincidono. Con **Sobel** cambia il segno, e le chiavi dei quiz non sono coerenti. Sulla stessa matrice e con lo stesso nucleo un appello voleva $-3$ e un altro $3$. Calcola con il nucleo com’è. Se il risultato non c’è ma c’è il suo opposto, scegli l’opposto.`),
@@ -86,9 +86,9 @@ Anche questa matrice si chiama $K$, ma è un’altra cosa rispetto al nucleo di 
       title: 'Il problema inverso',
       blocks: [
         p(r`Conosciamo $y^\delta$ e $K$ e vogliamo $x$. Sembra un sistema lineare qualunque, ma la sfocatura cancella i dettagli fini, quindi $K$ ha valori singolari minuscoli ed è **molto mal condizionata**. Invertendola il rumore viene diviso per quei numeri minuscoli ed esplode.`),
-        ex('Che cosa fa un valore singolare minuscolo', r`Due valori singolari, $\sigma_1 = 1$ e $\sigma_2 = 0.001$. Il rumore vale $0.01$ in tutte e due le direzioni.`, [
-          [r`\frac{0.01}{\sigma_1} = 0.01 \qquad \frac{0.01}{\sigma_2} = 10`, r`Invertendo, nella seconda direzione il rumore diventa mille volte più grande.`],
-          [r`\frac{\sigma}{\sigma^2 + \lambda} \text{ con } \lambda = 0.01 \;\Rightarrow\; 0.99 \text{ e } 0.1`, r`Al posto di $1/\sigma$ si usa questo numero. Per $\sigma_1$ cambia pochissimo, per $\sigma_2$ si passa da $1000$ a $0.1$.`],
+        ex('Che cosa fa un valore singolare minuscolo', r`I valori singolari sono $\sigma_1 = 1$ e $\sigma_2 = 0.001$. Il rumore vale $0.01$ in tutte e due le direzioni.`, r`Trova quanto diventa grande il rumore quando si inverte. Poi guarda che cosa cambia con la regolarizzazione, con $\lambda = 0.01$.`, [
+          [r`Invertire vuol dire dividere per $\sigma$. Dividi il rumore prima per $\sigma_1$ e poi per $\sigma_2$.`, r`\frac{0.01}{\sigma_1} = 0.01 \qquad \frac{0.01}{\sigma_2} = 10`, r`Nella seconda direzione il rumore diventa mille volte più grande.`],
+          [r`Con la regolarizzazione al posto di $\frac1\sigma$ si usa $\dfrac{\sigma}{\sigma^2 + \lambda}$. Calcolalo per i due valori singolari.`, r`\frac{1}{1 + 0.01} \approx 0.99 \br \qquad \frac{0.001}{0.000001 + 0.01} \approx 0.1`, r`Per $\sigma_1$ si passa da $1$ a $0.99$, quasi uguale. Per $\sigma_2$ si passa da $1000$ a $0.1$, e il rumore non esplode più.`],
         ]),
         thm('Tikhonov per le immagini', r`Come nel capitolo 9 si aggiunge una multa, qui sulla grandezza dei pixel, con un peso $\lambda > 0$
 

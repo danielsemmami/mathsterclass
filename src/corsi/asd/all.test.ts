@@ -35,6 +35,12 @@ function validateFrames(frames: Frame[], name: string) {
 }
 
 describe('algoritmi', () => {
+  it('ognuno dice che cosa si chiede', () => {
+    for (const a of algorithms) {
+      expect(a.consegna.split(' ').length, a.id).toBeGreaterThan(3)
+      expect((a.consegna.match(/\$/g) ?? []).length % 2, a.id).toBe(0)
+    }
+  })
   for (const a of algorithms) {
     it(`${a.id}: esempio + 60 input casuali`, () => {
       validateFrames(a.run(a.defaults), a.id)

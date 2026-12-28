@@ -43,9 +43,19 @@ export function texHtml(tex: string, display = false): string {
   po'. Sotto il 72% resta leggibile e scorre di lato.
 */
 const BREAK = /\\br\b/.source
-const stacked = (tex: string, inizio?: boolean) => {
+export const stacked = (tex: string, inizio?: boolean) => {
   const [apri, sep, chiudi] = inizio ? ['\\begin{aligned}&', '\\\\[5pt]&', '\\end{aligned}'] : ['\\begin{gathered}', '\\\\[5pt]', '\\end{gathered}']
   return apri + tex.replace(tex.includes('\\br') ? new RegExp(BREAK, 'g') : /\\qquad(\s*\\qquad)*/g, () => sep) + chiudi
+}
+/** Si può spezzare solo fuori da matrici e sistemi, dove le doppie barre separano già le righe. */
+export const spezzabile = (tex: string) => {
+  let fuori = tex
+  for (let prima = ''; prima !== fuori; ) {
+    prima = fuori
+    fuori = fuori.replace(/\\begin\{(\w+\*?)\}(?:(?!\\begin\{)[\s\S])*?\\end\{\1\}/g, '')
+  }
+  const punti = (t: string) => t.match(tex.includes('\\br') ? new RegExp(BREAK, 'g') : /\\qquad/g)?.length ?? 0
+  return !fuori.includes('\\\\') && punti(fuori) > 0 && punti(fuori) === punti(tex)
 }
 
 function Block({ tex, className, inizio }: { tex: string; className: string; inizio?: boolean }) {
@@ -72,7 +82,7 @@ function Block({ tex, className, inizio }: { tex: string; className: string; ini
       }
       let stack = false
       let n = need(false)
-      if (n > w && /\\(qquad|br\b)/.test(tex) && !tex.includes('\\\\')) {
+      if (n > w && spezzabile(tex)) {
         stack = true
         n = need(true)
       }

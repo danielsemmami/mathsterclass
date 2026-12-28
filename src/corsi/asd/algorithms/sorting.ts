@@ -28,6 +28,7 @@ export const selectionSort: Algorithm = {
   chapter: 3,
   important: true,
   blurb: 'A ogni passo cerca il minimo nella parte non ordinata e lo porta in testa.',
+  consegna: 'Ordina l’array dal più piccolo al più grande, scegliendo a ogni passo il minimo di quelli rimasti.',
   pseudo: [
     'function SelectionSort(Int A[1…n])',
     '  for i = 1, …, n − 1 do',
@@ -102,6 +103,7 @@ export const insertionSort: Algorithm = {
   chapter: 3,
   important: true,
   blurb: 'Inserisce ogni elemento al suo posto nella parte già ordinata, come le carte in mano.',
+  consegna: 'Ordina l’array, mettendo a ogni passo un elemento al suo posto fra quelli già ordinati.',
   pseudo: [
     'function InsertionSort(Int A[1…n])',
     '  for i = 2, …, n do',
@@ -174,6 +176,7 @@ export const mergeSort: Algorithm = {
   chapter: 3,
   important: true,
   blurb: 'Divide a metà, ordina ricorsivamente le due metà e le fonde.',
+  consegna: 'Ordina l’array, fondendo ogni volta due pezzi già ordinati.',
   pseudo: [
     'function MergeSort(Int A[1…n], Int p, Int r)',
     '  if p < r then',
@@ -283,6 +286,7 @@ export const quickSort: Algorithm = {
   chapter: 3,
   important: true,
   blurb: 'Partiziona attorno a un pivot (l’ultimo elemento) e ordina ricorsivamente le due parti.',
+  consegna: 'Ordina l’array, trovando ogni volta il posto giusto del pivot.',
   pseudo: [
     'function QuickSort(Int A[1…n], Int p, Int r)',
     '  if p < r then',
@@ -393,6 +397,7 @@ export const countingSort: Algorithm = {
   chapter: 3,
   important: true,
   blurb: 'Conta quante volte compare ogni valore in [a, b] e riscrive l’array, senza fare confronti.',
+  consegna: 'Ordina l’array senza confronti, contando quante volte compare ogni valore.',
   pseudo: [
     'function CountingSort(Int A[1…n])',
     '  a = Min(A), b = Max(A), k = b − a + 1',
@@ -498,6 +503,7 @@ export const radixSort: Algorithm = {
   name: 'RadixSort',
   chapter: 3,
   blurb: 'Ordina cifra per cifra, dalla meno significativa, con un ordinamento stabile.',
+  consegna: 'Ordina i numeri una cifra per volta, partendo dalle unità.',
   pseudo: ['function RadixSort(Int A[1…n])', '  d = max key length', '  for i = 1…d do', '    stable sort of A on the i-th digit of the keys', '  end for'],
   fields: [{ ...arrField, label: 'Array A (interi non negativi)' }],
   defaults: { A: [329, 457, 657, 839, 436, 720, 355] },
@@ -550,6 +556,7 @@ export const binarySearch: Algorithm = {
   chapter: 2,
   important: true,
   blurb: 'È come cercare una parola nel dizionario. A ogni passo butta via metà delle pagine, quindi T(n) = T(n/2) + 1 = Θ(log n).',
+  consegna: 'Cerca $x$ nell’array ordinato e trova in quale posizione sta.',
   pseudo: [
     'function BinSearch(Array A[1…n], Int x, Int i, Int j) → Int',
     '  if i > j then',

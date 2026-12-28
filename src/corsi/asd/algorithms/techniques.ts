@@ -8,6 +8,7 @@ export const hanoi: Algorithm = {
   name: 'Torre di Hanoi',
   chapter: 10,
   blurb: 'Sposta n−1 dischi, poi il più grande, poi di nuovo gli altri n−1. È divide-et-impera.',
+  consegna: 'Porta tutti i dischi sul terzo piolo, uno per volta, senza mai mettere un disco grande sopra uno piccolo.',
   pseudo: ['function Hanoi(Stack p1, Stack p2, Stack p3, Int n)', '  if n = 1 then', '    p3.Push(p1.Pop())', '  else', '    Hanoi(p1, p3, p2, n − 1)', '    p3.Push(p1.Pop())', '    Hanoi(p2, p1, p3, n − 1)', '  end if'],
   fields: [{ key: 'n', label: 'Numero di dischi', type: 'number', min: 1, max: 6 }],
   defaults: { n: 4 },
@@ -60,6 +61,7 @@ export const restoGreedy: Algorithm = {
   name: 'Problema del resto (greedy)',
   chapter: 10,
   blurb: 'Prende sempre la moneta più grande possibile. Dà il resto migliore solo con i sistemi canonici.',
+  consegna: 'Dai il resto partendo sempre dalla moneta più grande e conta quante ne servono di ogni tipo.',
   pseudo: ['function RestoGreedy(Int R, Int T[1…n]) → Integer', '  OrdinaDecrescente(T)', '  nm = 0, i = 1', '  while R > 0 and i ≤ n do', '    if R ≥ T[i] then', '      R = R − T[i]', '      nm = nm + 1', '    else', '      i = i + 1', '    end if', '  end while', '  if R > 0 then Error("resto non erogabile")', '  else return nm'],
   fields: [
     { key: 'R', label: 'Resto R (centesimi)', type: 'number', min: 1, max: 999 },
@@ -111,6 +113,7 @@ export const imbianchino: Algorithm = {
   chapter: 10,
   important: true,
   blurb: 'Vuoi comprare la vernice giusta con meno barattoli possibile. Si calcola m[L] = min su i di 1 + m[L − vol[i]], e la stessa idea risolve il resto con tagli qualsiasi.',
+  consegna: 'Riempi la tabella. $m[L]$ è il minimo numero di barattoli per fare esattamente $L$ litri.',
   pseudo: ['function MinBarattoli(Int L, Int vol[1…n]) → Int', '  m[0] = 0', '  for l = 1, …, L do', '    m[l] = ∞', '    for i = 1, …, n do', '      if vol[i] ≤ l and 1 + m[l − vol[i]] < m[l] then', '        m[l] = 1 + m[l − vol[i]]', '      end if', '    end for', '  end for', '  return m[L]          ▷ ∞ = impossibile'],
   fields: [
     { key: 'L', label: 'Litri L', type: 'number', min: 1, max: 24 },
@@ -194,6 +197,7 @@ export const knapsack: Algorithm = {
   chapter: 10,
   important: true,
   blurb: 'Hai uno zaino che regge un certo peso e devi scegliere cosa portare. Per ogni oggetto ci si chiede se conviene prenderlo o lasciarlo, con V[i, j] = max(V[i−1, j], V[i−1, j − p[i]] + v[i]).',
+  consegna: 'Riempi la tabella. $V[i, j]$ è il valore più alto che si ottiene scegliendo fra i primi $i$ oggetti con uno zaino da $j$.',
   pseudo: ['function Zaino(Int p[1..n], Int v[1..n], Int P) → Int', '  for j = 0, …, P do V[0, j] = 0', '  for i = 1, …, n do', '    for j = 0, …, P do', '      V[i, j] = V[i − 1, j]                    ▷ non prendo i', '      if p[i] ≤ j and V[i − 1, j − p[i]] + v[i] > V[i, j] then', '        V[i, j] = V[i − 1, j − p[i]] + v[i]      ▷ prendo i', '        K[i, j] = true', '      end if', '  return V[n, P]'],
   fields: [
     { key: 'p', label: 'Pesi p[]', type: 'numbers', maxLen: 6 },
@@ -277,6 +281,7 @@ export const maxSubarray: Algorithm = {
   chapter: 10,
   important: true,
   blurb: 'Trova il tratto di numeri vicini con la somma più grande. Provandoli tutti costa Θ(n³), con divide-et-impera Θ(n log n), con la programmazione dinamica Θ(n) grazie a S[i] = max(S[i−1] + V[i], V[i]).',
+  consegna: 'Trova il tratto di numeri vicini con la somma più grande. $S[i]$ è la somma migliore di un tratto che finisce in $i$.',
   pseudo: ['function SottovettoreMax(Real V[1…n]) → Real', '  S[1] = V[1]', '  imax = 1', '  for i = 2, …, n do', '    if S[i − 1] + V[i] ≥ V[i] then', '      S[i] = S[i − 1] + V[i]', '    else', '      S[i] = V[i]', '    end if', '    if S[i] > S[imax] then', '      imax = i', '    end if', '  end for', '  return S[imax]'],
   fields: [{ key: 'V', label: 'Vettore V (anche negativi)', type: 'numbers', maxLen: 14 }],
   defaults: { V: [3, -5, 10, 2, -3, 1, 4, -8, 7, -6, -1] },
@@ -338,6 +343,7 @@ export const fibonacci: Algorithm = {
   name: 'Fibonacci, con ricorsione e con memoization',
   chapter: 10,
   blurb: 'Con la ricorsione semplice costa Θ(φⁿ). Se salvi i risultati già calcolati scende a Θ(n).',
+  consegna: 'Calcola $F(n)$ e conta quante chiamate servono.',
   pseudo: (inp) =>
     inp.mode === 'memo'
       ? ['function FibMem(Int n) → Int', '  if cache[n] ≠ −1 then return cache[n]', '  if n = 1 or n = 2 then', '    cache[n] = 1', '  else', '    cache[n] = FibMem(n − 1) + FibMem(n − 2)', '  end if', '  return cache[n]']
@@ -414,6 +420,7 @@ export const seamCarving: Algorithm = {
   name: 'Seam Carving',
   chapter: 10,
   blurb: 'Serve a stringere una foto senza rovinare le parti importanti. Si cerca la cucitura verticale di peso minimo con W[i, j] = E[i, j] + min dei tre vicini sopra.',
+  consegna: 'Riempi la tabella. $W[i, j]$ è il peso minimo di una cucitura che arriva dall’alto alla casella $(i, j)$.',
   pseudo: ['function CalcolaW(Real E[1..M, 1..N])', '  for j = 1, …, N do W[1, j] = E[1, j]', '  for i = 2, …, M do', '    for j = 1, …, N do', '      m = W[i − 1, j]', '      if j > 1 and W[i − 1, j − 1] < m then m = W[i − 1, j − 1]', '      if j < N and W[i − 1, j + 1] < m then m = W[i − 1, j + 1]', '      W[i, j] = E[i, j] + m', '  return W', 'Per trovare la cucitura parti dal minimo dell’ultima riga e risali scegliendo il vicino minimo'],
   fields: [{ key: 'E', label: 'Matrice E (righe separate da punto e virgola)', type: 'text' }],
   defaults: { E: '1 0 2 9 8; 9 2 8 4 7; 8 8 1 7 8; 1 0 6 5 7' },
@@ -501,6 +508,7 @@ export const levenshtein: Algorithm = {
   chapter: 10,
   important: true,
   blurb: 'Minimo numero di inserimenti, cancellazioni e sostituzioni per trasformare S in T.',
+  consegna: 'Riempi la tabella. $L[i, j]$ è il minimo numero di modifiche per trasformare i primi $i$ caratteri di $S$ nei primi $j$ di $T$.',
   pseudo: ['function Levenshtein(Char S[1..n], Char T[1..m]) → Int', '  for i = 0, …, n do L[i, 0] = i', '  for j = 0, …, m do L[0, j] = j', '  for i = 1, …, n do', '    for j = 1, …, m do', '      if S[i] = T[j] then c = 0 else c = 1', '      L[i, j] = min{ L[i − 1, j] + 1,        ▷ cancello S[i]', '                     L[i, j − 1] + 1,        ▷ inserisco T[j]', '                     L[i − 1, j − 1] + c }   ▷ sostituisco / copio', '  return L[n, m]'],
   fields: [
     { key: 'S', label: 'Stringa S', type: 'text', maxLen: 8 },
@@ -600,6 +608,7 @@ export const huffman: Algorithm = {
   chapter: 10,
   important: true,
   blurb: 'Fonde ogni volta i due alberi di frequenza minima, e ottiene un codice prefisso ottimo.',
+  consegna: 'Costruisci l’albero di Huffman, unendo ogni volta i due alberi con la frequenza più bassa.',
   pseudo: ['function Huffman(Real f[1..n], Char c[1..n]) → Tree', '  Q = MinPriorityQueue', '  for i = 1, …, n do Q.Insert(f[i], new TreeNode(f[i], c[i]))', '  for i = 1, …, n − 1 do', '    z1 = Q.FindMin(); Q.DeleteMin()', '    z2 = Q.FindMin(); Q.DeleteMin()', '    z = new TreeNode(z1.f + z2.f, "")', '    z.left = z1; z.right = z2', '    Q.Insert(z1.f + z2.f, z)', '  end for', '  return Q.FindMin()'],
   fields: [
     { key: 'c', label: 'Caratteri', type: 'text', maxLen: 8 },
@@ -663,6 +672,7 @@ export const sjf: Algorithm = {
   name: 'Shortest Job First',
   chapter: 10,
   blurb: 'Esegue prima i lavori più brevi, così il tempo medio di attesa è il minimo possibile.',
+  consegna: 'Metti in ordine i lavori in modo che l’attesa media sia la più breve possibile.',
   pseudo: ['function ShortestJobFirst(Int t[1..n]) → Int[1..n]', '  π = OrdinaIndiciCrescente(t)', '  att = 0', '  tot = 0', '  for k = 1, …, n do', '    tot = tot + att', '    att = att + t[π[k]]', '  end for', '  return π'],
   fields: [{ key: 't', label: 'Durate t[]', type: 'numbers', maxLen: 8 }],
   defaults: { t: [6, 2, 8, 3, 5] },
@@ -712,6 +722,7 @@ export const karatsuba: Algorithm = {
   name: 'Moltiplicazione di interi (Karatsuba)',
   chapter: 10,
   blurb: 'Un modo di moltiplicare numeri molto lunghi facendo tre prodotti al posto di quattro. Costa Θ(n^log₂3) ≈ Θ(n^1.59).',
+  consegna: 'Moltiplica i due numeri facendo tre prodotti più piccoli al posto di quattro.',
   pseudo: ['function Karatsuba(Int X, Int Y, Int n) → Int', '  if n = 1 then return X · Y', '  X1, X0 = le n/2 cifre più e meno significative di X', '  Y1, Y0 = le n/2 cifre più e meno significative di Y', '  P2 = Karatsuba(X1, Y1, n/2)', '  P3 = Karatsuba(X0, Y0, n/2)', '  P1 = Karatsuba(X1 + X0, Y1 + Y0, n/2)', '  return P2 · 10ⁿ + (P1 − P2 − P3) · 10^(n/2) + P3'],
   fields: [
     { key: 'X', label: 'X (fino a 4 cifre)', type: 'number', min: 0, max: 9999 },

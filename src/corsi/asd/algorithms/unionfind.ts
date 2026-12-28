@@ -109,6 +109,7 @@ export const unionFind: Algorithm = {
   chapter: 9,
   important: true,
   blurb: 'Tanti gruppi che pian piano si uniscono. A ogni domanda risponde in fretta se due elementi stanno nello stesso gruppo.',
+  consegna: 'Unisci gli insiemi e trova ogni volta chi è il rappresentante del nuovo insieme.',
   pseudo: (inp) =>
     inp.kind === 'qf' || inp.kind === 'qfw'
       ? ['makeSet(x) crea un albero di altezza 1 con radice x e foglia x', 'find(x) risale al padre della foglia, O(1)', 'union(A, B):', inp.kind === 'qfw' ? '  appendi le foglie dell’insieme PIÙ PICCOLO alla radice dell’altro' : '  sposta tutte le foglie di B sotto la radice di A', '  la vecchia radice viene eliminata']

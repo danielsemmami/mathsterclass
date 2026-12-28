@@ -50,10 +50,10 @@ Qualunque algoritmo si può rendere stabile usando come chiave la coppia $(\text
       blocks: [
         p(r`Anche questo è divide-et-impera, ma il lavoro sta prima delle chiamate. ~Partition~ sceglie un **pivot** (qui l’ultimo elemento, $A[r]$) e sposta a sinistra gli elementi $\le$ del pivot. Alla fine il pivot è al suo posto definitivo e si ordinano le due parti senza di lui.`),
         p(r`Per seguire ~Partition~ a mano bastano due indici. $j$ scorre da $p$ a $r-1$, mentre $i$ segna la fine della zona dei piccoli. Quando $A[j] \le x$, scambia $A[i+1]$ con $A[j]$ e avanza $i$. In fondo scambia il pivot con $A[i+1]$.`),
-        ex('Caso ottimo e caso pessimo', r`Il costo dipende da come cade il pivot.`, [
-          [r`T(n) = 2T(n/2) + \Theta(n) = \Theta(n \log n)`, r`Caso ottimo, il pivot cade sempre a metà.`],
-          [r`T(n) = T(n-1) + T(0) + n`, r`Caso pessimo, una parte è vuota a ogni chiamata.`],
-          [r`\phantom{T(n)} = \Theta(n^2)`, r`Succede con un array già ordinato, in un verso o nell’altro.`],
+        ex('Caso ottimo e caso pessimo', r`QuickSort divide l’array attorno al pivot con $n$ confronti circa, poi ordina le due parti.`, r`Scrivi la ricorrenza nel caso ottimo e nel caso pessimo e trova i due costi.`, [
+          [r`Caso ottimo. Il pivot cade sempre a metà e le due parti sono grandi uguali.`, r`T(n) = 2T(n/2) + \Theta(n) = \Theta(n \log n)`, r`È la stessa ricorrenza di MergeSort.`],
+          [r`Caso pessimo. A ogni chiamata una parte è vuota e l’altra ha $n - 1$ elementi.`, r`T(n) = T(n-1) + T(0) + n`],
+          [r`Risolvi la ricorrenza del caso pessimo. A ogni chiamata si toglie un elemento solo.`, r`T(n) = n + (n-1) + \dots + 1 = \Theta(n^2)`, r`Succede con un array già ordinato, in un verso o nell’altro.`],
         ], r`Il caso medio è $\Theta(n \log n)$. Scegliendo il pivot a caso (~RPartition~) nessun input è pessimo di per sé. Il caso sfortunato resta possibile, ma diventa molto improbabile.`),
         trap(r`QuickSort è $\Theta(n^2)$ nel caso pessimo, anche con il pivot casuale. Se il testo chiede una garanzia $O(n \log n)$ sul caso pessimo, la risposta è MergeSort o HeapSort.`),
         algo('quick-sort'),
@@ -81,10 +81,10 @@ Qualunque algoritmo si può rendere stabile usando come chiave la coppia $(\text
 1. Conta quante volte compare ogni chiave.
 2. Somma progressivamente. Ora $B[x]$ dice quante chiavi sono $\le x$, cioè in che posizione va l’ultima chiave $x$.
 3. Scorre $A$ **dal fondo**, mette ogni elemento in posizione $B[x]$ e decrementa.`),
-        ex('Il passo delle somme', r`$A = [5, 2, 5, 2, 2, 4, 5, 2, 4, 4]$, chiavi da $2$ a $5$.`, [
-          [r`\text{conteggi:}\quad 2 \mapsto 4,\; 3 \mapsto 0,\; 4 \mapsto 3,\; 5 \mapsto 3`],
-          [r`\text{somme:}\quad 2 \mapsto 4,\; 3 \mapsto 4,\; 4 \mapsto 7,\; 5 \mapsto 10`, r`I 4 occupano le posizioni 5, 6 e 7.`],
-          [r`A[10] = 4 \;\to\; \text{posizione } 7`, r`Poi la somma del 4 scende a 6, e il prossimo 4 va subito prima.`],
+        ex('Il passo delle somme', r`L’array è $A = [5, 2, 5, 2, 2, 4, 5, 2, 4, 4]$, con chiavi da $2$ a $5$.`, r`Trova in quale posizione dell’array ordinato va l’ultimo elemento di $A$, usando solo conteggi e somme.`, [
+          [r`Conta quante volte compare ogni chiave.`, r`\text{conteggi:}\quad 2 \mapsto 4,\; 3 \mapsto 0,\; 4 \mapsto 3,\; 5 \mapsto 3`],
+          [r`Somma i conteggi da sinistra a destra. Ogni somma dice in quale posizione finisce il gruppo di quella chiave.`, r`\text{somme:}\quad 2 \mapsto 4,\; 3 \mapsto 4,\; 4 \mapsto 7,\; 5 \mapsto 10`, r`I 4 occupano le posizioni 5, 6 e 7.`],
+          [r`Prendi l’ultimo elemento, $A[10]$, e leggi la somma della sua chiave.`, r`A[10] = 4 \;\to\; \text{posizione } 7`, r`Poi la somma del 4 scende a 6, e il prossimo 4 va subito prima.`],
         ], r`Partire dal fondo lo rende **stabile**, perché l’ultimo 4 di $A$ finisce per ultimo tra i 4.`),
         p(r`Costa $\Theta(n + k)$. Se $k = O(n)$ è lineare, se $k$ è enorme conviene altro.
 

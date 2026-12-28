@@ -34,10 +34,10 @@ export const l05: Lesson = {
         p(r`In **ampiezza** si procede per livelli, dall’alto in basso e da sinistra a destra, con una coda. Si estrae un nodo, lo si visita e si accodano i suoi figli.
 
 Tutte e quattro costano $\Theta(n)$, perché ogni nodo e ogni arco si attraversano un numero costante di volte. Quello che cambia è la memoria. La DFS tiene sulla pila un cammino, $O(h)$, mentre la BFS tiene in coda un livello, che può avere $\Theta(n)$ nodi.`),
-        ex('Ricostruire l’albero da due visite', r`Pre-ordine $F\,B\,A\,D\,G$, in-ordine $A\,B\,D\,F\,G$.`, [
-          [r`\text{radice} = \ink{b}{F}`, r`Il primo del pre-ordine è la radice.`],
-          [r`\ink{a}{A\,B\,D}\;\; \ink{b}{F}\;\; \ink{c}{G}`, r`Nell’in-ordine separa sinistra e destra.`],
-          [r`\text{sinistra: pre } B\,A\,D,\;\text{ in } A\,B\,D`, r`Stesso ragionamento, la radice è $B$ e i figli sono $A$ e $D$.`],
+        ex('Ricostruire l’albero da due visite', r`La visita in pre-ordine dà $F\,B\,A\,D\,G$, quella in-ordine dà $A\,B\,D\,F\,G$.`, r`Ricostruisci l’albero, cioè trova la radice e i figli di ogni nodo.`, [
+          [r`Trova la radice guardando il pre-ordine, che visita la radice per prima.`, r`\text{radice} = \ink{b}{F}`],
+          [r`Cerca la radice nell’in-ordine. Quello che sta prima è il sottoalbero sinistro, quello che sta dopo è il destro.`, r`\ink{a}{A\,B\,D}\;\; \ink{b}{F}\;\; \ink{c}{G}`],
+          [r`Rifai lo stesso ragionamento sulla parte sinistra, prendendo i suoi nodi dalle due visite.`, r`\text{sinistra: pre } B\,A\,D,\;\text{ in } A\,B\,D`, r`La radice è $B$, con figlio sinistro $A$ e figlio destro $D$.`],
         ], r`Con il pre-ordine o il post-ordine, **insieme all’in-ordine**, l’albero è unico (se le chiavi sono distinte). Pre e post da soli non bastano.`),
         algo('tree-visits'),
       ],

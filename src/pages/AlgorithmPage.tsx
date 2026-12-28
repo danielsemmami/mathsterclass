@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { BookOpen, Dices, Dumbbell, Eye, Hand, Play, Puzzle, Star } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
-import { Md } from '../components/Md'
+import { Md, inline } from '../components/Md'
 import { NonTrovata } from '../components/NonTrovata'
 import { LinkDa } from '../components/Ritorna'
 import { T } from '../components/Tex'
@@ -306,10 +306,14 @@ export default function AlgorithmPage() {
       ) : (
         <div className="mt-5 sm:mt-6">
           {mode === 'try' && (
-            <motion.p initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className={`mb-4 flex max-w-[80ch] items-start gap-2 rounded-2xl border-[1.5px] border-line bg-yellow-soft px-4 py-2.5 text-[15px] font-medium ${tried ? 'max-md:hidden' : ''}`}>
-              <Hand size={18} className="mt-0.5 shrink-0" />
-              <span>L’animazione si ferma {asks ? `${asks} volte` : 'nei punti chiave'}. Tocca l’elemento giusto o scrivi la risposta.</span>
-            </motion.p>
+            <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className="mb-4 max-w-[80ch] rounded-2xl border-[1.5px] border-line bg-yellow-soft px-4 py-2.5">
+              <h2 className="text-[15px] font-bold">Consegna</h2>
+              <p className="mt-0.5 text-[16px] font-medium leading-snug">{inline(algo.consegna, '', false)}</p>
+              <p className={`mt-1.5 flex items-start gap-2 text-[15px] ${tried ? 'max-md:hidden' : ''}`}>
+                <Hand size={17} className="mt-0.5 shrink-0" />
+                <span>L’animazione si ferma {asks === 1 ? 'una volta' : asks ? `${asks} volte` : 'nei punti chiave'}. Tocca l’elemento giusto o scrivi la risposta.</span>
+              </p>
+            </motion.div>
           )}
           <Player key={`${algo.id}-${mode}`} frames={frames} pseudo={pseudo} mode={mode} onAnswer={(ok, first) => record(`algo:${algo.id}`, ok && first, 6, algo.chapter)} sotto={dati} />
         </div>

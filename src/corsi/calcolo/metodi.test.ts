@@ -7,6 +7,12 @@ import { algorithms } from './algorithms'
 import { fotogramma, testo } from './prova'
 
 describe('metodi passo per passo', () => {
+  it('ogni metodo dice che cosa si chiede', () => {
+    for (const a of algorithms) {
+      testo(a.consegna, a.id)
+      expect(a.consegna.split(' ').length, a.id).toBeGreaterThan(3)
+    }
+  })
   for (const a of algorithms) {
     it(`${a.id}: esempio e 60 dati a caso`, () => {
       testo(a.blurb, a.id)

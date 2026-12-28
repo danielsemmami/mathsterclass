@@ -21,7 +21,7 @@ export default function Novita() {
       {NOVITA.map((n) => {
         const gruppi = n.gruppi.filter((g) => !g.corso || g.corso === corso.scheda.id)
         return gruppi.length === 0 ? null : (
-          <section key={n.data} className="mt-9">
+          <section key={n.titolo} className="mt-9">
             <p className="text-[15px] text-ink-soft">{giorno(n.data)}</p>
             <h2 className="font-display text-[clamp(24px,3.4vw,32px)] font-semibold leading-tight">{n.titolo}</h2>
             {gruppi.map((g) => (

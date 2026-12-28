@@ -24,6 +24,9 @@ export interface Generator {
   gen: (r: Rng) => Exercise
 }
 
+/** La domanda si ferma a metà frase e la risposta giusta la completa. */
+export const aMeta = (t: string) => !/(?:[?.:!]|```)\s*$/.test(t)
+
 export function choice(r: Rng, correct: string, distractors: string[], prompt: string, explain: string, view?: View): Exercise {
   const uniq = [...new Set(distractors.filter((d) => d !== correct))].slice(0, 3)
   const options = r.shuffle([correct, ...uniq])

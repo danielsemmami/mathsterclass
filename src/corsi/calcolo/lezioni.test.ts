@@ -11,7 +11,7 @@ function testi(b: Block): string[] {
     case 'p': case 'def': case 'trap': return [b.t]
     case 'thm': return [b.t, ...(b.proof ?? [])]
     case 'f': return (b.ink ?? []).map((x) => x[2])
-    case 'ex': return [b.ask, ...b.steps.map((s) => s[1] ?? ''), b.end ?? '']
+    case 'ex': return [b.dati, b.chiede, ...b.steps.flatMap((s) => [s[0], s[2] ?? '']), b.end ?? '']
     case 'q': return [b.q, ...b.opts, b.why]
     default: return []
   }
@@ -41,7 +41,11 @@ describe('lezioni di calcolo numerico', () => {
             expect([...usati].sort(), dove).toEqual([...new Set((b.ink ?? []).map((x) => x[0]))].sort())
             b.ink?.forEach((x) => tex(x[1], dove))
           }
-          if (b.k === 'ex') b.steps.forEach((x) => tex(x[0], dove))
+          if (b.k === 'ex') {
+            // chi legge deve sapere che cosa si chiede e che cosa fare a ogni passo
+            expect(b.chiede.split(' ').length, `${dove}: ${b.title}`).toBeGreaterThan(3)
+            b.steps.forEach((x) => { expect(x[0].length, `${dove}: ${b.title}`).toBeGreaterThan(9); tex(x[1], dove) })
+          }
           if (b.k === 'q') {
             expect(b.opts.length, b.q).toBe(3)
             expect(new Set(b.opts).size, b.q).toBe(3)

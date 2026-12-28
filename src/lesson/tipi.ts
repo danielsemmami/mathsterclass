@@ -5,12 +5,15 @@
 */
 export type InkKey = 'a' | 'b' | 'c' | 'd' | 'e'
 
+/** Un passo di un esempio svolto. Che cosa si fa, il risultato in TeX, una nota. */
+export type Passo = [string, string, string?]
+
 export type Block =
   | { k: 'p'; t: string }
   | { k: 'def'; name: string; t: string }
   | { k: 'thm'; kind: 'Teorema' | 'Lemma'; name?: string; t: string; proof?: string[] }
   | { k: 'f'; tex: string; ink?: [InkKey, string, string][] } // [inchiostro, simbolo, spiegazione]
-  | { k: 'ex'; title: string; ask: string; steps: [string, string?][]; end?: string } // [TeX, nota]
+  | { k: 'ex'; title: string; dati: string; chiede: string; steps: Passo[]; end?: string }
   | { k: 'trap'; t: string }
   | { k: 'q'; q: string; opts: string[]; ok: number; why: string }
   | { k: 'w'; id: string }
@@ -35,7 +38,8 @@ export const def = (name: string, t: string): Block => ({ k: 'def', name, t })
 export const thm = (name: string, t: string, proof?: string[]): Block => ({ k: 'thm', kind: 'Teorema', name, t, proof })
 export const lemma = (name: string, t: string, proof?: string[]): Block => ({ k: 'thm', kind: 'Lemma', name, t, proof })
 export const f = (tex: string, ink?: [InkKey, string, string][]): Block => ({ k: 'f', tex, ink })
-export const ex = (title: string, ask: string, steps: [string, string?][], end?: string): Block => ({ k: 'ex', title, ask, steps, end })
+/** Esempio svolto. Prima i dati e che cosa si chiede, poi i passi da provare uno per volta. */
+export const ex = (title: string, dati: string, chiede: string, steps: Passo[], end?: string): Block => ({ k: 'ex', title, dati, chiede, steps, end })
 export const trap = (t: string): Block => ({ k: 'trap', t })
 export const q = (text: string, opts: string[], ok: number, why: string): Block => ({ k: 'q', q: text, opts, ok, why })
 export const w = (id: string): Block => ({ k: 'w', id })

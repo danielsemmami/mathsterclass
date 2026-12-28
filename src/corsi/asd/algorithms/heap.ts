@@ -32,6 +32,7 @@ export const heapify: Algorithm = {
   chapter: 8,
   important: true,
   blurb: 'Prende dei numeri in disordine e li sistema in una piramide con il più grande in cima. Ci riesce in tempo lineare.',
+  consegna: 'Sistema i numeri dell’array in modo che formino un heap con il massimo in cima.',
   pseudo: [
     'function FixHeap(Array S, Int c, Int i)',
     '  if 2 · i > c then return            ▷ i è una foglia',
@@ -118,6 +119,7 @@ export const heapSort: Algorithm = {
   chapter: 8,
   important: true,
   blurb: 'Costruisce una piramide con il massimo in cima, lo mette in fondo alla fila e rimette a posto la piramide. Poi ricomincia con i numeri rimasti.',
+  consegna: 'Ordina l’array, togliendo ogni volta il massimo dalla cima dell’heap.',
   pseudo: [
     'function HeapSort(Array S)',
     '  Heapify(S, S.length, 1)',
@@ -196,6 +198,7 @@ export const dHeap: Algorithm = {
   name: 'd-heap (coda di priorità min)',
   chapter: 8,
   blurb: 'Una fila in cui passa sempre chi ha il numero più piccolo. Chi arriva risale con MuoviAlto, e quando il primo esce la fila si sistema con MuoviBasso.',
+  consegna: 'Esegui le operazioni sulla coda di priorità e trova dove si ferma ogni elemento.',
   pseudo: [
     'function MuoviAlto(Node v)',
     '  while v ≠ T.root and v.key < v.parent.key do',

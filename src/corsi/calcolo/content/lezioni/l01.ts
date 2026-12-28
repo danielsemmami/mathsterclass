@@ -93,7 +93,7 @@ E attenzione alla notazione della calcolatrice, che scrive $2.8294 \cdot 10^2$. 
         ]),
         w('retta-macchina'),
         p(r`Con lo stesso esponente i numeri sono a distanza uguale, ma passando all’esponente successivo la distanza si moltiplica per $\beta$. Per questo sono fitti vicino allo zero e radi lontano. Il più piccolo positivo è $\beta^{L-1}$, il più grande è $\beta^U(1 - \beta^{-t})$, e fra zero e il più piccolo non c’è niente.`),
-        thm('Quanti sono', r`$$|F(\beta, t, L, U)| = \ink{a}{2}\,\ink{b}{(\beta - 1)\,\beta^{\,t-1}}\,\ink{c}{(U - L + 1)} + \ink{d}{1}$$`, [
+        thm('Quanti sono', r`$$|F(\beta, t, L, U)| = \br \ink{a}{2}\,\ink{b}{(\beta - 1)\,\beta^{\,t-1}}\,\ink{c}{(U - L + 1)} + \ink{d}{1}$$`, [
           r`Si conta come per le targhe. La prima cifra non può essere 0, quindi ha $\beta - 1$ scelte. Le altre $t - 1$ ne hanno $\beta$ ciascuna. Le mantisse sono $(\beta - 1)\beta^{t-1}$.`,
           r`Gli esponenti da $L$ a $U$ compresi sono $U - L + 1$. Da $-2$ a $2$, per esempio, sono cinque.`,
           r`Il segno raddoppia tutto. Lo zero non si può scrivere con $d_1 \ne 0$, quindi si aggiunge alla fine.`,
@@ -118,7 +118,7 @@ In base 2 la prima cifra della mantissa è per forza 1. Un’informazione che si
         p(r`Prima di tagliare si controlla l’esponente. Se è più grande di $U$ c’è **overflow** e il numero diventa infinito. Se è più piccolo di $L$ c’è **underflow** e di solito diventa zero.`),
         thm('Errore di rappresentazione', r`Se $x$ è nell’intervallo dei numeri rappresentabili di $F(\beta, t, L, U)$, allora
 
-$$\frac{|\mathrm{fl}(x) - x|}{|x|} < \begin{cases} \tfrac12\,\beta^{1-t} & \text{con arrotondamento} \\ \beta^{1-t} & \text{con troncamento} \end{cases}$$
+$$\frac{|\mathrm{fl}(x) - x|}{|x|} < \begin{cases} \tfrac12\,\beta^{1-t} & \text{arrotondando} \\ \beta^{1-t} & \text{troncando} \end{cases}$$
 
 La quantità $\mathrm{eps} = \tfrac12\,\beta^{1-t}$ si chiama **precisione di macchina**.`, [
           r`Scriviamo $x = m \cdot \beta^p$ e $\mathrm{fl}(x) = \tilde m \cdot \beta^p$. Il troncamento cancella le cifre dalla $t+1$ in poi, che insieme valgono meno di $\beta^{-t}$. L’arrotondamento sceglie il più vicino fra due numeri distanti $\beta^{-t}$, quindi sbaglia al massimo di $\tfrac12 \beta^{-t}$.`,

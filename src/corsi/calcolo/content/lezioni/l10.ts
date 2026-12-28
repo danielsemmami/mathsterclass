@@ -58,7 +58,7 @@ export const l10: Lesson = {
         ]),
         ex('Quanti passi servono', r`$f(x) = x^2 - 4$ su $[0, 3.5]$ con errore minore di $10^{-4}$.`, [
           [r`2^k > \frac{3.5}{10^{-4}} = 35\,000`],
-          [r`2^{15} = 32\,768 < 35\,000 < 65\,536 = 2^{16} \;\Rightarrow\; k = 16`, r`Senza calcolatrice bastano le potenze di 2. Ricorda $2^{10} = 1024 \approx 10^3$ e $2^{20} \approx 10^6$.`],
+          [r`2^{15} = 32\,768 < 35\,000 < 65\,536 = 2^{16} \br\Rightarrow\; k = 16`, r`Senza calcolatrice bastano le potenze di 2. Ricorda $2^{10} = 1024 \approx 10^3$ e $2^{20} \approx 10^6$.`],
         ]),
         trap(r`Alcuni testi contano a partire da zero e scrivono $(b-a)/2^{k+1}$. Le chiavi dei quiz non sono coerenti fra loro. Calcola tutti e due i valori. Se fra le alternative c’è $(b-a)/2^k$ scegli quello, se c’è solo l’altro scegli l’altro, se non c’è nessuno dei due la risposta è *nessuna delle altre*.`),
         q(r`Quante iterazioni servono su $[0, 2]$ per avere errore minore di $10^{-3}$, con la stima $(b-a)/2^k$?`, ['10', '1000', '11'], 2, r`Serve $2^k > 2000$. $2^{10} = 1024$ non basta, $2^{11} = 2048$ sì.`),
@@ -88,7 +88,7 @@ allora esiste un **unico** punto fisso e il metodo ci arriva da **qualunque** $x
         ]),
         p(r`**Perché qui servono le derivate.** Per controllare la seconda ipotesi bisognerebbe provare tutte le coppie di punti. La derivata evita questa fatica. Vicino a $x^*$ il grafico di $g$ è quasi una retta con pendenza $g'(x^*)$, quindi
 
-$$x_{k+1} - x^* = g(x_k) - g(x^*) \approx g'(x^*)\,(x_k - x^*)$$
+$$x_{k+1} - x^* = g(x_k) - g(x^*) \br\approx g'(x^*)\,(x_k - x^*)$$
 
 La derivata è il numero per cui si moltiplica l’errore a ogni passo. Se $|g'(x^*)| < 1$ l’errore si riduce e la convergenza è lineare, con $C = |g'(x^*)|$. Più è piccolo e più si va veloci. Per tutto l’intervallo basta che valga $|g'(x)| \le L < 1$ in ogni punto, e allora $g$ è una contrazione.
 

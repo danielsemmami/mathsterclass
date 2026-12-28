@@ -92,7 +92,7 @@ Anche questa matrice si chiama $K$, ma è un’altra cosa rispetto al nucleo di 
         ]),
         thm('Tikhonov per le immagini', r`Come nel capitolo 9 si aggiunge una multa, qui sulla grandezza dei pixel, con un peso $\lambda > 0$
 
-$$\min_x\ \tfrac12\|Kx - y^\delta\|_2^2 + \tfrac\lambda2\|x\|_2^2 \quad\Longrightarrow\quad (K^TK + \lambda I)\,x = K^Ty^\delta$$
+$$\min_x\ \tfrac12\|Kx - y^\delta\|_2^2 + \tfrac\lambda2\|x\|_2^2 \quad\br\Longrightarrow\quad (K^TK + \lambda I)\,x = K^Ty^\delta$$
 
 Con la SVD la ricostruzione diventa $\displaystyle x = \sum_i\frac{\sigma_i}{\sigma_i^2 + \lambda}\,(u_i^Ty^\delta)\,v_i$. Dove $\sigma_i$ è grande non cambia quasi niente, dove è minuscolo il fattore si spegne invece di esplodere.`),
         w('ricostruzione'),

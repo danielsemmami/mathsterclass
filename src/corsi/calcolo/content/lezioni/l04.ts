@@ -56,8 +56,8 @@ Una matrice rettangolare alta può avere le colonne ortonormali, come quella for
         ]),
         p(r`Le rotazioni hanno determinante $1$, le riflessioni $-1$. Per controllare se una matrice è ortogonale si fanno due verifiche. Ogni colonna deve avere somma dei quadrati uguale a 1, e ogni coppia di colonne deve avere prodotto scalare 0. Se una colonna sola ha norma diversa da 1 hai già finito.`),
         ex('È ortogonale?', r`$U = \dfrac13\begin{pmatrix} 2 & 1 & 2 \\ 2 & -2 & -1 \\ 1 & 2 & -2 \end{pmatrix}$. Conviene lavorare sugli interi e pensare al $\tfrac13$ alla fine.`, [
-          [r`4 + 4 + 1 = 9,\quad 1 + 4 + 4 = 9,\quad 4 + 1 + 4 = 9`, r`Diviso $3^2$ viene 1 per ogni colonna.`],
-          [r`2 - 4 + 2 = 0,\quad 4 - 2 - 2 = 0,\quad 2 + 2 - 4 = 0`, r`Le colonne sono ortogonali a due a due. Quindi $U$ è ortogonale.`],
+          [r`4 + 4 + 1 = 9,\quad\br 1 + 4 + 4 = 9,\quad\br 4 + 1 + 4 = 9`, r`Diviso $3^2$ viene 1 per ogni colonna.`],
+          [r`2 - 4 + 2 = 0,\quad\br 4 - 2 - 2 = 0,\quad\br 2 + 2 - 4 = 0`, r`Le colonne sono ortogonali a due a due. Quindi $U$ è ortogonale.`],
         ]),
         trap(r`Ortogonale non vuol dire simmetrica, né uguale alla propria inversa. La rotazione $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ è ortogonale e non è nessuna delle due. Quello che segue sempre è che è **non singolare**. E attenzione alla frase *le colonne sono vettori ortogonali*, che non basta, devono anche avere norma 1.`),
         q(r`$U$ è una matrice ortogonale. Quale affermazione è sempre vera?`, [r`$U = U^{-1}$`, r`$U$ è simmetrica`, r`$U$ è non singolare`], 2, r`$\det U = \pm 1$, che non è zero. Le altre due valgono solo per qualche matrice ortogonale, non per tutte.`),
@@ -80,7 +80,7 @@ C’è anche un modo con gli autovalori, e lo trovi alla fine della prossima sez
         ex('Sylvester passo per passo', r`$S = \begin{pmatrix} 4 & 2 & 2 \\ 2 & 5 & 1 \\ 2 & 1 & 5 \end{pmatrix}$`, [
           [r`4 > 0`],
           [r`4 \cdot 5 - 2 \cdot 2 = 16 > 0`],
-          [r`4\,(25 - 1) - 2\,(10 - 2) + 2\,(2 - 10) = 96 - 16 - 16 = 64 > 0`, r`Tutti positivi, quindi $S$ è definita positiva.`],
+          [r`4\,(25 - 1) - 2\,(10 - 2) + 2\,(2 - 10) \br = 96 - 16 - 16 = 64 > 0`, r`Tutti positivi, quindi $S$ è definita positiva.`],
         ]),
         q(r`$A = \begin{pmatrix} 2 & 2 & -1 \\ 2 & 0 & 2 \\ -1 & 2 & 3 \end{pmatrix}$. Che cosa puoi dire?`, ['È simmetrica e definita positiva', 'È simmetrica ma non definita positiva', 'Non è simmetrica'], 1, r`È simmetrica, ma $a_{22} = 0$. Con $x = e_2$ si ottiene $x^T A x = 0$, e per la definizione serve strettamente maggiore. Non occorre nessun determinante.`),
       ],

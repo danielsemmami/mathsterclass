@@ -316,6 +316,12 @@ html:not([data-corso]) body {
 .cod-nota {
   color: var(--color-lead);
 }
+/* una nota che non ci sta passa intera alla riga dopo, invece di lasciare il cancelletto da solo */
+.foglio-breve .cod-nota {
+  display: inline-block;
+  max-width: 100%;
+  padding-left: 2ch;
+}
 /* un pezzo di codice in mezzo a un testo */
 .foglio-breve {
   position: relative;

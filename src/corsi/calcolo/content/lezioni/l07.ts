@@ -47,16 +47,16 @@ Il pezzo fra parentesi, $Ux$, è un vettore che ancora non conosci. Gli si dà u
           ['b', 'x', r`È la soluzione. Adesso $y$ si conosce e in $Ux = y$ manca solo $x$. $U$ è triangolare superiore e si va all’indietro.`],
         ]),
         ex('LU dall’inizio alla fine', r`$A = \begin{pmatrix} 2 & 1 \\ 6 & 5 \end{pmatrix}$ e $b = \begin{pmatrix} 3 \\ 11 \end{pmatrix}$. Dal capitolo 5 si sa che $L = \begin{pmatrix} 1 & 0 \\ 3 & 1 \end{pmatrix}$ e $U = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$.`, [
-          [r`Ly = b \;\Rightarrow\; y_1 = 3, \quad 3 \cdot 3 + y_2 = 11 \;\Rightarrow\; y = (3, 2)^T`, r`In avanti. È il conto di prima.`],
-          [r`Ux = y \;\Rightarrow\; 2x_2 = 2, \quad 2x_1 + x_2 = 3 \;\Rightarrow\; x = (1, 1)^T`, r`All’indietro, con $y$ come termine noto.`],
+          [r`Ly = b \;\Rightarrow\; y_1 = 3, \quad\br 3 \cdot 3 + y_2 = 11 \;\Rightarrow\; y = (3, 2)^T`, r`In avanti. È il conto di prima.`],
+          [r`Ux = y \;\Rightarrow\; 2x_2 = 2, \quad\br 2x_1 + x_2 = 3 \;\Rightarrow\; x = (1, 1)^T`, r`All’indietro, con $y$ come termine noto.`],
           [r`A\,(1, 1)^T = (3, 11)^T`, r`Il controllo torna.`],
         ]),
         p(r`E $y$ che cos’è? È il termine noto che avresti alla fine dell’eliminazione di Gauss. Mentre togliendo righe $A$ diventa $U$, le stesse mosse trasformano $b$ in $y$. Nell’esempio si toglie tre volte la prima riga, e $11 - 3\cdot3 = 2$ è proprio $y_2$.
 
 Con **Cholesky** il ragionamento è identico. $A = LL^T$, quindi $L\,(L^Tx) = b$ e il nome $y$ si dà a $L^Tx$. La matrice $L^T$ è la trasposta di una triangolare inferiore, quindi è triangolare **superiore** e fa il lavoro di $U$.`),
         ex('Lo stesso con Cholesky', r`$A = \begin{pmatrix} 4 & 2 \\ 2 & 5 \end{pmatrix}$, $b = \begin{pmatrix} 8 \\ 12 \end{pmatrix}$ e $L = \begin{pmatrix} 2 & 0 \\ 1 & 2 \end{pmatrix}$.`, [
-          [r`Ly = b \;\Rightarrow\; 2y_1 = 8, \quad y_1 + 2y_2 = 12 \;\Rightarrow\; y = (4, 4)^T`, r`In avanti.`],
-          [r`L^Tx = y \;\Rightarrow\; 2x_2 = 4, \quad 2x_1 + x_2 = 4 \;\Rightarrow\; x = (1, 2)^T`, r`All’indietro, perché $L^T = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$ è superiore.`],
+          [r`Ly = b \;\Rightarrow\; 2y_1 = 8, \quad\br y_1 + 2y_2 = 12 \;\Rightarrow\; y = (4, 4)^T`, r`In avanti.`],
+          [r`L^Tx = y \;\Rightarrow\; 2x_2 = 4, \quad\br 2x_1 + x_2 = 4 \;\Rightarrow\; x = (1, 2)^T`, r`All’indietro, perché $L^T = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$ è superiore.`],
         ]),
         p(r`Con il pivoting si conosce $PA = LU$. Moltiplicando per $P$ tutti e due i lati di $Ax = b$ si ottiene $LUx = Pb$. Se le righe di $A$ sono state scambiate, anche i numeri di $b$ vanno scambiati allo stesso modo.
 
@@ -69,7 +69,7 @@ Il vantaggio grosso arriva quando i termini noti sono tanti. La fattorizzazione 
 | $A = LL^T$ | $Ly = b$ | $L^Tx = y$ |`),
         ex('Con il pivoting', r`$PA = LU$ con $b = (3, 0, 7)^T$, e $P$ scambia la prima e la terza riga. I fattori sono quelli del capitolo 5.`, [
           [r`Pb = (7, 0, 3)^T`, r`Prima si permuta il termine noto.`],
-          [r`y_1 = 7, \quad y_2 = 0 - \tfrac12\cdot7 = -\tfrac72, \quad y_3 = 3 + \tfrac47\cdot\left(-\tfrac72\right) = 1`],
+          [r`y_1 = 7, \quad y_2 = 0 - \tfrac12\cdot7 = -\tfrac72, \quad\br y_3 = 3 + \tfrac47\cdot\left(-\tfrac72\right) = 1`],
           [r`x_3 = -1, \quad x_2 = 2, \quad x_1 = 1`, r`Dal basso verso l’alto con $U$.`],
         ]),
         trap(r`Con $PA = LU$ si risolve $Ly = Pb$ **e poi** $Ux = y$. Anche l’ordine fa parte della risposta. In un appello le due equazioni erano giuste ma scritte al contrario, e la risposta corretta era *nessuna delle altre*. Qualche chiave vecchia accetta $Ly = P^{-1}b$, che è giusto solo se si intende $A = PLU$ oppure se $P$ è un solo scambio.`),
@@ -97,11 +97,11 @@ $$K_p(A) = \|A\|_p\,\|A^{-1}\|_p$$
 
 La $p$ in basso dice **quale norma** si usa per misurare le due matrici. Le norme sono quelle del capitolo 4.
 
-| Simbolo | Norma | Come si calcola |
-|---|---|---|
-| $K_1(A)$ | norma 1 | massima somma per **colonne** di $A$, per la stessa cosa fatta su $A^{-1}$ |
-| $K_\infty(A)$ | norma infinito | massima somma per **righe** di $A$, per la stessa cosa fatta su $A^{-1}$ |
-| $K_2(A)$ | norma 2 | $\sigma_{\max}/\sigma_{\min}$, il valore singolare più grande diviso il più piccolo |`),
+| Simbolo | Come si calcola |
+|---|---|
+| $K_1(A)$ | Con la norma 1. La massima somma per **colonne** dei valori assoluti di $A$, moltiplicata per quella di $A^{-1}$ |
+| $K_\infty(A)$ | Con la norma infinito. La massima somma per **righe** dei valori assoluti di $A$, moltiplicata per quella di $A^{-1}$ |
+| $K_2(A)$ | Con la norma 2. Il valore singolare più grande diviso il più piccolo, $\sigma_{\max}/\sigma_{\min}$ |`),
         p(r`Perché in norma 2 esce un rapporto? La norma 2 di $A$ è il suo valore singolare più grande, $\sigma_{\max}$. L’inversa fa il percorso al contrario, quindi i suoi valori singolari sono $1/\sigma_i$, e il più grande di questi è $1/\sigma_{\min}$. Il prodotto è $\sigma_{\max}/\sigma_{\min}$.
 
 Quando si scrive solo $K(A)$ la norma si può scegliere, purché sia sempre la stessa. I valori cambiano un po’ da una norma all’altra, il giudizio sulla matrice resta quello. Il più piccolo possibile è $1$. Se $K(A)$ è circa $10^k$, si possono perdere circa $k$ cifre.`),

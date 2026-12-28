@@ -114,7 +114,7 @@ function Worked({ b }: { b: Extract<Block, { k: 'ex' }> }) {
       <ol className="mt-3 flex flex-col">
         {b.steps.slice(0, n).map(([tex, note], i) => (
           <motion.li key={i} initial={i ? { opacity: 0, y: -8 } : false} animate={{ opacity: 1, y: 0 }} className="worked-step">
-            <M block className="!my-0">
+            <M block inizio className="!my-0">
               {tex}
             </M>
             {note && <Txt t={note} className="worked-note" />}

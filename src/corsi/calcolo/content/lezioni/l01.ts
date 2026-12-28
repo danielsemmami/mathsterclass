@@ -118,7 +118,7 @@ In base 2 la prima cifra della mantissa è per forza 1. Un’informazione che si
         p(r`Prima di tagliare si controlla l’esponente. Se è più grande di $U$ c’è **overflow** e il numero diventa infinito. Se è più piccolo di $L$ c’è **underflow** e di solito diventa zero.`),
         thm('Errore di rappresentazione', r`Se $x$ è nell’intervallo dei numeri rappresentabili di $F(\beta, t, L, U)$, allora
 
-$$\frac{|\mathrm{fl}(x) - x|}{|x|} < \begin{cases} \tfrac12\,\beta^{1-t} & \text{arrotondando} \\ \beta^{1-t} & \text{troncando} \end{cases}$$
+$$\frac{|\mathrm{fl}(x) - x|}{|x|} < \br \begin{cases} \tfrac12\,\beta^{1-t} & \text{arrotondando} \\ \beta^{1-t} & \text{troncando} \end{cases}$$
 
 La quantità $\mathrm{eps} = \tfrac12\,\beta^{1-t}$ si chiama **precisione di macchina**.`, [
           r`Scriviamo $x = m \cdot \beta^p$ e $\mathrm{fl}(x) = \tilde m \cdot \beta^p$. Il troncamento cancella le cifre dalla $t+1$ in poi, che insieme valgono meno di $\beta^{-t}$. L’arrotondamento sceglie il più vicino fra due numeri distanti $\beta^{-t}$, quindi sbaglia al massimo di $\tfrac12 \beta^{-t}$.`,

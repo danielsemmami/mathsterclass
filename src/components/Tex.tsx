@@ -101,10 +101,13 @@ function Block({ tex, className, inizio }: { tex: string; className: string; ini
   return <div ref={box} className={`math-block ${className}`} tabIndex={-1} style={fit.k < 1 ? { ['--k' as string]: fit.k } : undefined} dangerouslySetInnerHTML={{ __html: html }} />
 }
 
+/** Fino a una decina di segni una formula resta intera a fine riga. Le più lunghe si spezzano, altrimenti uscirebbero dalle colonne strette. */
+const corta = (tex: string) => !tex.includes('\\begin') && tex.replace(/\\[a-zA-Z]+/g, 'x').replace(/\\.|[{}_^\s]/g, '').length <= 10
+
 /** Con «inizio» le righe andate a capo partono tutte dallo stesso punto, altrimenti stanno centrate. */
 export const M = memo(function M({ children, block, inizio, className = '' }: { children: string; block?: boolean; inizio?: boolean; className?: string }) {
   if (block) return <Block tex={children} className={className} inizio={inizio} />
-  return <span className={`math ${className}`} dangerouslySetInnerHTML={{ __html: texHtml(children) }} />
+  return <span className={`math ${corta(children) ? 'whitespace-nowrap ' : ''}${className}`} dangerouslySetInnerHTML={{ __html: texHtml(children) }} />
 })
 
 /** Per i pulsanti che contengono solo una formula. Chi ascolta la pagina sente le parole, chi la guarda vede la formula. */

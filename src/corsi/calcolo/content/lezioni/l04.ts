@@ -102,7 +102,7 @@ dove la **traccia** è la somma della diagonale. Se la matrice è diagonale o tr
         ex('Autovalori di una 2 per 2', r`La matrice è $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$.`, r`Trova gli autovalori di $A$ e un autovettore per il più grande.`, [
           [r`Calcola la traccia, cioè la somma della diagonale, e il determinante.`, r`\operatorname{tr} A = 4 \qquad \det A = 3`],
           [r`Scrivi l’equazione $\lambda^2 - (\operatorname{tr} A)\,\lambda + \det A = 0$ e trova le due soluzioni.`, r`\lambda^2 - 4\lambda + 3 = (\lambda - 1)(\lambda - 3) = 0`, r`Quindi $\lambda_1 = 3$ e $\lambda_2 = 1$.`],
-          [r`Per $\lambda = 3$ cerca un vettore $v$ diverso da zero con $(A - 3I)v = 0$.`, r`(A - 3I)v = 0 \;\Rightarrow\; v_1 = v_2 \;\Rightarrow\; v = (1, 1)^T`, r`Vanno bene anche tutti i suoi multipli.`],
+          [r`Per $\lambda = 3$ cerca un vettore $v$ diverso da zero con $(A - 3I)v = 0$.`, r`(A - 3I)v = 0 \;\Rightarrow\; v_1 = v_2 \;\Rightarrow \br v = (1, 1)^T`, r`Vanno bene anche tutti i suoi multipli.`],
           [r`Controlla moltiplicando $A$ per il vettore trovato.`, r`A(1,1)^T = (3, 3)^T`, r`È proprio $3$ volte $(1, 1)^T$. Questo controllo costa una moltiplicazione e va sempre fatto.`],
         ]),
         thm('Teorema spettrale', r`Se $A$ è reale e **simmetrica**, i suoi autovalori sono reali e si può scegliere una base **ortonormale** di autovettori. In formule $A = V \Lambda V^T$ con $V$ ortogonale e $\Lambda$ diagonale.`),

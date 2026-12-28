@@ -81,7 +81,7 @@ L’alternativa è valutare la pendenza nel punto di **arrivo**, $y_{n+1} = y_n 
 
 Anche le equazioni con la derivata seconda si riportano a questo caso, dando un nome alla derivata prima. In una molla con attrito $x$ è la posizione, $v$ la velocità, $\omega$ dice quanto è rigida la molla e $\gamma$ quanto attrito c’è.
 
-$$x'' + \gamma x' + \omega^2x = 0 \quad\Longrightarrow\quad \begin{cases} x' = v \\ v' = -\omega^2x - \gamma v \end{cases}$$`),
+$$x'' + \gamma x' + \omega^2x = 0 \quad\Longrightarrow \quad \br \begin{cases} x' = v \\ v' = -\omega^2x - \gamma v \end{cases}$$`),
         w('molla'),
         py(`
 # f       la pendenza, cioè il lato destro di y' = f(t, y)

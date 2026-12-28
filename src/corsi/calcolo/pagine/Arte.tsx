@@ -112,7 +112,7 @@ export default function Arte() {
         <div className="mx-auto w-full max-w-[min(100%,calc(100vh-8rem))]">
           <div
             ref={foglio}
-            className="relative aspect-square w-full touch-none select-none overflow-hidden rounded-(--radius-scheda) border-[1.5px] border-line"
+            className="relative aspect-square w-full touch-pan-y select-none overflow-hidden rounded-(--radius-scheda) border-[1.5px] border-line"
             onPointerDown={(e) => {
               const i = Number((e.target as HTMLElement).closest('[data-zero]')?.getAttribute('data-zero') ?? -1)
               preso.current = i
@@ -126,6 +126,7 @@ export default function Arte() {
               else setTocco(daTela(e))
             }}
             onPointerUp={() => (preso.current = -1)}
+            onPointerCancel={() => (preso.current = -1)}
           >
             <canvas ref={tela} className="block h-full w-full cursor-crosshair" role="img" aria-label="Bacini di attrazione del metodo di Newton, una regione colorata per ogni zero" />
             {via && (

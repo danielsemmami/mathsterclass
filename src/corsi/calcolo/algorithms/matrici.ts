@@ -271,7 +271,7 @@ export const lu: Algorithm = {
     { key: 'A', label: 'La matrice $A$', type: 'matrice', righe: 3, colonne: 3, max: 50 },
     { key: 'piv', label: 'Scambi di righe', type: 'select', options: [{ value: 'si', label: 'Pivoting parziale' }, { value: 'no', label: 'Senza scambi' }] },
   ],
-  defaults: { A: [[2, 1, 1], [4, -6, 0], [-2, 7, 2]], piv: 'si' },
+  defaults: { A: [[1, 3, 2], [4, 4, 0], [2, 8, 1]], piv: 'si' }, // un'altra matrice rispetto alla lezione, che la soluzione la mostra
   random: (r) => {
     if (r.next() < 0.6) {
       // costruita da L e U con numeri piccoli, così senza scambi restano interi

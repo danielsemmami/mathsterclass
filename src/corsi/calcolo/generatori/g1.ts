@@ -151,20 +151,20 @@ const cap2: Generator[] = [
     },
   },
   {
-    id: 'c-lambda', chapter: 2, name: 'Funzioni in una riga', level: 1,
+    id: 'c-lambda', chapter: 2, name: 'Che cosa restituisce', level: 1,
     gen(g) {
       const [x, y] = [g.int(-4, 6), g.int(-4, 6)]
       const F = [
-        { t: 'x*y if x > y else x + y', f: (a: number, b: number) => (a > b ? a * b : a + b) },
-        { t: 'x if x > y else y', f: (a: number, b: number) => (a > b ? a : b) },
-        { t: 'x**2 if x < 0 else y - x', f: (a: number, b: number) => (a < 0 ? a * a : b - a) },
-        { t: 'x - y if x >= y else y - x', f: (a: number, b: number) => (a >= b ? a - b : b - a) },
-        { t: '2*x if y == 0 else x + y**2', f: (a: number, b: number) => (b === 0 ? 2 * a : a + b * b) },
-        { t: '1 if x*y > 0 else -1 if x*y < 0 else 0', f: (a: number, b: number) => Math.sign(a * b) },
+        { se: 'x > y', si: 'x * y', no: 'x + y', f: (a: number, b: number) => (a > b ? a * b : a + b) },
+        { se: 'x > y', si: 'x', no: 'y', f: (a: number, b: number) => (a > b ? a : b) },
+        { se: 'x < 0', si: 'x**2', no: 'y - x', f: (a: number, b: number) => (a < 0 ? a * a : b - a) },
+        { se: 'x >= y', si: 'x - y', no: 'y - x', f: (a: number, b: number) => (a >= b ? a - b : b - a) },
+        { se: 'y == 0', si: '2 * x', no: 'x + y**2', f: (a: number, b: number) => (b === 0 ? 2 * a : a + b * b) },
+        { se: 'x * y > 0', si: 'x + y', no: 'x - y', f: (a: number, b: number) => (a * b > 0 ? a + b : a - b) },
       ]
       const f = g.pick(F)
       const v = f.f(x, y)
-      return quanto(`Sia ~f = lambda x, y: ${f.t}~. Quanto vale ~f(${x}, ${y})~?`, v, `Si guarda prima la condizione dopo ~if~ con $x = ${x}$ e $y = ${y}$. Se è vera vale quello che sta prima di ~if~, altrimenti quello che sta dopo ~else~. Il risultato è $${v}$.`, 1e-9, 'numero')
+      return quanto(`Quanto vale ~f(${x}, ${y})~?\n\`\`\`\ndef f(x, y):\n    if ${f.se}:\n        return ${f.si}\n    return ${f.no}\n\`\`\``, v, `Si mette $x = ${x}$ e $y = ${y}$ nella condizione dopo ~if~. Se è vera la funzione finisce con ~return ${f.si}~, altrimenti arriva a ~return ${f.no}~. Il risultato è $${v}$.`, 1e-9, 'numero')
     },
   },
   {

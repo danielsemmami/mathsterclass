@@ -10,11 +10,23 @@ import { M } from './Tex'
   Le formule scritte in chiaro, come Θ(n log n), vengono riconosciute da sole.
 */
 const inChiaro = () => corso?.testi !== 'dollari'
+const CHIARO = /\*\*[^*]+\*\*|`[^`]+`|\$[^$]+\$|~[^~]+~/.source
+// un pezzo senza asterischi, dove codice e formule valgono per intero
+const PEZZO = /(?:[^*$~]|\$[^$]+\$|~[^~]+~)/.source
+// grassetto e corsivo possono stare uno dentro l'altro
+const DOLLARI = [
+  String.raw`\*\*(?:${PEZZO}|\*(?!\*)${PEZZO}+\*(?!\*))+\*\*`,
+  /`[^`]+`|\$[^$]+\$|~[^~]+~/.source,
+  String.raw`\*(?![\s*])(?:${PEZZO}|\*\*${PEZZO}+\*\*)+\*`,
+].join('|')
+/** Quello che resta fuori da grassetti, corsivi, formule e codice. Serve ai test per trovare gli asterischi dimenticati. */
+export const avanzi = (s: string, auto = false): string =>
+  s.replace(new RegExp(auto ? CHIARO : DOLLARI, 'g'), (t) => (t.startsWith('**') ? avanzi(t.slice(2, -2), auto) : t[0] === '*' ? avanzi(t.slice(1, -1), auto) : ' '))
 
 export function inline(s: string, keyBase = '', auto = inChiaro()): ReactNode[] {
   const out: ReactNode[] = []
   // il corsivo *così* vale solo nei testi scritti con $…$: altrove l'asterisco è una nota
-  const re = auto ? /(\*\*[^*]+\*\*|`[^`]+`|\$[^$]+\$|~[^~]+~)/g : /(\*\*(?:[^*$]|\$[^$]+\$)+\*\*|`[^`]+`|\$[^$]+\$|~[^~]+~|\*(?:[^*\s$]|\$[^$]+\$)(?:[^*$]|\$[^$]+\$)*\*)/g
+  const re = new RegExp(auto ? CHIARO : DOLLARI, 'g')
   let last = 0
   let m: RegExpExecArray | null
   let k = 0

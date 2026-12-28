@@ -167,7 +167,7 @@ export function GraphLab() {
             <div className="flex flex-wrap items-center gap-2 border-b border-line bg-teal-soft px-4 py-2 text-sm font-medium">
               <span>{sel !== null ? `Hai scelto il vertice ${sel}. Tocca un altro vertice per collegarli (peso ${nextW}).` : n >= MAXN ? 'Si arriva a 10 vertici. Tocca due vertici per collegarli.' : 'Tocca il foglio per aggiungere un vertice, poi tocca due vertici per collegarli. Trascinandoli li sposti.'}</span>
             </div>
-            <svg ref={svgRef} viewBox="0 0 100 100" className="block w-full touch-none select-none bg-[radial-gradient(#cdc8e6_0.6px,transparent_0.6px)] [background-size:16px_16px]" style={{ maxHeight: 560 }} onPointerDown={onBg} onPointerMove={onMove} onPointerUp={onUp} role="application" aria-label="Editor del grafo">
+            <svg ref={svgRef} viewBox="0 0 100 100" className="block w-full touch-pan-y select-none bg-[radial-gradient(#cdc8e6_0.6px,transparent_0.6px)] [background-size:16px_16px]" style={{ maxHeight: 560 }} onPointerDown={onBg} onPointerMove={onMove} onPointerUp={onUp} role="application" aria-label="Editor del grafo">
               <rect className="bg" x={0} y={0} width={100} height={100} fill="transparent" />
               <defs>
                 <marker id="ed-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
@@ -219,7 +219,7 @@ export function GraphLab() {
                 const on = sel === v
                 const isS = needsSource && source === v
                 return (
-                  <motion.g key={i} initial={{ scale: 0 }} animate={{ scale: 1 }} onPointerDown={(e) => onNodeDown(e, i)} className="cursor-grab active:cursor-grabbing">
+                  <motion.g key={i} initial={{ scale: 0 }} animate={{ scale: 1 }} onPointerDown={(e) => onNodeDown(e, i)} style={{ touchAction: 'none' }} className="cursor-grab active:cursor-grabbing">
                     <circle cx={p[0] + 0.8} cy={p[1] + 0.8} r={R} fill={on ? '#ee829c' : '#4fc0b5'} />
                     <circle cx={p[0]} cy={p[1]} r={R} fill={on ? '#fbe6eb' : isS ? '#f7bf3c' : 'white'} stroke="#15213a" strokeWidth={0.8} />
                     <text x={p[0]} y={p[1]} dy="1.3" textAnchor="middle" fontSize={3.8} fontWeight={600} fill="#15213a" style={{ fontFamily: "'Literata Variable'", pointerEvents: 'none' }}>

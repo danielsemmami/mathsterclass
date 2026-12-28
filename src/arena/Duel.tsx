@@ -201,7 +201,7 @@ function Match({ ch, goal, onClose }: { ch: number[]; goal: number; onClose: () 
                     }}
                     onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && answer(who, i)}
                     disabled={s.done || mine !== null}
-                    className={`relative grid min-h-[clamp(64px,11dvh,110px)] touch-none select-none place-items-center rounded-2xl border-[1.5px] border-line text-ink transition-transform active:scale-95 ${right ? 'bg-yellow' : bad ? 'shake bg-red-soft' : 'bg-white'} ${(mine !== null || s.done) && !right && !bad ? 'opacity-55' : ''}`}
+                    className={`relative grid min-h-[clamp(64px,11dvh,110px)] touch-manipulation select-none place-items-center rounded-2xl border-[1.5px] border-line text-ink transition-transform active:scale-95 ${right ? 'bg-yellow' : bad ? 'shake bg-red-soft' : 'bg-white'} ${(mine !== null || s.done) && !right && !bad ? 'opacity-55' : ''}`}
                   >
                     {s.q.math && corso.testi === 'chiaro' ? <M className="text-[clamp(19px,2.6vw,27px)]">{o}</M> : <span className={`px-1.5 font-display font-semibold leading-tight ${s.q.math ? 'text-[clamp(16px,2.2vw,23px)]' : 'text-[clamp(20px,2.8vw,30px)]'}`}>{inline(o)}</span>}
                     {right && <Check size={18} strokeWidth={4} className="absolute right-2 top-2" />}

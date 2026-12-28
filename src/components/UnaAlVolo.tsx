@@ -8,6 +8,7 @@ import { bus, celebrate } from '../lib/bus'
 import { medio, chInk } from '../lib/palette'
 import { useProgress } from '../lib/progress'
 import { makeRng } from '../lib/rng'
+import { chiaveFrase } from '../lib/ripasso'
 import { T as Testo } from './Tex'
 
 type CartaProps = { fatto: Fact; detto: boolean | null; fermo: boolean | null; onDetto: (v: boolean, el: Element) => void }
@@ -52,7 +53,7 @@ const Carta = forwardRef<HTMLDivElement, CartaProps>(function Carta({ fatto: [ca
 
 /** Una frase da giudicare subito, senza tempo e senza punteggio finale. */
 export function UnaAlVolo() {
-  const { addXp } = useProgress()
+  const { p, addXp, flag } = useProgress()
   const fermo = useReducedMotion()
   const [mazzo] = useState(() => makeRng().shuffle([...corso.facts]))
   const [i, setI] = useState(0)
@@ -68,7 +69,12 @@ export function UnaAlVolo() {
     setFila(giusto ? fila + 1 : 0)
     bus.emit({ type: 'sound', kind: giusto ? 'ok' : 'ko' })
     if (giusto) {
-      addXp(2)
+      // ogni frase dà punti una volta sola
+      const chiave = chiaveFrase(fatto[1])
+      if (!p.flags[chiave]) {
+        flag(chiave)
+        addXp(2)
+      }
       celebrate(el, 0.7)
     }
   }

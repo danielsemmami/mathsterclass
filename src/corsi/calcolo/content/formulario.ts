@@ -64,7 +64,7 @@ export const FORMULARIO: { ch: number; voci: Formula[] }[] = [
     { n: 'Componenti principali', f: r`X_c = U\Sigma V^T \qquad \mathrm{var}_i = \frac{\sigma_i^2}{N - 1}`, t: r`Prima si toglie la media da ogni colonna. Le coordinate nuove sono $X_cV = U\Sigma$.` },
   ] },
   { ch: 7, voci: [
-    { n: 'Numero di condizionamento', f: r`K(A) = \|A\|\,\|A^{-1}\| \ge 1`, t: r`In norma 2 diventa $\frac{\sigma_{\max}}{\sigma_{\min}}$.` },
+    { n: 'Numero di condizionamento', f: r`K(A) = \|A\|\,\|A^{-1}\| \ge 1`, t: r`Per $A$ quadrata e non singolare. $K_1$ usa le somme per colonne, $K_\infty$ quelle per righe, $K_2$ vale $\frac{\sigma_{\max}}{\sigma_{\min}}$.` },
     { n: 'Quanto cresce l’errore', f: r`\frac{\|\delta x\|}{\|x\|} \le K(A)\,\frac{\|\delta b\|}{\|b\|}`, t: r`È il caso peggiore. Con $K = 10^k$ si possono perdere $k$ cifre.` },
     { n: 'Sostituzione in avanti', f: r`y_i = \frac{1}{\ell_{ii}}\Big(b_i - \sum_{j<i}\ell_{ij}y_j\Big)`, t: r`Si parte dalla prima riga.` },
     { n: 'Sostituzione all’indietro', f: r`x_i = \frac{1}{u_{ii}}\Big(y_i - \sum_{j>i}u_{ij}x_j\Big)`, t: r`Si parte dall’ultima riga.` },
@@ -87,7 +87,7 @@ export const FORMULARIO: { ch: number; voci: Formula[] }[] = [
   { ch: 10, voci: [
     { n: 'Esistenza', f: r`f(a)\,f(b) < 0 \;\Rightarrow\; \text{almeno uno zero in } (a, b)`, t: r`Con $f$ continua. Il viceversa non vale.` },
     { n: 'Ordine di convergenza', f: r`|x_{k+1} - x^*| \le C\,|x_k - x^*|^p`, t: r`$p = 1$ lineare, $p = 2$ quadratico.` },
-    { n: 'Bisezione', f: r`|c_k - x^*| \le \frac{b - a}{2^k} \qquad k \ge \log_2\frac{b - a}{\varepsilon}`, t: r`Conta solo la lunghezza dell’intervallo, la funzione non c’entra.` },
+    { n: 'Bisezione', f: r`|c_k - x^*| \le \frac{b - a}{2^k} < \delta \qquad k > \log_2\frac{b - a}{\delta}`, t: r`$\delta$ è la precisione che vuoi. Conta solo la lunghezza dell’intervallo, la funzione non c’entra.` },
     { n: 'Punto fisso', f: r`x_{k+1} = g(x_k) \qquad |x_k - x^*| \le \frac{L^k}{1 - L}\,|x_1 - x_0|`, t: r`Se $g$ porta $[a, b]$ in sé e $|g'| \le L < 1$ converge da ogni punto.` },
     { n: 'Newton', f: r`x_{k+1} = x_k - \frac{f(x_k)}{f'(x_k)}`, t: r`Quadratico vicino a uno zero semplice, lineare su uno zero doppio.` },
     { n: 'Condizionamento di una funzione', f: r`\left|\frac{x\,f'(x)}{f(x)}\right|`, t: r`Di quanto si moltiplica un piccolo errore relativo su $x$.` },

@@ -9,6 +9,7 @@ import { INK, chInk, chOnInk } from '../lib/palette'
 import { Testata } from '../components/Testata'
 import { mastery, useProgress } from '../lib/progress'
 import { sospendi, useRipresa } from '../lib/ritorno'
+import { chiaveQ } from '../lib/ripasso'
 import { makeRng } from '../lib/rng'
 import { IndiceScritto } from '../scritto/Indice'
 
@@ -118,7 +119,8 @@ function Practice() {
 
   const onResult = (ok: boolean) => {
     if (!current) return
-    const gained = record(current.gen.id, ok, 8 + current.gen.level * 4, current.gen.chapter)
+    const saputa = !!current.ex.id && (p.carte[chiaveQ(current.ex.id)]?.b ?? 0) > 0
+    const gained = record(current.gen.id, ok, saputa ? 0 : 8 + current.gen.level * 4, current.gen.chapter)
     setSession((s) => ({ ok: s.ok + (ok ? 1 : 0), total: s.total + 1, xp: s.xp + (ok ? gained : 0) }))
   }
 

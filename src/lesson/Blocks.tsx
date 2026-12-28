@@ -10,6 +10,7 @@ import { algoDi, corso } from '../corsi/attivo'
 import type { Block, InkKey } from './tipi'
 import { celebrate } from '../lib/bus'
 import { useProgress } from '../lib/progress'
+import { chiaveFrase } from '../lib/ripasso'
 
 const Txt = ({ t, className = '' }: { t: string; className?: string }) => <Md text={t} auto={false} className={`lettura ${className}`} />
 
@@ -137,7 +138,7 @@ function Worked({ b }: { b: Extract<Block, { k: 'ex' }> }) {
 
 /* ------------------------------------------------ domanda di controllo */
 function Check1({ b, chapter }: { b: Extract<Block, { k: 'q' }>; chapter: number }) {
-  const { record } = useProgress()
+  const { p, record, flag } = useProgress()
   const [got, setGot] = useState<number | null>(null)
   const [tried, setTried] = useState<number[]>([])
   const ref = useRef<HTMLDivElement>(null)
@@ -146,7 +147,11 @@ function Check1({ b, chapter }: { b: Extract<Block, { k: 'q' }>; chapter: number
     if (right || tried.includes(i)) return
     setGot(i)
     if (i === b.ok) {
-      if (!tried.length) record(`lezione:${chapter}`, true, 8, chapter)
+      if (!tried.length) {
+        const chiave = chiaveFrase(b.q)
+        record(`lezione:${chapter}`, true, p.flags[chiave] ? 0 : 8, chapter)
+        if (!p.flags[chiave]) flag(chiave)
+      }
       celebrate(ref.current, 0.5)
     } else {
       if (!tried.length) record(`lezione:${chapter}`, false, 0, chapter)

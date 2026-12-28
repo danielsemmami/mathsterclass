@@ -9,6 +9,7 @@ const Study = lazy(() => import('./pages/Study'))
 const Cards = lazy(() => import('./pages/Cards'))
 const Plan = lazy(() => import('./pages/Plan'))
 const Phone = lazy(() => import('./pages/Phone'))
+const Novita = lazy(() => import('./pages/Novita'))
 const AlgorithmPage = lazy(() => import('./pages/AlgorithmPage'))
 const Practice = lazy(() => import('./pages/Practice'))
 const Daily = lazy(() => import('./pages/Daily'))
@@ -32,6 +33,7 @@ export function App({ corso }: { corso: Corso }) {
             <Route path="carte" element={<Cards />} />
             <Route path="piano" element={<Plan />} />
             <Route path="telefono" element={<Phone />} />
+            <Route path="novita" element={<Novita />} />
             <Route path="algoritmo/:id" element={<AlgorithmPage />} />
             <Route path="esercizi" element={<Practice />} />
             <Route path="scritto/:fam" element={<Scritto />} />

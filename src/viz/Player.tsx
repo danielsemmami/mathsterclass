@@ -1,5 +1,6 @@
 import { COL_MOUSE } from '../lib/tastiera'
 import { CambiaSegno } from '../components/CambiaSegno'
+import { TastiNumero } from '../components/TastiNumero'
 import { T } from '../components/Tex'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Check, ChevronFirst, ChevronLast, Eye, Lightbulb, Pause, Play, RotateCcw, StepBack, StepForward, Volume2, VolumeX, X } from 'lucide-react'
@@ -40,6 +41,15 @@ function altezzaNota(v: View): number | null {
   const i = (['swap', 'compare', 'active', 'path', 'done'] as const).map((t) => Object.entries(v.tones ?? {}).find(([, x]) => x === t)?.[0]).find((x) => x !== undefined)
   if (i === undefined || !Number.isFinite(num[+i])) return null
   return 220 + (640 * Math.abs(num[+i])) / Math.max(1, ...num.filter(Number.isFinite).map(Math.abs))
+}
+
+/** Finché la domanda è aperta la riga che contiene già il conto resta coperta. */
+export function copri(v: View, ask: Ask): View {
+  if (ask.type !== 'number') return v
+  if (v.kind === 'stack') return { ...v, views: v.views.map((x) => copri(x, ask)) }
+  if (v.kind !== 'formula') return v
+  const cosa = /\$([^$]+)\$/.exec(ask.prompt)?.[1]
+  return cosa ? { ...v, righe: v.righe.map((t) => (t.startsWith(`${cosa} = `) ? `${cosa} = \\;?` : t)) } : v
 }
 
 function checkAnswer(ask: Ask, value: string | number): boolean {
@@ -107,6 +117,7 @@ export function Player({ frames, pseudo, mode, onAnswer, sotto }: Props) {
   const [showHint, setShowHint] = useState(false)
   const timer = useRef<number | null>(null)
   const stageRef = useRef<HTMLDivElement>(null)
+  const campo = useRef<HTMLInputElement>(null)
 
   // reset quando cambiano i frame
   useEffect(() => {
@@ -262,7 +273,7 @@ export function Player({ frames, pseudo, mode, onAnswer, sotto }: Props) {
           </div>
           <PickCtx.Provider value={{ enabled: !!pendingAsk && pendingAsk.type === 'pick', target: pendingAsk?.type === 'pick' ? pendingAsk.target : undefined, onPick: (id) => submit(id), wrong: wrongPick, right: rightPick }}>
             <div ref={stageRef} onClick={(e) => mode === 'watch' && !(e.target as Element).closest('a,input') && (atEnd ? ricomincia() : setPlaying((p) => !p))} className={`relative grid min-h-[270px] grid-cols-[minmax(0,1fr)] items-center overflow-x-auto overflow-y-hidden px-4 py-4 sm:min-h-[320px] sm:px-6 sm:py-6 ${mode === 'watch' ? 'cursor-pointer' : ''}`}>
-              <ViewRender v={frame.view} />
+              <ViewRender v={pendingAsk ? copri(frame.view, pendingAsk) : frame.view} />
             </div>
           </PickCtx.Provider>
 
@@ -296,15 +307,16 @@ export function Player({ frames, pseudo, mode, onAnswer, sotto }: Props) {
                   )}
                   {pendingAsk && (pendingAsk.type === 'number' || pendingAsk.type === 'text') && (
                     <form
-                      className="mt-3 flex gap-2"
+                      className="mt-3 flex flex-wrap gap-2"
                       onSubmit={(e) => {
                         e.preventDefault()
                         if (numVal.trim()) submit(numVal)
                       }}
                     >
-                      <input autoFocus={COL_MOUSE} value={numVal} onChange={(e) => setNumVal(e.target.value)} inputMode={pendingAsk.type === 'number' && corso.testi === 'chiaro' ? 'decimal' : 'text'} className="field w-36 font-mono" aria-label="Risposta" />
+                      <input ref={campo} autoFocus={COL_MOUSE} value={numVal} onChange={(e) => setNumVal(e.target.value)} inputMode={pendingAsk.type === 'number' && corso.testi === 'chiaro' ? 'decimal' : 'text'} className="field w-36 font-mono" aria-label="Risposta" />
                       {pendingAsk.type === 'number' && corso.testi === 'chiaro' && <CambiaSegno valore={numVal} cambia={setNumVal} />}
                       <button className="btn btn-blue">Verifica</button>
+                      {pendingAsk.type === 'number' && corso.testi === 'dollari' && <div className="w-full"><TastiNumero campo={campo} valore={numVal} cambia={setNumVal} /></div>}
                     </form>
                   )}
                   <div className="mt-3 flex flex-wrap items-center gap-3 text-sm" aria-live="assertive">

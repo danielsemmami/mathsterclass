@@ -1,7 +1,7 @@
 import { Check, X } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { InstallStrip } from '../../../components/AppStrips'
+import { InstallStrip, NovitaStrip } from '../../../components/AppStrips'
 import { Md } from '../../../components/Md'
 import { Missions } from '../../../components/Missions'
 import { PlanBand } from '../../../components/PlanToday'
@@ -162,6 +162,7 @@ export default function Home() {
   return (
     <div>
       <InstallStrip />
+      <NovitaStrip />
       <Richiamo soloNovita className="mb-5" />
       <Apertura />
       <Oggi />

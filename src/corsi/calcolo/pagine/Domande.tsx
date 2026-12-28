@@ -171,7 +171,7 @@ function Giro({ domande, chiudi, ancora }: { domande: Quesito[]; chiudi: () => v
 }
 
 function Una({ q, ultima, esito, avanti }: { q: Quesito; ultima: boolean; esito: (ok: boolean) => void; avanti: () => void }) {
-  const { record, patch } = useProgress()
+  const { p, record, patch } = useProgress()
   const [seme] = useState(() => Math.random())
   const ordine = useOrdine(q, seme)
   const giusta = ordine.indexOf(q.ok)
@@ -181,7 +181,8 @@ function Una({ q, ultima, esito, avanti }: { q: Quesito; ultima: boolean; esito:
     if (scelta !== null) return
     setScelta(k)
     const ok = k === giusta
-    record(`c-quiz-${q.ch}`, ok, 14, q.ch)
+    // una domanda già saputa si ripassa, però i punti li ha già dati
+    record(`c-quiz-${q.ch}`, ok, (p.carte[chiaveQ(q.id)]?.b ?? 0) > 0 ? 0 : 14, q.ch)
     patch(segnaQuesiti([[q.id, ok]]))
     if (ok) celebrate(box.current, 0.7)
     esito(ok)

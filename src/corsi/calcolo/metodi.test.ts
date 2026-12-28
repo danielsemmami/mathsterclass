@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { makeRng } from '../../lib/rng'
+import { copri } from '../../viz/Player'
+import type { View } from '../../lib/types'
 import { bodyOf } from '../../arena/pezzi'
 import { algorithms } from './algorithms'
 import { fotogramma, testo } from './prova'
@@ -27,6 +29,24 @@ describe('metodi passo per passo', () => {
       expect(domande, `${a.id} non chiede mai niente`).toBeGreaterThan(30)
     })
   }
+  it('mentre si chiede un numero la formula non lo mostra', () => {
+    const righe = (v: View): string[] => (v.kind === 'stack' ? v.views.flatMap(righe) : v.kind === 'formula' ? v.righe : [])
+    let coperte = 0
+    for (const a of algorithms) {
+      const r = makeRng(77)
+      for (let k = -1; k < 25; k++)
+        for (const f of a.run(k < 0 ? a.defaults : a.random(r))) {
+          if (f.ask?.type !== 'number') continue
+          const cosa = /\$([^$]+)\$/.exec(f.ask.prompt)?.[1]
+          if (!cosa) continue
+          for (const t of righe(copri(f.view, f.ask)).filter((x) => x.startsWith(`${cosa} = `))) {
+            expect(t, `${a.id}: ${f.ask.prompt}`).toBe(`${cosa} = \\;?`)
+            coperte++
+          }
+        }
+    }
+    expect(coperte).toBeGreaterThan(50)
+  })
   it('ogni capitolo ha almeno un metodo', () => {
     for (let n = 1; n <= 13; n++) expect(algorithms.some((a) => a.chapter === n), `capitolo ${n}`).toBe(true)
   })

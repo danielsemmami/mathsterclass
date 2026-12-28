@@ -222,25 +222,3 @@ export function Prodotti() {
     </Fig>
   )
 }
-
-/* ------------------------------------------------- if in una riga */
-export function InUnaRiga() {
-  const [x, setX] = useState(2)
-  const caso = x > 0 ? 0 : x < 0 ? 1 : 2
-  const parti = ['1 if x > 0', 'else -1 if x < 0', 'else 0']
-  return (
-    <Fig title="Una funzione in una riga" hint="Si legge da sinistra. La prima condizione vera decide il risultato." say={`Con $x = ${x}$ esce $${[1, -1, 0][caso]}$. ${['La prima condizione è vera e il resto non viene nemmeno guardato.', 'La prima condizione è falsa, la seconda è vera.', 'Le due condizioni sono false, quindi resta l’ultimo caso.'][caso]}`}>
-      <code className="flex flex-wrap items-center gap-1.5 font-code text-[16px] sm:text-[18px]">
-        <span><Colorato testo="segno = lambda x:" /></span>
-        {parti.map((p, i) => (
-          <motion.span key={p} animate={{ backgroundColor: i === caso ? '#f4c54a' : '#ffffff' }} className={`rounded-md border-[1.5px] px-2 py-1 ${i === caso ? 'border-ink [&_*]:!text-ink' : i > caso ? 'border-dashed border-lead' : 'border-line'}`}>
-            <Colorato testo={p} />
-          </motion.span>
-        ))}
-      </code>
-      <div className="mt-4 max-w-sm">
-        <Slide label="$x$" value={x} min={-5} max={5} onChange={setX} />
-      </div>
-    </Fig>
-  )
-}

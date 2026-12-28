@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 import { Cancellazione, ContoMacchina, Interruttori, Raddoppi, RettaMacchina, Taglio } from './c01'
-import { Assi, Fette, Forme, InUnaRiga, Prodotti, Punti } from './c02'
+import { Assi, Fette, Forme, Prodotti, Punti } from './c02'
 import { Centroidi, Outlier, SommaResidui, TabellaDati } from './c03'
 import { Autovettori, Definita, NormeMatrice, Palle, Stiramento } from './c04'
 import { CholeskyMano, PassiLU, PivotPiccolo } from './c05'
@@ -26,7 +26,6 @@ export const FIGURE: Record<string, ComponentType> = {
   assi: Assi,
   forme: Forme,
   prodotti: Prodotti,
-  'una-riga': InUnaRiga,
   'tabella-dati': TabellaDati,
   centroidi: Centroidi,
   'somma-residui': SommaResidui,

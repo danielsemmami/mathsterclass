@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useIsPresent } from 'framer-motion'
-import { ArrowLeftRight, Download, Dumbbell, Flame, Home, Layers, Puzzle, Search, Vibrate, VibrateOff, Volume2, VolumeX, type LucideIcon } from 'lucide-react'
+import { ArrowLeft, ArrowLeftRight, Download, Dumbbell, Flame, Home, Layers, Puzzle, Search, Vibrate, VibrateOff, Volume2, VolumeX, type LucideIcon } from 'lucide-react'
 import { useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { Link, UNSAFE_LocationContext as Indirizzo, useLocation, useOutlet } from 'react-router-dom'
 import { algoDi, capitolo, corso } from '../corsi/attivo'
@@ -7,7 +7,7 @@ import { useAccount } from '../lib/account'
 import { chInk, chOnInk, medio } from '../lib/palette'
 import { useProgress } from '../lib/progress'
 import { isApp } from '../lib/pwa'
-import { useScorrimento } from '../lib/ritorno'
+import { useIndietro, useScorrimento } from '../lib/ritorno'
 import { useScorribili } from '../lib/scorribili'
 import { useAggiornaMie, usePremiVittorie } from '../sfide/stato'
 import { UpdateToast } from './AppStrips'
@@ -20,12 +20,19 @@ import { MenuTelefono, TastoMenu } from './Menu'
 import { Ritorna } from './Ritorna'
 import { qui, useVoci, type Voce } from './voci'
 
-function Brand() {
+/** Con `indietro` il posto del logo lo prende la freccia, come nelle app del telefono. */
+function Brand({ indietro }: { indietro?: () => void }) {
   return (
     <div className="flex min-w-0 items-center gap-2.5">
-      <Link to="/" aria-label="Mathsterclass, pagina iniziale" className="shrink-0 rounded-[10px]">
-        <Logo />
-      </Link>
+      {indietro ? (
+        <button type="button" onClick={indietro} aria-label="Torna indietro" className="tasto-testa">
+          <ArrowLeft size={21} aria-hidden />
+        </button>
+      ) : (
+        <Link to="/" aria-label="Mathsterclass, pagina iniziale" className="shrink-0 rounded-[10px]">
+          <Logo />
+        </Link>
+      )}
       <span className="min-w-0 leading-none">
         <Link to="/" tabIndex={-1} aria-hidden className="marca block text-[20px] leading-none">
           Mathsterclass
@@ -241,10 +248,11 @@ export function Layout() {
   usePremiVittorie()
   useScorrimento()
   useScorribili()
+  const indietro = useIndietro()
   const chiudi = useCallback(() => setOpen(false), [])
   useEffect(chiudi, [loc, chiudi])
   return (
-    <div className="mx-auto flex min-h-dvh max-w-[1560px]">
+    <div className="flex min-h-dvh">
       <a href="#contenuto" className="sr-only-focusable fixed left-3 top-3 z-[120] rounded-lg border-[1.5px] border-line bg-yellow px-3 py-2 font-semibold">
         Vai al contenuto
       </a>
@@ -253,8 +261,8 @@ export function Layout() {
         <Sidebar onSearch={() => setFind(true)} />
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="testa sticky top-0 z-30 flex items-center justify-between gap-3 px-4 pb-2.5 pt-[max(0.625rem,env(safe-area-inset-top))] backdrop-blur lg:hidden">
-          <Brand />
+        <header className="testa sticky top-0 z-30 flex items-center justify-between gap-3 px-4 pb-2.5 pt-[max(0.625rem,env(safe-area-inset-top))] lg:hidden">
+          <Brand indietro={indietro} />
           <span className="flex shrink-0 gap-2">
             <button type="button" onClick={() => setFind(true)} aria-label="Cerca" className="tasto-testa max-[359px]:hidden">
               <Search size={20} aria-hidden />
@@ -270,7 +278,7 @@ export function Layout() {
             setFind(true)
           }}
         />
-        <main id="contenuto" tabIndex={-1} className="px-4 pb-10 pt-6 outline-none [overflow-x:clip] sm:px-6 lg:px-10 lg:pt-8">
+        <main id="contenuto" tabIndex={-1} className="mx-auto w-full max-w-[1320px] px-4 pb-10 pt-6 outline-none [overflow-x:clip] sm:px-6 lg:px-10 lg:pt-8">
           <Ritorna />
           <AnimatePresence mode="wait" initial={false}>
             <motion.div key={loc.pathname} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}>

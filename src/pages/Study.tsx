@@ -106,6 +106,7 @@ function LessonView({ num }: { num: number }) {
   const { scrollYProgress } = useScroll()
   const bar = useSpring(scrollYProgress, { stiffness: 200, damping: 40 })
   const next = corso.chapters[num]
+  const prima = corso.chapters[num - 2]
   const doneCount = read.filter(Boolean).length
   const { da, torna } = useDa()
 
@@ -127,7 +128,7 @@ function LessonView({ num }: { num: number }) {
   return (
     <div style={chVars(num)}>
       {/* segnalibro del telefono: resta sotto la testata */}
-      <div className="sticky top-[calc(55px+max(0.625rem,env(safe-area-inset-top)))] z-20 -mx-4 mb-4 border-b border-line bg-white sm:-mx-6 lg:top-0 lg:-mx-10 lg:-mt-8 lg:px-6 xl:hidden">
+      <div className="sticky top-[calc(55px+max(0.625rem,env(safe-area-inset-top)))] z-20 -mx-4 -mt-6 mb-4 border-b border-line bg-white sm:-mx-6 lg:top-0 lg:-mx-10 lg:-mt-8 lg:px-6 xl:hidden">
         <div className="flex items-stretch">
         {da && (
           <button type="button" onClick={torna} className="m-1 mr-0 flex shrink-0 items-center gap-1.5 rounded-lg bg-pine px-3 text-[15px] font-semibold text-white">
@@ -158,7 +159,7 @@ function LessonView({ num }: { num: number }) {
 
       <header className="mt-4 grid grid-cols-1 overflow-hidden rounded-(--radius-scheda) md:grid-cols-[minmax(0,1fr)_minmax(260px,36%)]" style={{ background: medio(chInk(num)) }}>
         <div className="relative z-10 p-6 sm:p-9 md:pb-24">
-          <h1 className="font-display text-[clamp(36px,6vw,54px)] font-semibold leading-[1.12] [overflow-wrap:anywhere]">
+          <h1 className="font-display text-[clamp(24px,7.8vw,54px)] font-semibold leading-[1.12] [overflow-wrap:anywhere] md:text-[clamp(30px,3.6vw,54px)]">
             {ch.title}
           </h1>
           <p className="lettura mt-5 !text-[1.25rem] !leading-[1.6]">{inline(lesson.intro, '', false)}</p>
@@ -211,15 +212,26 @@ function LessonView({ num }: { num: number }) {
               </LinkDa>
             </div>
           </section>
-          {next && (
-            <Link to={`/studia/${next.n}`} className="paper mt-8 flex items-center justify-between gap-4 p-5 transition" style={chVars(next.n)}>
-              <span>
-                <span className="block text-[15px] font-medium text-ink-soft">La prossima lezione</span>
-                <span className="block font-display text-2xl font-semibold">{next.title}</span>
-              </span>
-              <ArrowRight className="shrink-0" />
-            </Link>
-          )}
+          <nav aria-label="Altre lezioni" className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {next && (
+              <Link to={`/studia/${next.n}`} className="paper flex items-center justify-between gap-4 p-5 transition sm:order-2 sm:col-start-2" style={chVars(next.n)}>
+                <span className="min-w-0">
+                  <span className="block text-[15px] font-medium text-ink-soft">Lezione dopo</span>
+                  <span className="block font-display text-[1.35rem] font-semibold leading-tight">{next.title}</span>
+                </span>
+                <ArrowRight className="shrink-0" aria-hidden />
+              </Link>
+            )}
+            {prima && (
+              <Link to={`/studia/${prima.n}`} className="paper flex items-center gap-4 p-5 transition sm:order-1 sm:col-start-1 sm:row-start-1" style={chVars(prima.n)}>
+                <ArrowLeft className="shrink-0" aria-hidden />
+                <span className="min-w-0">
+                  <span className="block text-[15px] font-medium text-ink-soft">Lezione prima</span>
+                  <span className="block font-display text-[1.35rem] font-semibold leading-tight">{prima.title}</span>
+                </span>
+              </Link>
+            )}
+          </nav>
         </article>
 
         <aside className="hidden xl:block" aria-label="Sezioni della lezione">

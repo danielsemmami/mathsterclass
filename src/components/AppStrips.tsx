@@ -3,6 +3,7 @@ import { Download, RefreshCw, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { device, applyUpdate, install, isApp, usePwa } from '../lib/pwa'
 import { useProgress } from '../lib/progress'
+import { chiaveNovita, NOVITA } from '../novita/elenco'
 
 /** Sulla pagina iniziale del telefono, finché non è installata o non la chiudi. */
 export function InstallStrip() {
@@ -22,6 +23,23 @@ export function InstallStrip() {
         </Link>
       )}
       <button onClick={() => flag('noInstall')} aria-label="Non mostrare più" className="grid h-10 w-9 shrink-0 place-items-center">
+        <X size={18} />
+      </button>
+    </aside>
+  )
+}
+
+/** Dopo un aggiornamento, a chi usava già l'app. Sparisce quando si apre o si chiude. */
+export function NovitaStrip() {
+  const { p, flag } = useProgress()
+  if (p.flags[chiaveNovita] || p.days.length === 0) return null
+  return (
+    <aside className="mb-5 flex items-center gap-3 rounded-2xl border-[1.5px] border-line bg-white py-2.5 pl-4 pr-2" aria-label="Novità">
+      <span className="min-w-0 flex-1 text-[15.5px] font-semibold leading-snug">{NOVITA[0].titolo}</span>
+      <Link to="/novita" className="btn btn-sm">
+        Che cosa è cambiato
+      </Link>
+      <button onClick={() => flag(chiaveNovita)} aria-label="Non mostrare più" className="grid h-10 w-9 shrink-0 place-items-center">
         <X size={18} />
       </button>
     </aside>

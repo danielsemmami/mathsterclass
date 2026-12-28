@@ -192,7 +192,7 @@ export function ProgressProvider({ conto, corso = 'asd', altri = 0, children }: 
     setCombo(c)
     // moltiplicatore di serie: +10% ogni 3 giuste di fila, fino a ×2
     const mult = correct ? Math.min(2, 1 + Math.floor(c / 3) * 0.1) : 0
-    const gained = correct ? Math.round(xp * mult) : 1
+    const gained = correct ? Math.round(xp * mult) : xp ? 1 : 0
     setP((q) => {
       const t = q.topics[topic] ?? { tries: 0, correct: 0, streak: 0, last: 0 }
       const nt: TopicStat = { tries: t.tries + 1, correct: t.correct + (correct ? 1 : 0), streak: correct ? t.streak + 1 : 0, last: Date.now() }
@@ -207,7 +207,7 @@ export function ProgressProvider({ conto, corso = 'asd', altri = 0, children }: 
     })
     if (quiet) return gained
     if (correct) {
-      bus.emit({ type: 'xp', amount: gained, combo: c })
+      if (gained) bus.emit({ type: 'xp', amount: gained, combo: c })
       bus.emit({ type: 'sound', kind: 'ok' })
     } else bus.emit({ type: 'sound', kind: 'ko' })
     return gained

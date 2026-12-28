@@ -113,7 +113,8 @@ function Session({ ch, onAgain, onClose }: { ch?: number; onAgain: () => void; o
           const c = grade(q.carte[cur.id], g, day, q.esame)
           return { carte: { ...q.carte, [cur.id]: g === 0 ? { ...c, due: addDays(day, 1) } : c } }
         })
-        addXp(g === 2 ? 4 : 2)
+        // i punti arrivano solo la prima volta che si vede la carta
+        if (!p.carte[cur.id]) addXp(g === 2 ? 4 : 2)
         played('carta')
       }
       const rest = queue.slice(1)
@@ -121,7 +122,7 @@ function Session({ ch, onAgain, onClose }: { ch?: number; onAgain: () => void; o
       bus.emit({ type: 'sound', kind: g ? 'ok' : 'pop' })
       if (g !== 0 && rest.length === 0) window.setTimeout(() => celebrate(end.current, 1.2), 250)
     },
-    [cur, flip, done, queue, patch, addXp, played, day],
+    [cur, flip, done, queue, patch, addXp, played, day, p.carte],
   )
 
   useEffect(() => {

@@ -9,19 +9,24 @@ export const l12: Lesson = {
       blocks: [
         p(r`Un’equazione che lega una funzione incognita alle sue derivate si chiama **differenziale**. È **ordinaria** se le derivate sono rispetto a una sola variabile, e il suo **ordine** è quello della derivata più alta.
 
-L’equazione $y' = -2y$ è soddisfatta da tutte le funzioni $Ce^{-2t}$. Per sceglierne una serve un punto di partenza.`),
+L’equazione $y' = -2y$ dice che $y$ cala tanto più in fretta quanto più è grande. La soddisfano tutte le funzioni $Ce^{-2t}$, perché derivandole esce proprio $-2Ce^{-2t}$. Per sceglierne una serve un punto di partenza.`),
         f(r`\begin{cases} y'(t) = \ink{a}{f(t, y(t))} & t \in [t_0, T] \\ y(t_0) = \ink{b}{y_0} \end{cases}`, [
           ['a', 'f(t, y)', r`La pendenza che la soluzione deve avere quando passa per il punto $(t, y)$.`],
           ['b', 'y_0', r`Il **dato iniziale**, cioè il punto da cui parte.`],
         ]),
-        thm('Esistenza e unicità', r`Se $f$ è continua esiste almeno una soluzione vicino a $t_0$. Se inoltre $f$ è **lipschitziana** in $y$, cioè $|f(t, y_1) - f(t, y_2)| \le L|y_1 - y_2|$, la soluzione è **unica**.`),
+        thm('Esistenza e unicità', r`Se $f$ è continua esiste almeno una soluzione vicino a $t_0$. Se inoltre $f$ è **lipschitziana** in $y$, cioè $|f(t, y_1) - f(t, y_2)| \le L|y_1 - y_2|$, la soluzione è **unica**. Lipschitziana vuol dire che la pendenza non può cambiare troppo in fretta quando cambia $y$, e il numero $L$ è il limite.`),
         p(r`Per avere la seconda condizione basta che $\partial f/\partial y$ sia continua e limitata. Con $f = -2y$ si ha $L = 2$. Sono condizioni sufficienti, non necessarie.`),
       ],
     },
     {
       title: 'Il metodo di Eulero esplicito',
       blocks: [
-        p(r`Si divide $[t_0, T]$ in $N$ parti uguali di ampiezza $h = (T - t_0)/N$, con nodi $t_n = t_0 + nh$. In ogni nodo si calcola la pendenza e si va avanti dritti per un tratto $h$.`),
+        p(r`Si divide $[t_0, T]$ in $N$ parti uguali di ampiezza $h = (T - t_0)/N$, con nodi $t_n = t_0 + nh$. In ogni nodo si calcola la pendenza e si va avanti dritti per un tratto $h$. Si scrive $y(t_n)$ il valore vero e $y_n$ quello calcolato.`),
+        ex('Da dove viene la formula', r`Conosci $y$ nel nodo $t_n$ e lo vuoi nel nodo dopo.`, [
+          [r`y'(t_n) \approx \frac{y(t_{n+1}) - y(t_n)}{h}`, r`La derivata è quanto è cambiata $y$ diviso il tempo passato, se il tempo è poco.`],
+          [r`y(t_{n+1}) \approx y(t_n) + h\,y'(t_n)`, r`Si moltiplica per $h$ e si porta $y(t_n)$ dall’altra parte.`],
+          [r`y_{n+1} = y_n + h\,f(t_n, y_n)`, r`L’equazione dice che $y'$ è $f(t, y)$. Al posto dei valori veri si mettono quelli calcolati.`],
+        ]),
         f(r`y_{n+1} = \ink{a}{y_n} + \ink{b}{h}\,\ink{c}{f(t_n, y_n)}`, [
           ['a', 'y_n', r`Dove sei arrivato.`],
           ['b', 'h', r`Il passo, cioè quanto vai avanti nel tempo.`],
@@ -43,7 +48,7 @@ L’equazione $y' = -2y$ è soddisfatta da tutte le funzioni $Ce^{-2t}$. Per sce
       title: 'Errore e ordine',
       blocks: [
         p(r`Dopo il primo passo il punto calcolato non sta più sulla soluzione vera, quindi ogni pendenza successiva è presa nel posto sbagliato. L’errore più grande che si commette lungo la strada è $E_h = \max_n|y(t_n) - y_n|$.`),
-        thm('Ordine uno', r`Se la soluzione è abbastanza regolare, $E_h = O(h)$.`),
+        thm('Ordine uno', r`Se la soluzione ha derivata seconda continua e $f$ è lipschitziana in $y$, allora $E_h = O(h)$. Vuol dire che l’errore è al massimo un numero fisso moltiplicato per $h$.`),
         w('ordine-uno'),
         p(r`Dimezzando il passo l’errore si dimezza e il lavoro raddoppia, perché serve una valutazione di $f$ per ogni passo. Per avere una cifra decimale in più servono dieci volte i passi.`),
       ],
@@ -51,7 +56,7 @@ L’equazione $y' = -2y$ è soddisfatta da tutte le funzioni $Ce^{-2t}$. Per sce
     {
       title: 'La stabilità',
       blocks: [
-        p(r`Il passo non conta solo per la precisione. Prova con $y' = \lambda y$ e $\lambda < 0$, che ha una soluzione che si spegne. Eulero dà
+        p(r`Il passo non conta solo per la precisione. Prova con $y' = \lambda y$, dove $\lambda$ è un numero negativo, per esempio $-10$. La soluzione vera è $y_0e^{\lambda t}$ e si spegne, cioè va verso zero. Eulero dà
 
 $$y_{n+1} = (1 + h\lambda)\,y_n \quad\Longrightarrow\quad y_n = (1 + h\lambda)^ny_0$$
 
@@ -72,23 +77,33 @@ L’alternativa è valutare la pendenza nel punto di **arrivo**, $y_{n+1} = y_n 
     {
       title: 'Sistemi di equazioni',
       blocks: [
-        p(r`Se l’incognita è un vettore la formula non cambia, $\mathbf y_{n+1} = \mathbf y_n + h\,\mathbf f(t_n, \mathbf y_n)$. Anche le equazioni di ordine superiore si riportano a un sistema del primo ordine, dando un nome alla derivata. Per una molla con attrito
+        p(r`Se le incognite sono più di una si mettono in un vettore, scritto in grassetto, e la formula non cambia. $\mathbf y_{n+1} = \mathbf y_n + h\,\mathbf f(t_n, \mathbf y_n)$.
+
+Anche le equazioni con la derivata seconda si riportano a questo caso, dando un nome alla derivata prima. In una molla con attrito $x$ è la posizione, $v$ la velocità, $\omega$ dice quanto è rigida la molla e $\gamma$ quanto attrito c’è.
 
 $$x'' + \gamma x' + \omega^2x = 0 \quad\Longrightarrow\quad \begin{cases} x' = v \\ v' = -\omega^2x - \gamma v \end{cases}$$`),
         w('molla'),
         py(`
+# f       la pendenza, cioè il lato destro di y' = f(t, y)
+# t0, T   il primo e l'ultimo istante
+# y0      il valore di partenza
+# N       quanti passi fare
 def eulero(f, t0, T, y0, N):
-    t = np.linspace(t0, T, N + 1)
-    h = (T - t0) / N
-    y = np.zeros((N + 1,) + np.shape(y0))
-    y[0] = y0
+    t = np.linspace(t0, T, N + 1)  # con N passi ci sono N + 1 nodi
+    h = (T - t0) / N               # quanto è lungo un passo
+    y = np.zeros(N + 1)            # qui si mettono i risultati
+    y[0] = y0                      # il primo si conosce già
     for n in range(N):
-        y[n + 1] = y[n] + h * np.asarray(f(t[n], y[n]))
+        y[n + 1] = y[n] + h * f(t[n], y[n])
     return t, y
 
-t, y = eulero(lambda t, y: -2*y, 0, 1, 1.0, 5)
-print(y.round(5))`, `
+def f(t, y):                       # l'equazione y' = -2y
+    return -2 * y
+
+t, y = eulero(f, 0, 1, 1.0, 5)     # da 0 a 1 in 5 passi
+print(y.round(5))                  # 5 cifre dopo la virgola`, `
 [1.      0.6     0.36    0.216   0.1296  0.07776]`),
+        p(r`Per un sistema il codice è lo stesso, con ~y~ che diventa una matrice. Una riga per ogni istante e una colonna per ogni incognita.`),
         p(r`Eulero è semplice e fa capire l’idea, ma ha solo ordine uno e non conserva proprietà come l’energia della molla. I metodi usati davvero, come Heun e Runge e Kutta, calcolano più pendenze per ogni passo e le mescolano.`),
       ],
     },

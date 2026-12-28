@@ -1,5 +1,6 @@
 import { Check, ChevronDown, Cloud, CloudOff, KeyRound, LifeBuoy, LogOut, MonitorSmartphone, RefreshCw, Trash2, type LucideIcon } from 'lucide-react'
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Campo, CodiceRecupero, Errore, FRASI } from '../components/Campi'
 import { useSync } from '../components/Sync'
 import { salvataggio, useAccount } from '../lib/account'
@@ -166,6 +167,7 @@ export function Impostazioni() {
         </Voce>
       </div>
       <p className="mt-6 flex flex-wrap gap-x-6 text-[15.5px] font-semibold">
+        <Link to="/novita" className="link inline-flex min-h-11 items-center">Che cosa è cambiato</Link>
         <a href="./privacy.html" className="link inline-flex min-h-11 items-center">Privacy</a>
         <a href="./condizioni.html" className="link inline-flex min-h-11 items-center">Condizioni d’uso</a>
       </p>

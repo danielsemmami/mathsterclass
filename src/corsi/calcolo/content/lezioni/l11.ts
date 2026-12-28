@@ -15,10 +15,14 @@ export const l11: Lesson = {
     {
       title: 'Gradiente e Hessiana',
       blocks: [
-        p(r`Il **gradiente** $\nabla f$ è il vettore delle derivate parziali. Punta dove la funzione cresce più in fretta. L’**Hessiana** $\nabla^2 f$ è la matrice delle derivate seconde, è simmetrica e descrive come curva la superficie.`),
+        p(r`Con più variabili si deriva rispetto a una alla volta, tenendo ferme le altre. Il vettore di queste derivate è il **gradiente** $\nabla f$, e punta dove la funzione cresce più in fretta. La matrice delle derivate seconde è l’**Hessiana** $\nabla^2 f$. È simmetrica se le derivate seconde sono continue, e descrive come curva la superficie.
+
+Per esempio $f = x_1^2 + 3x_2^2$ ha $\nabla f = (2x_1,\ 6x_2)$ e $\nabla^2 f = \begin{pmatrix} 2 & 0 \\ 0 & 6 \end{pmatrix}$.`),
         thm('Condizione del primo ordine', r`Se $x^*$ è un minimo locale e $f$ è derivabile con continuità, allora $\nabla f(x^*) = 0$.`),
-        p(r`Un punto con gradiente nullo si chiama **stazionario**. Un minimo è sempre stazionario, ma un punto stazionario può essere un minimo, un massimo o una sella.`),
-        thm('Condizione del secondo ordine', r`Se $\nabla f(x^*) = 0$ e l’Hessiana in $x^*$ è
+        p(r`Il motivo è semplice. Se il gradiente non fosse zero ci sarebbe una direzione in discesa, e con un passetto da quella parte il valore calerebbe ancora.
+
+Un punto con gradiente nullo si chiama **stazionario**. Un minimo è sempre stazionario, ma un punto stazionario può essere un minimo, un massimo o una sella.`),
+        thm('Condizione del secondo ordine', r`$f$ ha derivate seconde continue. Se $\nabla f(x^*) = 0$ e l’Hessiana in $x^*$ è
 
 - **definita positiva**, $x^*$ è un minimo locale stretto,
 - **definita negativa**, è un massimo locale stretto,
@@ -57,6 +61,7 @@ cioè il grafico sta **sotto ogni corda**. È strettamente convessa se vale $<$ 
         ]),
         p(r`In un metodo di discesa il valore cala a ogni passo, $f(x_{k+1}) < f(x_k)$.`),
         lemma('Criterio per le direzioni di discesa', r`Se $p^T\nabla f(x) < 0$, allora $p$ è una direzione di discesa in $x$.`),
+        p(r`Per un passo $\alpha$ piccolo vale $f(x + \alpha p) \approx f(x) + \alpha\,p^T\nabla f(x)$. Il numero $p^T\nabla f(x)$ è la pendenza che senti andando verso $p$, e se è negativa si scende.`),
         w('direzioni'),
         p(r`Il prodotto scalare è negativo quando l’angolo con il gradiente è ottuso. Se è **positivo** si sale. Se è **zero** il segno non dice niente e il punto si dichiara non classificabile.`),
         ex('Una domanda tipica', r`$f = x_1^2x_3 + \log x_2$ nel punto $(-1, 2, -1)$, con $p = (-5, 2, 1)$.`, [
@@ -79,7 +84,7 @@ $$x_{k+1} = x_k - \alpha_k\nabla f(x_k)$$`),
           [r`x_1 = (1, 1) - 0.1\,(2, 6) = (0.8,\ 0.4)`],
           [r`f(x_0) = 4 \qquad f(x_1) = 0.64 + 0.48 = 1.12`, r`Il valore è sceso.`],
         ]),
-        thm('Dove porta', r`Con $f \in C^1$ e il passo scelto bene, il metodo del gradiente converge per ogni $x_0$ a un **punto stazionario**.`),
+        thm('Dove porta', r`Se $f$ è derivabile con continuità e il passo è scelto bene, per esempio con la regola di Armijo che trovi più avanti, il metodo del gradiente porta a un **punto stazionario** da qualunque $x_0$, purché i punti non scappino all’infinito.`),
         trap(r`Converge a un punto con $\nabla f(x^*) = 0$. *Converge al minimo globale* e *converge sempre a un minimo* sono sbagliate. Vale il minimo globale solo se $f$ è convessa. Altrimenti il punto di arrivo dipende da dove sei partito, come si vede sulla mappa con le due conche.`),
         q(r`$f = x_1^2 + 2x_1x_2$, $x_0 = (1, 1)$, $\alpha = \frac14$. Il primo passo del gradiente dà…`, [r`$(2, \tfrac32)$`, r`$(0, \tfrac12)$`, r`$(-3, -1)$`], 1, r`$\nabla f = (2x_1 + 2x_2,\ 2x_1) = (4, 2)$, quindi $(1, 1) - \frac14(4, 2) = (0, \frac12)$.`),
       ],
@@ -87,6 +92,12 @@ $$x_{k+1} = x_k - \alpha_k\nabla f(x_k)$$`),
     {
       title: 'La scelta del passo',
       blocks: [
+        ex('Perché il passo ha un limite', r`Prendi la parabola $f(x) = \frac\lambda2x^2$ con $\lambda > 0$. Il minimo è in $0$ e la derivata è $\lambda x$.`, [
+          [r`x_{k+1} = x_k - \alpha\,\lambda x_k = (1 - \alpha\lambda)\,x_k`, r`Un passo moltiplica la distanza dal minimo per $1 - \alpha\lambda$.`],
+          [r`|1 - \alpha\lambda| < 1 \;\Longleftrightarrow\; 0 < \alpha < \frac2\lambda`, r`La distanza si riduce solo se quel numero sta fra $-1$ e $1$.`],
+          [r`\lambda = 10,\ \alpha = 0.3 \;\Rightarrow\; 1 - \alpha\lambda = -2`, r`Passo troppo lungo. Si salta dall’altra parte e si finisce due volte più lontano.`],
+        ]),
+        p(r`Con più variabili ogni direzione ha la sua curvatura, e sono gli autovalori dell’Hessiana. Il passo deve andare bene per la direzione più ripida, quindi comanda l’autovalore più grande.`),
         w('passo'),
         def('Passo costante', r`Per una quadratica con Hessiana $H$ definita positiva il metodo converge se e solo se
 
@@ -100,27 +111,41 @@ Troppo piccolo e servono moltissimi passi. Troppo grande e si rimbalza fra le pa
           ['a', 'c_1', r`Un numero fra 0 e 1, di solito piccolo, che dice quanto pretendere.`],
           ['b', r`\nabla f(x_k)^Tp_k`, r`La pendenza lungo la direzione. È negativa, quindi la retta scende.`],
         ]),
-        p(r`È la condizione di **Armijo**, o di decrescita sufficiente. Con una seconda condizione, sulla **curvatura**, che impedisce passi troppo corti, si ottengono le condizioni di **Wolfe**.`),
+        ex('Armijo con i numeri', r`$f(x) = x^2$ nel punto $x_k = 1$, con $p = -f'(1) = -2$ e $c_1 = \frac12$. La pendenza lungo $p$ è $2 \cdot (-2) = -4$.`, [
+          [r`\alpha = 1 \;\Rightarrow\; f(-1) = 1 \;>\; 1 + \tfrac12 \cdot 1 \cdot (-4) = -1`, r`Non va bene. Il valore non è nemmeno sceso, quindi si dimezza.`],
+          [r`\alpha = \tfrac12 \;\Rightarrow\; f(0) = 0 \;\le\; 1 + \tfrac12 \cdot \tfrac12 \cdot (-4) = 0`, r`Va bene, si accetta.`],
+        ]),
+        p(r`È la condizione di **Armijo**, o di decrescita sufficiente. In parole, il valore deve scendere almeno di una frazione $c_1$ di quanto prometteva la pendenza. Con una seconda condizione, sulla **curvatura**, che impedisce passi troppo corti, si ottengono le condizioni di **Wolfe**.`),
         algo('armijo'),
         def('Quando fermarsi', r`Quando $\|\nabla f(x_k)\| \le \varepsilon$, oppure quando la funzione o il punto cambiano pochissimo da un passo all’altro. Sempre con un numero massimo di iterazioni.`),
         py(`
-def f(x):    return (x[0] - 1)**2 + 10*(x[1] - 2)**2
-def grad(x): return np.array([2*(x[0] - 1), 20*(x[1] - 2)])
+def f(x):          # la funzione, x[0] e x[1] sono le due variabili
+    return (x[0] - 1)**2 + 10*(x[1] - 2)**2
 
-x = np.zeros(2)
+def grad(x):       # il gradiente, una derivata per variabile
+    return np.array([2*(x[0] - 1), 20*(x[1] - 2)])
+
+x = np.zeros(2)    # si parte da (0, 0)
+
+# norm è la lunghezza del vettore
+# ci si ferma quando il gradiente è quasi zero
 while np.linalg.norm(grad(x)) > 1e-8:
-    a, g = 1.0, grad(x)
+    g = grad(x)
+    a = 1.0        # si prova un passo lungo
+    # finché Armijo non vale il passo si dimezza
+    # c1 è 1e-4, e g @ g è il quadrato della lunghezza di g
     while f(x - a*g) > f(x) - 1e-4 * a * (g @ g):
-        a /= 2
-    x = x - a*g
-print(x)`, `
+        a = a / 2
+    x = x - a*g    # il passo vero e proprio
+
+print(x)           # il minimo è nel punto (1, 2)`, `
 [1. 2.]`),
       ],
     },
     {
       title: 'Il gradiente stocastico',
       blocks: [
-        p(r`Con milioni di dati la perdita è una media di milioni di termini, e calcolare il gradiente completo a ogni passo costa troppo. Il **gradiente stocastico** usa a ogni passo solo un gruppetto di dati, il *mini-batch* $B_k$.
+        p(r`Con milioni di dati la perdita è una media di milioni di termini, e calcolare il gradiente completo a ogni passo costa troppo. Il **gradiente stocastico** usa a ogni passo solo un gruppetto di dati, il *mini-batch* $B_k$. Qui $f_i$ è la perdita sul solo dato $i$ e $|B_k|$ è quanti dati ci sono nel gruppetto.
 
 $$g_k = \frac{1}{|B_k|}\sum_{i\in B_k}\nabla f_i(x_k) \qquad x_{k+1} = x_k - \alpha_kg_k$$`),
         w('stocastico'),

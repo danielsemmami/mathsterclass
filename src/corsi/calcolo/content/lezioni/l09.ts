@@ -7,20 +7,41 @@ export const l09: Lesson = {
     {
       title: 'Dai dati alla matrice',
       blocks: [
-        p(r`Si hanno $n$ coppie $(x_i, y_i)$ e si pensa che $y_i = f(x_i) + e_i$, con un po’ di rumore. Come modello si sceglie un polinomio di grado $k$,
+        p(r`Hai tre misure, $(0, 1)$, $(1, 3)$ e $(2, 4)$. In ogni coppia il primo numero, $x_i$, è quello che sai, per esempio l’ora. Il secondo, $y_i$, è quello che hai misurato. Vuoi una formula che dia $y$ a partire da $x$, e provi con una retta.
 
-$$f(x;\theta) = \theta_0 + \theta_1x + \dots + \theta_kx^k$$
+$$f(x;\theta) = \theta_0 + \theta_1x$$
 
-che ha $k + 1$ coefficienti. Scrivendo una riga per ogni dato, tutte le previsioni insieme sono un prodotto $\hat y = \Phi\theta$.`),
-        f(r`\Phi = \begin{pmatrix} 1 & x_1 & x_1^2 & \cdots & x_1^k \\ 1 & x_2 & x_2^2 & \cdots & x_2^k \\ \vdots & \vdots & \vdots & & \vdots \\ 1 & x_n & x_n^2 & \cdots & x_n^k \end{pmatrix} \in \R^{\ink{a}{n} \times \ink{b}{(k+1)}}`, [
-          ['a', 'n', r`Una riga per ogni **dato**.`],
-          ['b', '(k+1)', r`Una colonna per ogni **coefficiente**. La prima è tutta di uni, perché moltiplica $\theta_0$.`],
+I numeri da trovare sono $\theta_0$ e $\theta_1$, e si chiamano **coefficienti**. Per ogni dato la retta fa una previsione, che si scrive $\hat y_i$ e si legge *y cappuccio*.
+
+$$\begin{aligned} \hat y_1 &= 1\cdot\theta_0 + 0\cdot\theta_1 \\ \hat y_2 &= 1\cdot\theta_0 + 1\cdot\theta_1 \\ \hat y_3 &= 1\cdot\theta_0 + 2\cdot\theta_1 \end{aligned} \qquad\text{cioè}\qquad \hat y = \underbrace{\begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{pmatrix}}_{X}\begin{pmatrix} \theta_0 \\ \theta_1 \end{pmatrix}$$`),
+        def('Che cos’è la matrice $X$', r`È la tabella dei numeri che moltiplicano i coefficienti. Ha **una riga per ogni dato** e **una colonna per ogni coefficiente**. La prima colonna è fatta di uni, perché $\theta_0$ non è moltiplicato per niente. La seconda contiene le $x$ dei dati, perché moltiplicano $\theta_1$. Con questa matrice tutte le previsioni si scrivono insieme, $\hat y = X\theta$.`),
+        p(r`Se la retta non basta si aggiungono potenze di $x$. Una parabola $\theta_0 + \theta_1x + \theta_2x^2$ ha un coefficiente in più, quindi $X$ ha una colonna in più, con i quadrati delle $x$. Un polinomio di grado $k$ ha $k + 1$ coefficienti e $X$ ha $k + 1$ colonne.`),
+        f(r`X = \begin{pmatrix} 1 & x_1 & x_1^2 & \cdots & x_1^k \\ 1 & x_2 & x_2^2 & \cdots & x_2^k \\ \vdots & \vdots & \vdots & & \vdots \\ 1 & x_m & x_m^2 & \cdots & x_m^k \end{pmatrix} \in \R^{\ink{a}{m} \times \ink{b}{(k+1)}}`, [
+          ['a', 'm', r`Quante righe, una per ogni **dato**.`],
+          ['b', '(k+1)', r`Quante colonne, una per ogni **coefficiente**.`],
         ]),
-        p(r`Si chiama matrice di **Vandermonde** e i suoi elementi sono $\Phi_{ij} = x_i^{\,j}$, con $j$ che parte da 0. Trovare i coefficienti è il problema dei minimi quadrati del capitolo 8, con equazioni normali $\Phi^T\Phi\,\theta = \Phi^Ty$.`),
+        p(r`Una matrice fatta così si chiama di **Vandermonde**. L’elemento nella riga $i$ e nella colonna $j$ è $X_{ij} = x_i^{\,j}$, con $j$ che parte da 0.
+
+Trovare i coefficienti migliori è lo stesso problema del capitolo 8. Cambiano solo i nomi.
+
+| Capitolo 8 | Qui | Che cos’è |
+|---|---|---|
+| $A$ | $X$ | la matrice, una riga per ogni dato |
+| $x$ | $\theta$ | quello che si cerca |
+| $b$ | $y$ | le misure |
+| $r = b - Ax$ | $e = y - X\theta$ | i residui |
+
+Occhio alla lettera $x$. Nel capitolo 8 era l’incognita, qui è un dato che conosci già. Le equazioni normali $A^TAx = A^Tb$ diventano
+
+$$X^TX\,\theta = X^Ty$$
+
+e hanno una sola soluzione se le colonne di $X$ sono indipendenti. Con un polinomio di grado $k$ basta avere almeno $k + 1$ valori di $x$ diversi fra loro.`),
         ex('Una retta calcolata a mano', r`Dati $(0, 1)$, $(1, 3)$, $(2, 4)$ e modello $\theta_0 + \theta_1x$.`, [
-          [r`\Phi = \begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{pmatrix} \qquad \Phi^T\Phi = \begin{pmatrix} 3 & 3 \\ 3 & 5 \end{pmatrix} \qquad \Phi^Ty = \begin{pmatrix} 8 \\ 11 \end{pmatrix}`, r`Quanti dati, somma delle $x$, somma delle $x^2$. A destra somma delle $y$ e somma degli $x_iy_i$.`],
-          [r`\det = 6 \;\Rightarrow\; \theta = \frac16\begin{pmatrix} 5 & -3 \\ -3 & 3 \end{pmatrix}\begin{pmatrix} 8 \\ 11 \end{pmatrix} = \begin{pmatrix} 7/6 \\ 3/2 \end{pmatrix}`],
-          [r`e = \left(-\tfrac16,\ \tfrac13,\ -\tfrac16\right)`, r`I residui hanno somma zero. Succede sempre quando il modello contiene il termine costante.`],
+          [r`X = \begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{pmatrix} \qquad y = \begin{pmatrix} 1 \\ 3 \\ 4 \end{pmatrix}`, r`In $X$ gli uni e le $x$, in $y$ le misure.`],
+          [r`X^TX = \begin{pmatrix} 3 & 3 \\ 3 & 5 \end{pmatrix} \qquad X^Ty = \begin{pmatrix} 8 \\ 11 \end{pmatrix}`, r`Dentro $X^TX$ ci sono quanti dati hai, la somma delle $x$ e la somma delle $x^2$. Dentro $X^Ty$ la somma delle $y$ e la somma dei prodotti $x_iy_i$.`],
+          [r`\det = 6 \;\Rightarrow\; \theta = \frac16\begin{pmatrix} 5 & -3 \\ -3 & 3 \end{pmatrix}\begin{pmatrix} 8 \\ 11 \end{pmatrix} = \begin{pmatrix} 7/6 \\ 3/2 \end{pmatrix}`, r`La retta è $\frac76 + \frac32x$.`],
+          [r`\hat y = X\theta = \left(\tfrac76,\ \tfrac83,\ \tfrac{25}6\right)`, r`Quello che la retta prevede per $x = 0, 1, 2$.`],
+          [r`e = y - \hat y = \left(-\tfrac16,\ \tfrac13,\ -\tfrac16\right)`, r`I residui hanno somma zero. Succede sempre quando il modello contiene il termine costante $\theta_0$.`],
         ]),
         q(r`Per approssimare 8 dati con una parabola ai minimi quadrati, la matrice $X$ è…`, [r`$8 \times 3$ con $X_{ij} = x_i^{\,j}$`, r`$3 \times 8$ con $X_{ij} = x_j^{\,i}$`, r`$8 \times 8$, la matrice completa`], 0, r`Una riga per dato e una colonna per coefficiente. La parabola ne ha tre, $\theta_0, \theta_1, \theta_2$.`),
         trap(r`Leggi bene gli indici. Con 5 dati e una parabola valgono $i = 0, \dots, 4$ e $j = 0, 1, 2$. In un appello erano scambiati in **tutte** le alternative con la formula giusta, e la risposta era *nessuna delle altre*.`),
@@ -29,12 +50,18 @@ che ha $k + 1$ coefficienti. Scrivendo una riga per ogni dato, tutte le previsio
     {
       title: 'Misurare l’errore',
       blocks: [
-        def('Le misure', r`Con residui $e_i = y_i - \hat y_i$ su $m$ dati,
+        def('Le misure', r`Gli errori sono i residui $e_i = y_i - \hat y_i$, uno per ognuno degli $m$ dati. Con $\bar y$ si indica la media delle $y$.
 
-$$SSE = \sum_i e_i^2 \qquad MSE = \frac{SSE}{m} \qquad RMSE = \sqrt{MSE}$$
-
-$$SST = \sum_i(y_i - \bar y)^2 \qquad R^2 = 1 - \frac{SSE}{SST}$$`),
-        p(r`$SSE$ è proprio la quantità che si minimizza, ma cresce con il numero di dati e ha l’unità di $y$ al quadrato. $RMSE$ ha la stessa unità di $y$, quindi si legge meglio. $R^2$ confronta il modello con il più pigro di tutti, quello che prevede sempre la media.`),
+- $SSE = \sum_i e_i^2$, la somma dei quadrati degli errori.
+- $MSE = \dfrac{SSE}{m}$, la loro media.
+- $RMSE = \sqrt{MSE}$, la radice della media.
+- $SST = \sum_i(y_i - \bar y)^2$, l’errore che farebbe chi risponde sempre con la media.
+- $R^2 = 1 - \dfrac{SSE}{SST}$, quanto si guadagna rispetto alla media.`),
+        ex('Sulla retta di prima', r`I residui erano $-\frac16, \frac13, -\frac16$ e le misure $1, 3, 4$, con media $\bar y = \frac83$.`, [
+          [r`SSE = \tfrac1{36} + \tfrac4{36} + \tfrac1{36} = \tfrac16 \qquad MSE = \tfrac1{18} \qquad RMSE \approx 0.24`, r`In media la retta sbaglia di circa un quarto di unità.`],
+          [r`SST = \tfrac{25}9 + \tfrac19 + \tfrac{16}9 = \tfrac{14}3 \qquad R^2 = 1 - \tfrac1{28} \approx 0.96`, r`Molto meglio che rispondere sempre $\frac83$.`],
+        ]),
+        p(r`$SSE$ è proprio la quantità che si minimizza, ma cresce con il numero di dati e ha l’unità di $y$ al quadrato. $RMSE$ ha la stessa unità di $y$, quindi si legge meglio.`),
         w('erre-quadro'),
         p(r`$R^2 = 1$ vuol dire previsioni perfette, $R^2 = 0$ vuol dire come la media, $R^2 < 0$ peggio della media. Con i minimi quadrati e l’intercetta, sui dati usati per la stima, sta sempre fra 0 e 1. Su dati nuovi può diventare negativo.`),
         ex('Leggere i numeri', r`$SSE = 12$ su $m = 48$ dati, con $SST = 60$.`, [
@@ -47,6 +74,7 @@ $$SST = \sum_i(y_i - \bar y)^2 \qquad R^2 = 1 - \frac{SSE}{SST}$$`),
     {
       title: 'Troppo rigido, troppo flessibile',
       blocks: [
+        p(r`Che grado conviene scegliere? Con un grado basso la curva è rigida e non riesce a seguire i dati. Con un grado alto passa vicino a tutti i punti, ma fra un punto e l’altro fa salti senza senso. Per accorgersene servono dei dati tenuti da parte, il **test**, che la curva non ha mai visto.`),
         w('grado'),
         p(r`L’errore di **training** non aumenta mai al crescere del grado, perché ogni famiglia di polinomi contiene le precedenti. Se guardi solo quello, il grado più alto sembra sempre il migliore. L’errore di **test** racconta un’altra storia. Scende finché il modello coglie la forma vera e poi risale.
 
@@ -61,36 +89,48 @@ L’underfitting si vede subito, perché il residuo è grande. L’overfitting s
     {
       title: 'La regolarizzazione di Tikhonov',
       blocks: [
-        p(r`Quando il grado è troppo alto i coefficienti diventano enormi e si compensano a vicenda. L’idea è farglieli pagare, aggiungendo alla perdita una multa proporzionale alla loro grandezza.`),
+        p(r`Quando il grado è troppo alto i coefficienti diventano enormi, alcuni positivi e altri negativi, e si compensano a vicenda. Basta cambiare di poco un dato e la curva cambia tutta. L’idea è aggiungere alla somma degli errori una multa, tanto più alta quanto più grandi sono i coefficienti. Si chiama regolarizzazione di **Tikhonov**, oppure regressione **ridge**.`),
         f(r`\min_\theta\ \tfrac12\ink{a}{\|X\theta - y\|_2^2} + \tfrac{\ink{b}{\lambda}}{2}\ink{c}{\|\theta\|_2^2}`, [
           ['a', r`\|X\theta - y\|_2^2`, r`Quanto il modello si allontana dai dati.`],
-          ['b', r`\lambda`, r`Quanto pesa la multa. Si sceglie prima, ed è positivo.`],
+          ['b', r`\lambda`, r`Si legge *lambda*. È un numero positivo che scegli tu e dice quanto pesa la multa.`],
           ['c', r`\|\theta\|_2^2`, r`Quanto sono grandi i coefficienti.`],
         ]),
         w('ridge'),
-        thm('Le equazioni di Tikhonov', r`Annullando il gradiente si ottiene
+        thm('Le equazioni di Tikhonov', r`Il minimo si trova risolvendo
 
 $$(X^TX + \lambda I)\,\theta = X^Ty$$
 
-Per $\lambda > 0$ la matrice è sempre simmetrica **definita positiva**, quindi la soluzione è unica anche se $X$ non ha rango massimo, e si trova con Cholesky.`, [
-          r`Il gradiente del primo termine è $X^T(X\theta - y)$, quello del secondo è $\lambda\theta$. La somma uguale a zero, raccogliendo $\theta$, dà la formula.`,
+cioè le equazioni normali con $\lambda$ sommato a ogni numero della diagonale. Per $\lambda > 0$ la matrice è sempre simmetrica **definita positiva**, quindi la soluzione è unica anche se $X$ non ha rango massimo, e si trova con Cholesky.`, [
+          r`Nel minimo le derivate rispetto ai coefficienti sono tutte zero. Il vettore di queste derivate si chiama gradiente. Quello del primo termine è $X^T(X\theta - y)$, quello del secondo è $\lambda\theta$. La somma uguale a zero, raccogliendo $\theta$, dà la formula.`,
           r`Se $X^TXv = \mu v$ allora $(X^TX + \lambda I)v = (\mu + \lambda)v$. Ogni autovalore $\mu \ge 0$ si sposta di $\lambda$ verso destra, quindi diventa strettamente positivo.`,
         ]),
-        p(r`Con $\lambda = 0$ si ritrovano le equazioni normali. Con $\lambda$ troppo piccolo torna l’overfitting, con $\lambda$ troppo grande i coefficienti si schiacciano verso zero e arriva l’underfitting. Scegliere un buon $\lambda$ è più facile che indovinare il grado, perché l’intervallo di valori buoni è ampio.`),
+        ex('Che cosa cambia con $\\lambda$', r`Se due colonne di $X$ sono uguali, $X^TX$ può essere $\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$, che non si inverte.`, [
+          [r`\det\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} = 0`, r`Le equazioni normali avrebbero infinite soluzioni.`],
+          [r`\det\begin{pmatrix} 1 + \lambda & 1 \\ 1 & 1 + \lambda \end{pmatrix} = \lambda^2 + 2\lambda > 0`, r`Con qualsiasi $\lambda > 0$ la soluzione torna a essere una sola.`],
+        ]),
+        p(r`Anche il numero di condizione migliora. Gli autovalori di $X^TX$ sono $\sigma_i^2$, e sommando $\lambda$ il rapporto passa da $\dfrac{\sigma_{\max}^2}{\sigma_{\min}^2}$ a $\dfrac{\sigma_{\max}^2 + \lambda}{\sigma_{\min}^2 + \lambda}$, che è più piccolo.`),
+        p(r`Con $\lambda = 0$ si ritrovano le equazioni normali. Con $\lambda$ troppo piccolo torna l’overfitting, con $\lambda$ troppo grande i coefficienti si schiacciano verso zero e arriva l’underfitting. Il valore giusto non lo dice la formula. Se ne provano diversi e si tiene quello che sbaglia di meno su dati non usati per la stima, che si chiamano **insieme di validazione**. È più facile che indovinare il grado, perché i valori buoni sono tanti.`),
         trap(r`La penalità $\|\theta\|_2^2$ rimpicciolisce tutti i coefficienti ma **non** li annulla esattamente. A dare coefficienti proprio nulli è un’altra penalità, $\|\theta\|_1$. E le equazioni normali si ritrovano mettendo a zero il **parametro** $\lambda$, non i coefficienti.`),
         py(`
-x = np.linspace(0, 1, 15)
-y = np.sin(2*np.pi*x)
-X = np.vander(x, 10, increasing=True)   # colonne 1, x, ..., x^9
-th = np.linalg.solve(X.T @ X + 1e-3*np.eye(10), X.T @ y)
-print(X.shape, th.shape)`, `
+x = np.linspace(0, 1, 15)   # 15 valori di x fra 0 e 1
+y = np.sin(2*np.pi*x)       # le misure, qui prese da un seno
+
+# la matrice X con 10 colonne, cioè 1, x, x^2, ..., x^9
+# increasing=True mette le potenze dalla più bassa alla più alta
+X = np.vander(x, 10, increasing=True)
+
+lam = 1e-3                  # la penalità, 0.001
+# X.T è la trasposta, np.eye(10) l'identità 10 x 10
+# solve(M, v) risolve il sistema M th = v
+th = np.linalg.solve(X.T @ X + lam*np.eye(10), X.T @ y)
+print(X.shape, th.shape)    # 15 dati, 10 coefficienti`, `
 (15, 10) (10,)`),
         q(r`Aumentando $\lambda$ nella regolarizzazione di Tikhonov…`, ['l’errore di training può solo diminuire', 'la norma dei coefficienti diminuisce, e se si esagera si ha underfitting', 'si ottengono coefficienti esattamente nulli'], 1, r`La multa tira i coefficienti verso zero senza annullarli. L’errore di training semmai cresce, perché il modello è meno libero.`),
       ],
     },
   ],
   cards: [
-    [r`Dimensioni della matrice di Vandermonde per $n$ dati e grado $k$`, r`$n \times (k+1)$, con $\Phi_{ij} = x_i^{\,j}$ e $j = 0, \dots, k$.`],
+    [r`Dimensioni della matrice $X$ per $m$ dati e grado $k$`, r`$m \times (k+1)$, una riga per dato e una colonna per coefficiente. $X_{ij} = x_i^{\,j}$ con $j = 0, \dots, k$.`],
     [r`Perché la regressione polinomiale è *lineare*?`, r`Perché è lineare nei parametri $\theta$, anche se non lo è in $x$.`],
     [r`$MSE$ e $RMSE$`, r`$MSE = SSE/m$ e $RMSE = \sqrt{MSE}$, che ha la stessa unità di $y$.`],
     [r`$R^2$`, r`$1 - SSE/SST$. Vale 1 se le previsioni sono perfette, 0 se il modello fa come la media.`],
@@ -100,5 +140,6 @@ print(X.shape, th.shape)`, `
     [r`Perché $X^TX + \lambda I$ è sempre invertibile?`, r`Gli autovalori diventano $\mu_i + \lambda \ge \lambda > 0$.`],
     [r`$\lambda = 0$ e $\lambda$ enorme`, r`Con zero si ritrovano le equazioni normali, con valori enormi i coefficienti si schiacciano e si ha underfitting.`],
     [r`Tikhonov annulla i coefficienti?`, r`No, li rimpicciolisce. A renderli esattamente nulli è la penalità con la norma 1.`],
+    [r`Le equazioni normali con i nomi della regressione`, r`$X^TX\,\theta = X^Ty$. $X$ è la matrice dei dati, $\theta$ i coefficienti, $y$ le misure.`],
   ],
 }

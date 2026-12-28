@@ -44,7 +44,7 @@ export function Tavolo({ id, titolo: H = 'h3' }: { id: GiocoId; titolo?: 'h2' | 
     setVinta(true)
     dici(t, 'felice')
     flag(chiaveGioco(id))
-    addXp(prima ? 15 : 3)
+    if (prima) addXp(15)
     celebrate(scena.current, prima ? 1.5 : 0.9)
     bus.emit({ type: 'sound', kind: 'win' })
   }

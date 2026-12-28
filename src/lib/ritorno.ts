@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useLocation, useNavigate, useNavigationType } from 'react-router-dom'
+import { corso } from '../corsi/attivo'
 
 /*
   Da una lezione si va a provare un algoritmo, e poi si vuole tornare al punto
@@ -24,6 +25,22 @@ export function useDa(): { da: Da | null; torna: () => void } {
   else if (tieni.current && tieni.current.via !== loc.pathname) tieni.current = null
   const da = tieni.current?.da ?? null
   return { da, torna: () => da && (indice() === da.idx + 1 ? nav(-1) : nav(da.to)) }
+}
+
+/** Da dove si entra in ogni pagina, per chi ci arriva da un collegamento e non ha una pagina prima. */
+export function pagineSopra(path: string): string {
+  const [, sez, id] = path.split('/')
+  if (sez === 'studia' && id) return `/capitolo/${id}`
+  if (sez === 'scritto') return '/esercizi'
+  if (sez === 'algoritmo') return corso.principale.to
+  return id && sez !== 'capitolo' ? `/${sez}` : '/'
+}
+/** Il tasto indietro del telefono. Sulla pagina iniziale non c'è. */
+export function useIndietro(): (() => void) | undefined {
+  const { pathname } = useLocation()
+  const nav = useNavigate()
+  if (pathname === '/') return undefined
+  return () => (indice() > 0 ? nav(-1) : nav(pagineSopra(pathname), { replace: true }))
 }
 
 const POSIZIONI = 'mathsterclass:posizioni'

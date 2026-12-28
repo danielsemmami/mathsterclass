@@ -277,7 +277,7 @@ const cap8: Generator[] = [
       const m = k + g.int(2, 8)
       const [cosa, a, b] = g.pick([['A^TA', k, k], ['A^Tb', k, 1], ['AA^T', m, m], ['(A^TA)^{-1}A^T', k, m]] as const)
       const f = (x: number, y: number) => r`$${x} \times ${y}$`
-      return tre(g, f(a, b), [f(m, m), f(k, k), f(m, k), f(k, m), f(m, 1)], `$A$ è $${m} \\times ${k}$ e $b$ ha ${m} componenti. Che dimensione ha $${cosa}$?`, `$A^T$ è $${k} \\times ${m}$. Si guardano le righe del primo fattore e le colonne dell’ultimo.`, false)
+      return tre(g, f(a, b), [f(m, m), f(k, k), f(m, k), f(k, m), f(m, 1)], `$A$ è $${m} \\times ${k}$ con rango $${k}$, quindi le sue colonne sono indipendenti e $A^TA$ si può invertire. $b$ ha ${m} componenti. Che dimensione ha $${cosa}$?`, `$A^T$ è $${k} \\times ${m}$. Si guardano le righe del primo fattore e le colonne dell’ultimo.`, false)
     },
   },
   {

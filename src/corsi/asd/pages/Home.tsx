@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { Check, X } from 'lucide-react'
 import { Suspense, lazy, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { InstallStrip } from '../../../components/AppStrips'
+import { InstallStrip, NovitaStrip } from '../../../components/AppStrips'
 import { GrafoVivo } from '../components/GrafoVivo'
 import { Md } from '../../../components/Md'
 import { Missions } from '../../../components/Missions'
@@ -186,6 +186,7 @@ export default function Home() {
   return (
     <div>
       <InstallStrip />
+      <NovitaStrip />
       <Richiamo soloNovita className="mb-5" />
       <Hero />
       <Algoritmi />

@@ -7,6 +7,7 @@ export const l13: Lesson = {
     {
       title: 'Un’immagine è una griglia di numeri',
       blocks: [
+        p(r`Una foto in bianco e nero è una griglia di caselle, i **pixel**. In ogni casella c’è un numero che dice quanta luce c’è, da 0 per il nero a 1 per il bianco. Modificare una foto vuol dire modificare quei numeri, uno alla volta oppure tutti insieme con la stessa funzione.`),
         w('pixel'),
         p(r`Un’immagine in scala di grigi alta $M$ pixel e larga $N$ è una matrice $M \times N$. Il pixel si legge ~img[i, j]~, **prima la riga**, e ~[0, 0]~ è in alto a sinistra. A colori ci sono tre valori per pixel, rosso, verde e blu, quindi un array $M \times N \times 3$.`),
         trap(r`Lo ~shape~ comincia con l’**altezza**. Una foto larga 640 e alta 427 ha ~shape~ uguale a ~(427, 640, 3)~, anche se a voce si dice 640 per 427.`),
@@ -17,7 +18,9 @@ export const l13: Lesson = {
     {
       title: 'I bordi',
       blocks: [
-        p(r`Un bordo è un punto in cui il valore cambia di colpo. Lo si trova con le differenze fra pixel vicini, che sono la versione discreta della derivata.
+        p(r`Un bordo è un punto in cui il valore cambia di colpo. Prendi una riga di pixel $0.2,\ 0.2,\ 0.9,\ 0.9$. Le differenze fra un pixel e quello prima sono $0,\ 0.7,\ 0$, e il numero grande dice dove sta il bordo.
+
+Con $x_{i,j}$ si indica il pixel nella riga $i$ e nella colonna $j$. $D_x$ guarda la differenza con il pixel a destra, $D_y$ quella con il pixel sotto. Insieme fanno il **gradiente** dell’immagine.
 
 $$(D_xx)_{i,j} = x_{i,j+1} - x_{i,j} \qquad (D_yx)_{i,j} = x_{i+1,j} - x_{i,j}$$
 
@@ -29,7 +32,9 @@ Dove l’immagine è uniforme il modulo del gradiente vale zero, sui bordi è gr
     {
       title: 'Applicare un nucleo',
       blocks: [
-        p(r`Un **filtro** è una matrice piccola di pesi, il **nucleo** $K$, che si fa scorrere sull’immagine. In ogni posizione si moltiplicano le caselle che si sovrappongono e si sommano i prodotti. Il risultato è il nuovo valore del pixel al centro.`),
+        p(r`Un **filtro** cambia ogni pixel guardando quelli vicini. Quanto conta ogni vicino lo dice una matrice piccola di pesi, di solito $3 \times 3$, che si chiama **nucleo** $K$. Lo si appoggia sull’immagine con il centro sul pixel da cambiare, si moltiplicano le caselle che si sovrappongono e si sommano i nove prodotti. Il risultato è il nuovo valore di quel pixel.
+
+Nella figura ci sono tre nuclei. I primi due fanno una **media** dei vicini e sfocano. Il terzo si chiama **Sobel**, ha pesi negativi sopra e positivi sotto, quindi misura quanto cambia l’immagine andando verso il basso. Serve a trovare i bordi.`),
         w('filtro-pixel'),
         f(r`(K \star A)_{ij} = \sum_{a,b=-1}^{1} \ink{a}{K_{a,b}}\,A_{\ink{b}{i+a},\,j+b} \qquad (K * A)_{ij} = \sum_{a,b=-1}^{1} K_{a,b}\,A_{\ink{c}{i-a},\,j-b}`, [
           ['a', 'K_{a,b}', r`I pesi del nucleo, con il centro in $(0, 0)$.`],
@@ -52,7 +57,9 @@ Dove l’immagine è uniforme il modulo del gradiente vale zero, sui bordi è gr
       blocks: [
         w('filtri'),
         def('La somma dei pesi', r`Se i pesi sommano a **1** una zona uniforme resta com’è, e il filtro sfoca o aumenta la nitidezza. Se sommano a **0** una zona uniforme diventa zero, e il filtro cerca i bordi.`),
-        p(r`- **Box blur**, nucleo $n \times n$ con tutti i pesi uguali a $1/n^2$.
+        p(r`Le combinazioni di nomi e pesi che si incontrano più spesso sono queste.
+
+- **Box blur**, nucleo $n \times n$ con tutti i pesi uguali a $1/n^2$.
 - **Gaussiano**, pesi proporzionali a $e^{-(a^2+b^2)/(2\sigma^2)}$. Con $\sigma$ più grande sfoca di più.
 - **Motion blur**, nucleo $1 \times n$ con pesi $1/n$. Imita una foto mossa in orizzontale.
 - **Sobel**, una differenza in una direzione e una media nell’altra.`),
@@ -63,6 +70,9 @@ Dove l’immagine è uniforme il modulo del gradiente vale zero, sui bordi è gr
     {
       title: 'Come si forma un’immagine rovinata',
       blocks: [
+        p(r`Una foto sfocata si può scrivere come un prodotto. Si mettono tutti i pixel dell’immagine vera in una colonna lunghissima, $x_{true}$. Ogni pixel sfocato è una somma pesata di pixel veri, quindi tutta la sfocatura è una matrice per quel vettore.
+
+Anche questa matrice si chiama $K$, ma è un’altra cosa rispetto al nucleo di prima. Il nucleo è $3 \times 3$. La matrice ha una riga e una colonna per ogni pixel, e in ogni riga ci sono i pesi del nucleo messi al posto giusto.`),
         w('modello-immagine'),
         f(r`y^\delta = \ink{a}{K}\,\ink{b}{x_{true}} + \ink{c}{\delta}`, [
           ['a', 'K', r`La sfocatura dello strumento, descritta dalla *Point Spread Function*, cioè dalla macchia che lascia un punto luminoso.`],
@@ -76,7 +86,11 @@ Dove l’immagine è uniforme il modulo del gradiente vale zero, sui bordi è gr
       title: 'Il problema inverso',
       blocks: [
         p(r`Conosciamo $y^\delta$ e $K$ e vogliamo $x$. Sembra un sistema lineare qualunque, ma la sfocatura cancella i dettagli fini, quindi $K$ ha valori singolari minuscoli ed è **molto mal condizionata**. Invertendola il rumore viene diviso per quei numeri minuscoli ed esplode.`),
-        thm('Tikhonov per le immagini', r`Si risolve il problema regolarizzato
+        ex('Che cosa fa un valore singolare minuscolo', r`Due valori singolari, $\sigma_1 = 1$ e $\sigma_2 = 0.001$. Il rumore vale $0.01$ in tutte e due le direzioni.`, [
+          [r`\frac{0.01}{\sigma_1} = 0.01 \qquad \frac{0.01}{\sigma_2} = 10`, r`Invertendo, nella seconda direzione il rumore diventa mille volte più grande.`],
+          [r`\frac{\sigma}{\sigma^2 + \lambda} \text{ con } \lambda = 0.01 \;\Rightarrow\; 0.99 \text{ e } 0.1`, r`Al posto di $1/\sigma$ si usa questo numero. Per $\sigma_1$ cambia pochissimo, per $\sigma_2$ si passa da $1000$ a $0.1$.`],
+        ]),
+        thm('Tikhonov per le immagini', r`Come nel capitolo 9 si aggiunge una multa, qui sulla grandezza dei pixel, con un peso $\lambda > 0$
 
 $$\min_x\ \tfrac12\|Kx - y^\delta\|_2^2 + \tfrac\lambda2\|x\|_2^2 \quad\Longrightarrow\quad (K^TK + \lambda I)\,x = K^Ty^\delta$$
 
@@ -84,15 +98,24 @@ Con la SVD la ricostruzione diventa $\displaystyle x = \sum_i\frac{\sigma_i}{\si
         w('ricostruzione'),
         p(r`Con $\lambda$ troppo piccolo torna il rumore, con $\lambda$ troppo grande l’immagine si appiattisce. Con più rumore serve un $\lambda$ più grande.
 
-Al posto di $\|x\|_2^2$ si può penalizzare il gradiente. $\|\nabla x\|_2^2$ liscia l’immagine, mentre la **variazione totale** $\|\nabla x\|_1$ toglie il rumore e conserva i bordi netti.
+Al posto di $\|x\|_2^2$ si può penalizzare il gradiente $\nabla x$, cioè le differenze fra pixel vicini. $\|\nabla x\|_2^2$ liscia l’immagine, mentre la **variazione totale** $\|\nabla x\|_1$ toglie il rumore e conserva i bordi netti.
 
 Quando l’immagine è grande la matrice $K$ non si costruisce mai, perché avrebbe miliardi di miliardi di elementi. Si applica la sfocatura come funzione e il minimo si cerca con il metodo del gradiente del capitolo 11.`),
         py(`
+# l'immagine, qui una matrice 4 x 4
 A = np.array([[4,-1,-3,-2], [-3,5,-4,6], [2,-5,1,-3], [-1,2,-2,4]])
+# il nucleo di Sobel
 S = np.array([[-1,-2,-1], [0,0,0], [1,2,1]])
-zona = A[0:3, 1:4]                      # il 3x3 attorno all'elemento (2, 3)
-print(np.sum(zona * S))                 # nucleo com'è
-print(np.sum(zona * S[::-1, ::-1]))     # nucleo girato di 180 gradi`, `
+
+# il quadrato 3 x 3 attorno all'elemento (2, 3)
+# righe 0, 1, 2 e colonne 1, 2, 3, perché Python conta da zero
+zona = A[0:3, 1:4]
+
+# * moltiplica casella per casella, np.sum somma i nove prodotti
+print(np.sum(zona * S))
+
+# [::-1, ::-1] rovescia righe e colonne, cioè gira il nucleo di 180 gradi
+print(np.sum(zona * S[::-1, ::-1]))`, `
 3
 -3`),
         q(r`Perché non basta risolvere $Kx = y^\delta$?`, [r`Perché $K$ è mal condizionata e il rumore verrebbe amplificato`, r`Perché $K$ non è mai quadrata`, r`Perché il rumore è negativo`], 0, r`La sfocatura ha valori singolari quasi nulli. Dividere il rumore per numeri così piccoli lo fa esplodere.`),

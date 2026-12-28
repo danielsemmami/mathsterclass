@@ -1,4 +1,5 @@
 import katex from 'katex'
+import { avanzi } from '../../components/Md'
 import type { Frame, View } from '../../lib/types'
 
 /* Controlli comuni ai test del corso. */
@@ -23,6 +24,7 @@ export function testo(s: string, dove = ''): void {
     tex(t, dove)
     return ''
   })
+  if (avanzi(p).includes('*')) throw new Error(`${dove}: asterischi che non si chiudono in «${s}»`)
   const code = p.replace(/~[^~]*~/g, '')
   if ((code.match(/\$/g) ?? []).length % 2) throw new Error(`${dove}: dollari spaiati in «${s}»`)
   if ((p.match(/~/g) ?? []).length % 2) throw new Error(`${dove}: tilde spaiate in «${s}»`)

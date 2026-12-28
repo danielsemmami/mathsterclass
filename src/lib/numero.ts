@@ -1,13 +1,13 @@
 /*
   Legge un numero scritto da una persona. Vanno bene la virgola o il punto,
   il meno lungo, le frazioni come 3/4, le potenze come 10^-3 oppure 2·10^-4,
-  la notazione 1.5e-3 e le radici come √2 o 3√5. Se non si capisce dà NaN.
+  la notazione 1.5e-3 e le radici come √2, 3√5 o sqrt(5). Se non si capisce dà NaN.
 */
 export function leggiNumero(testo: string | number): number {
   if (typeof testo === 'number') return testo
   let s = testo.trim().toLowerCase().replace(/[−–—]/g, '-').replace(/\s+/g, '').replace(/,/g, '.')
   s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, (x) => '^' + [...x].map((c) => ('⁰¹²³⁴⁵⁶⁷⁸⁹'.includes(c) ? '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c) : '-')).join(''))
-  s = s.replace(/[×·x]/g, '*').replace(/sqrt\(?([\d.]+)\)?/g, '√$1').replace(/√\(([\d.]+)\)/g, '√$1').replace(/\*\*/g, '^')
+  s = s.replace(/[×·x]/g, '*').replace(/(?:sqrt|radice|radq|rad)\(?([\d.]+)\)?/g, '√$1').replace(/√\(([\d.]+)\)/g, '√$1').replace(/\*\*/g, '^')
   if (!s || s.length > 40) return NaN
   if (['∞', '+∞', 'inf', 'infinito'].includes(s)) return Infinity
   const segno = s[0] === '-' ? -1 : 1

@@ -12,26 +12,36 @@ import { mat, normaFro, svd, tr, type Mat } from '../num/matrici'
 import { QUADRI, quadro } from '../num/quadri'
 
 /* ------------------------------------------------- i numeri dietro ai pixel */
-const OP: { id: string; label: string; f: (v: number) => number }[] = [
-  { id: 'id', label: 'Com’è', f: (v) => v },
-  { id: 'q', label: '$x^2$', f: (v) => v * v },
-  { id: 'r', label: '$\\sqrt{x}$', f: Math.sqrt },
-  { id: 'n', label: '$1 - x$', f: (v) => 1 - v },
-  { id: 's', label: 'Sigmoide', f: (v) => 1 / (1 + Math.exp(-40 * (v - 0.5))) },
+const OP: { id: string; label: string; f: (v: number) => number; fa: string }[] = [
+  { id: 'id', label: 'Nessuna', f: (v) => v, fa: 'Per ora ogni pixel tiene il suo numero. Scegli un’operazione per cambiarli tutti insieme.' },
+  { id: 'q', label: '$x^2$', f: (v) => v * v, fa: 'Il quadrato di un numero fra 0 e 1 è più piccolo del numero, quindi l’immagine si scurisce. Nero e bianco restano fermi.' },
+  { id: 'r', label: '$\\sqrt{x}$', f: Math.sqrt, fa: 'La radice di un numero fra 0 e 1 è più grande del numero, quindi l’immagine si schiarisce. Nero e bianco restano fermi.' },
+  { id: 'n', label: '$1 - x$', f: (v) => 1 - v, fa: 'Il chiaro diventa scuro e lo scuro diventa chiaro, come nel negativo di una foto.' },
+  { id: 's', label: 'Sigmoide', f: (v) => 1 / (1 + Math.exp(-40 * (v - 0.5))), fa: 'Sotto 0.5 si va verso il nero, sopra 0.5 verso il bianco. Resta quasi solo bianco e nero.' },
 ]
+const grigio = (v: number) => ({ background: `rgb(${Math.round(v * 255)} ${Math.round(v * 255)} ${Math.round(v * 255)})`, color: v > 0.458 ? '#000' : '#fff' })
 export function PixelNumeri() {
   const [id, setId] = useState('fiore')
   const [op, setOp] = useState('id')
   const [c, setC] = useState<[number, number]>([20, 30])
+  const [quanti, setQuanti] = useState<'uno' | 'tutti'>('uno')
+  const [cambiati, setCambiati] = useState<Record<string, number>>({})
   const n = 48
-  const A = useMemo(() => quadro(id, n, n), [id])
-  const B = useMemo(() => A.map((r) => r.map(OP.find((o) => o.id === op)!.f)), [A, op])
+  const A = useMemo(() => quadro(id, n, n).map((r, i) => r.map((v, j) => cambiati[`${i},${j}`] ?? v)), [id, cambiati])
+  const o = OP.find((x) => x.id === op)!
+  const B = useMemo(() => A.map((r) => r.map(o.f)), [A, o])
   const [i0, j0] = [Math.max(0, Math.min(n - 5, c[0] - 2)), Math.max(0, Math.min(n - 5, c[1] - 2))]
+  const [prima, dopo] = [A[c[0]][c[1]], B[c[0]][c[1]]]
+  const colora = (v: number) => {
+    const nuovi = { ...cambiati }
+    if (quanti === 'uno') nuovi[`${c[0]},${c[1]}`] = v
+    else for (let k = 0; k < 25; k++) nuovi[`${i0 + Math.floor(k / 5)},${j0 + (k % 5)}`] = v
+    setCambiati(nuovi)
+  }
   return (
-    <Fig title="Una griglia di numeri" hint="Tocca l’immagine. A destra ci sono i valori di quei pixel, da 0 per il nero a 1 per il bianco." say={`~img[${c[0]}, ${c[1]}]~ vale $${numTex(B[c[0]][c[1]], 2)}$. Prima la riga, contata dall’alto, poi la colonna.`}>
+    <Fig title="Una griglia di numeri" hint="Tocca un punto della foto. Il quadrato rosso si sposta lì e accanto leggi i 25 numeri che ci sono sotto, da 0 per il nero a 1 per il bianco. Poi cambiali con il cursore e guarda la foto." say={o.fa}>
       <div className="flex flex-wrap gap-x-5 gap-y-3">
-        <Pick label="Immagine" value={id} onChange={setId} options={QUADRI.map((q) => ({ id: q.id, label: q.nome }))} />
-        <Pick label="Operazione su ogni pixel" value={op} onChange={setOp} options={OP} />
+        <Pick label="Immagine" value={id} onChange={(v) => { setId(v); setCambiati({}) }} options={QUADRI.map((q) => ({ id: q.id, label: q.nome }))} />
       </div>
       <div className="mt-4 grid items-center gap-6 sm:grid-cols-2">
         <div className="relative cursor-crosshair touch-manipulation" onClick={(e) => { const b = e.currentTarget.getBoundingClientRect(); setC([Math.max(0, Math.min(n - 1, Math.floor(((e.clientY - b.top) / b.height) * n))), Math.max(0, Math.min(n - 1, Math.floor(((e.clientX - b.left) / b.width) * n)))]) }}>
@@ -42,9 +52,22 @@ export function PixelNumeri() {
           {Array.from({ length: 25 }, (_, k) => {
             const [i, j] = [i0 + Math.floor(k / 5), j0 + (k % 5)]
             const v = B[i][j]
-            return <button key={k} type="button" onClick={() => setC([i, j])} aria-label={`Pixel riga ${i} colonna ${j}, ${v.toFixed(2)}`} className={`grid aspect-square place-items-center rounded-md text-[15px] font-semibold tabular-nums ${i === c[0] && j === c[1] ? 'outline-[3px] outline-offset-1 outline-(--color-segno)' : ''}`} style={{ background: `rgb(${Math.round(v * 255)} ${Math.round(v * 255)} ${Math.round(v * 255)})`, color: v > 0.458 ? '#000' : '#fff' }}>{v.toFixed(2)}</button>
+            return <button key={k} type="button" onClick={() => setC([i, j])} aria-pressed={i === c[0] && j === c[1]} aria-label={`Pixel riga ${i} colonna ${j}, ${v.toFixed(2)}`} className={`grid aspect-square place-items-center rounded-md text-[15px] font-semibold tabular-nums ${i === c[0] && j === c[1] ? 'outline-[3px] outline-offset-1 outline-(--color-segno)' : ''}`} style={grigio(v)}>{v.toFixed(2)}</button>
           })}
         </div>
+      </div>
+      <div className="mt-5 flex flex-wrap items-end gap-x-6 gap-y-3 border-t border-line pt-4">
+        <div className="min-w-[220px] flex-1"><Slide label={`nuovo valore di ~img[${c[0]}, ${c[1]}]~`} value={Math.round(prima * 100) / 100} min={0} max={1} step={0.01} onChange={colora} show={prima.toFixed(2)} /></div>
+        <Pick label="Quanti pixel cambiare" value={quanti} onChange={setQuanti} options={[{ id: 'uno', label: 'Un pixel' }, { id: 'tutti', label: 'Tutti e 25' }]} />
+        <button type="button" className="btn" disabled={!Object.keys(cambiati).length} onClick={() => setCambiati({})}>Rimetti la foto</button>
+      </div>
+      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-line pt-4">
+        <Pick label="Operazione su ogni pixel" value={op} onChange={setOp} options={OP} />
+        <p className="flex items-center gap-2.5 text-[16px]">
+          <span className="grid h-12 w-14 place-items-center rounded-md border border-line font-semibold tabular-nums" style={grigio(prima)}>{prima.toFixed(2)}</span>
+          diventa
+          <span className="grid h-12 w-14 place-items-center rounded-md border border-line font-semibold tabular-nums" style={grigio(dopo)}>{dopo.toFixed(2)}</span>
+        </p>
       </div>
     </Fig>
   )

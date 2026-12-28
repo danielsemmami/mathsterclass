@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { inline } from '../../../components/Md'
 import { M } from '../../../components/Tex'
 import { Fig, Pick, Slide } from '../../../lesson/kit'
 import { Curva, Maniglia, Nota, num, numTex, Piano, Punto, Tratto, useMorbido } from '../../../viz/Piano'
@@ -79,29 +80,40 @@ export const svdQuadro = (id: string) => {
 export function RangoK() {
   const [id, setId] = useState('fiore')
   const [k, setK] = useState(3)
-  const [vedi, setVedi] = useState<'somma' | 'diade'>('somma')
   const f = useMemo(() => svdQuadro(id), [id])
   const Ak = useMemo(() => rangoK(f, k), [f, k])
+  const prima = useMemo(() => (k > 1 ? rangoK(f, k - 1) : f.A.map((r) => r.map(() => 0))), [f, k])
   const D = useMemo(() => outer(f.U.map((r) => r[k - 1] * f.s[k - 1]), f.V.map((r) => r[k - 1])), [f, k])
   const energia = f.s.slice(0, k).reduce((a, s) => a + s * s, 0) / f.s.reduce((a, s) => a + s * s, 0)
   const numeri = k * (2 * N + 1)
-  const top = Math.max(...D.flat().map(Math.abs))
+  // la prima diade è già un'immagine, dalla seconda in poi ci sono anche numeri negativi
+  const segno = k > 1
+  const riquadri: { A: Mat; tex: string; nome: string; segno?: boolean; max?: number }[] = [
+    { A: f.A, tex: 'A', nome: 'Immagine originale' },
+    { A: prima, tex: k > 1 ? `A_{${k - 1}}` : '0', nome: k > 1 ? `Somma delle prime ${k - 1} diadi` : 'Niente, tutto nero' },
+    { A: D, tex: `+\\; D_{${k}}`, nome: `Diade numero ${k}`, segno, max: segno ? Math.max(...D.flat().map(Math.abs)) : 1 },
+    { A: Ak, tex: `=\\; A_{${k}}`, nome: `Somma delle prime ${k} diadi` },
+  ]
   return (
-    <Fig title="Quante diadi servono per riconoscere un’immagine?" hint={`L’immagine è una matrice $${N} \\times ${N}$. Aggiungi una diade alla volta, dalla più importante.`} say={vedi === 'somma' ? `Con $k = ${k}$ l’errore relativo in norma 2 è $\\sigma_{${k + 1}}/\\sigma_1 = ${numTex((f.s[k] ?? 0) / f.s[0], 3)}$. Servono $${k}\\,(${N} + ${N} + 1) = ${numeri}$ numeri invece di $${N * N}$${numeri >= N * N ? ', quindi non conviene più' : ''}.` : `La diade ${k} da sola vale $\\sigma_{${k}} = ${numTex(f.s[k - 1], 2)}$. Ha rango 1, ogni colonna è un multiplo di $u_{${k}}$. Il grigio medio è lo zero.`}>
+    <Fig title="Quante diadi servono per riconoscere un’immagine?" hint={`L’immagine $A$ è una matrice $${N} \\times ${N}$. Con il cursore aggiungi una diade alla volta, dalla più importante.`} say={segno ? `La diade $D_{${k}}$ contiene anche numeri negativi. Il grigio medio vale zero, dove è più chiara aggiunge luce ad $A_{${k - 1}}$, dove è più scura la toglie.` : 'Con $k = 1$ la somma ha un termine solo. Si parte da zero e si aggiunge $D_1$, quindi $D_1$ e $A_1$ sono la stessa immagine.'}>
       <Pick label="Immagine" value={id} onChange={setId} options={QUADRI.map((q) => ({ id: q.id, label: q.nome }))} />
-      <div className="mt-4 grid grid-cols-2 gap-3 sm:max-w-[560px] sm:gap-5">
-        <div><Immagine A={f.A} nome="Immagine originale" /><p className="mt-1 text-[15px]">originale</p></div>
-        <div><Immagine A={vedi === 'somma' ? Ak : D} segno={vedi === 'diade'} max={vedi === 'diade' ? top : 1} nome={`Approssimazione con ${k} diadi`} /><p className="mt-1 text-[15px]">{vedi === 'somma' ? <M>{`A_{${k}} = D_1 + \\dots + D_{${k}}`}</M> : <M>{`D_{${k}} = \\sigma_{${k}}\\, u_{${k}} v_{${k}}^T`}</M>}</p></div>
+      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+        {riquadri.map((x) => (
+          <div key={x.nome}>
+            <Immagine A={x.A} segno={x.segno} max={x.max} nome={x.nome} />
+            <p className="mt-1 text-center text-[17px]"><M>{x.tex}</M></p>
+          </div>
+        ))}
       </div>
-      <div className="mt-3 flex flex-wrap items-end gap-x-6 gap-y-3">
-        <div className="max-w-md flex-1"><Slide label="diadi, $k$" value={k} min={1} max={40} onChange={setK} /></div>
-        <Pick label="Che cosa mostrare" value={vedi} onChange={setVedi} options={[{ id: 'somma', label: 'La somma' }, { id: 'diade', label: `Solo la ${k}ª` }]} />
-      </div>
+      <div className="mt-3 max-w-md"><Slide label="diadi sommate, $k$" value={k} min={1} max={40} onChange={setK} /></div>
+      <p className="mt-2 max-w-[62ch] text-[16px]">
+        {inline(`Resta un errore relativo di $\\sigma_{${k + 1}}/\\sigma_1 = ${numTex((f.s[k] ?? 0) / f.s[0], 3)}$ in norma 2. Per scrivere $A_{${k}}$ bastano $${k}\\,(${N} + ${N} + 1) = ${numeri}$ numeri invece di $${N * N}$${numeri >= N * N ? ', quindi qui non conviene più' : ''}.`, '', false)}
+      </p>
       <div className="mt-4">
         <Piano x={[0.5, 40.5]} y={[Math.max(1e-3, f.s[0] * 1e-4), f.s[0] * 2]} logY forma={0.3} min={170} assi="bordo" etX="i" etY="\sigma_i" nome="Valori singolari in scala logaritmica" tocca={(x) => setK(Math.max(1, Math.min(40, Math.round(x))))}>
           {f.s.slice(0, 40).map((s, i) => s > f.s[0] * 1e-4 && <Punto key={i} x={i + 1} y={s} r={i < k ? 5 : 4} colore={i < k ? 'var(--color-segno)' : 'var(--color-edge)'} />)}
         </Piano>
-        <p className="mt-1 text-[15px] text-ink-soft">In colore i valori singolari tenuti. Energia conservata {num(energia * 100, 2)}%.</p>
+        <p className="mt-1 text-[15px] text-ink-soft">Ogni punto è un valore singolare. In colore quelli già usati, che tengono il {num(energia * 100, 2)}% dell’energia, cioè della somma dei quadrati.</p>
       </div>
     </Fig>
   )

@@ -12,33 +12,42 @@ export const l06: Lesson = {
 $$A = U\Sigma V^T \qquad \sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_p \ge 0, \quad p = \min(m, n)$$`),
         f(r`A = \ink{a}{U}\,\ink{b}{\Sigma}\,\ink{c}{V^T}`, [
           ['a', 'U', r`Le sue colonne $u_i$ sono i vettori singolari sinistri, una base ortonormale di $\R^m$.`],
-          ['b', r`\Sigma`, r`Sulla diagonale ci sono i **valori singolari**, mai negativi e in ordine decrescente.`],
+          ['b', r`\Sigma`, r`Ha la stessa forma di $A$ e solo zeri fuori dalla diagonale. Sulla diagonale ci sono i **valori singolari** $\sigma_i$, mai negativi e in ordine decrescente.`],
           ['c', 'V^T', r`Le righe di $V^T$, cioè le colonne $v_i$ di $V$, sono i vettori singolari destri, una base ortonormale di $\R^n$.`],
         ]),
+        p(r`Per calcolare $Ax = U\Sigma V^Tx$ si parte da destra. Prima $V^T$ gira il vettore, poi $\Sigma$ lo allunga lungo gli assi, infine $U$ lo gira di nuovo. Girare non cambia le lunghezze, quindi tutto l’allungamento sta in $\Sigma$.`),
         w('svd-cerchio'),
+        ex('Il caso più semplice', r`$A = \begin{pmatrix} 3 & 0 \\ 0 & -2 \end{pmatrix}$ allunga di 3 il primo asse, allunga di 2 il secondo e lo ribalta.`, [
+          [r`\Sigma = \begin{pmatrix} 3 & 0 \\ 0 & 2 \end{pmatrix}`, r`I valori singolari sono gli allungamenti, senza segno.`],
+          [r`V = I \qquad U = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}`, r`Il segno meno finisce in $U$. Moltiplicando $U\Sigma V^T$ si ritrova $A$.`],
+        ]),
         trap(r`Ogni parola del teorema è stata usata come trabocchetto. La SVD esiste **sempre**, non serve che $A$ sia quadrata né che abbia rango massimo. I valori singolari sono **non negativi**, quindi alcuni possono essere zero. $\Sigma$ è **diagonale**, non ortogonale.`),
         p(r`Letta colonna per colonna, la formula dice che $A$ manda ogni $v_i$ in un multiplo di $u_i$.
 
 $$Av_i = \sigma_i u_i \qquad A^T u_i = \sigma_i v_i$$
 
-I valori singolari sono **unici**. Le matrici $U$ e $V$ no, perché si può cambiare segno a una coppia $u_i, v_i$ insieme e il prodotto resta uguale. Per questo un conto a mano e NumPy possono dare vettori con segni opposti.`),
-        q(r`Quale affermazione è vera per la SVD $A = U\Sigma V^T$?`, [r`$U$ e $V$ sono determinate in modo unico da $A$`, r`I valori singolari sono determinati in modo unico da $A$`, r`Esiste solo se $A$ ha rango massimo`], 1, r`I $\sigma_i^2$ sono autovalori di $A^TA$, che dipende solo da $A$. I segni di $u_i$ e $v_i$ si possono invece cambiare a coppie.`),
+I valori singolari sono **unici**, cioè li decide $A$ e nessuno può trovarne altri. Le matrici $U$ e $V$ no. Se si cambia segno a $u_i$ e a $v_i$ insieme, i due meno si annullano e il prodotto resta $A$. Per questo un conto a mano e NumPy possono dare vettori con segni opposti.`),
       ],
     },
     {
       title: 'Valori singolari e autovalori',
       blocks: [
-        p(r`Sostituendo la SVD in $A^TA$ le $U$ si semplificano e resta $A^TA = V(\Sigma^T\Sigma)V^T$. È la diagonalizzazione di $A^TA$, quindi
+        p(r`Metti $U\Sigma V^T$ al posto di $A$ nel prodotto $A^TA$. Siccome $U^TU = I$, le $U$ spariscono.
+
+$$A^TA = (V\Sigma^TU^T)(U\Sigma V^T) = V(\Sigma^T\Sigma)V^T$$
+
+Al centro resta una matrice diagonale con i numeri $\sigma_i^2$. È la forma del teorema spettrale del capitolo 4, quindi i $\sigma_i^2$ sono gli **autovalori** di $A^TA$.
 
 $$\sigma_i = \sqrt{\lambda_i(A^T A)}$$
 
-I $v_i$ sono autovettori di $A^TA$, gli $u_i$ sono autovettori di $AA^T$. Le due matrici hanno gli stessi autovalori **non nulli** $\sigma_1^2, \dots, \sigma_r^2$, e la più grande delle due ha in più degli zeri.`),
+$A^TA$ dipende solo da $A$, e per questo i valori singolari sono unici. I $v_i$ sono autovettori di $A^TA$, gli $u_i$ sono autovettori di $AA^T$. Le due matrici hanno gli stessi autovalori **non nulli** $\sigma_1^2, \dots, \sigma_r^2$, e la più grande delle due ha in più degli zeri.`),
         ex('Una SVD a mano', r`$A = \begin{pmatrix} 3 & 0 \\ 4 & 5 \end{pmatrix}$. Dal capitolo 4 sappiamo che $A^TA = \begin{pmatrix} 25 & 20 \\ 20 & 25 \end{pmatrix}$ ha autovalori $45$ e $5$.`, [
           [r`\sigma_1 = \sqrt{45} = 3\sqrt5 \qquad \sigma_2 = \sqrt5`],
           [r`v_1 = \tfrac{1}{\sqrt2}(1, 1)^T \qquad v_2 = \tfrac{1}{\sqrt2}(1, -1)^T`, r`Gli autovettori di $A^TA$, normalizzati.`],
           [r`u_i = \frac{Av_i}{\sigma_i} \;\Rightarrow\; u_1 = \tfrac{1}{\sqrt{10}}(1, 3)^T \qquad u_2 = \tfrac{1}{\sqrt{10}}(3, -1)^T`, r`Norma 1 e prodotto scalare $3 - 3 = 0$, come deve essere.`],
         ]),
         trap(r`I valori singolari **non** sono gli autovalori di $A$, né quelli di $A^TA$. Sono le radici di questi ultimi. La matrice $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ ha autovalori $0, 0$ e valori singolari $1, 0$. Coincidono con gli autovalori di $A$ solo se $A$ è simmetrica semidefinita positiva.`),
+        q(r`Quale affermazione è vera per la SVD $A = U\Sigma V^T$?`, [r`$U$ e $V$ sono determinate in modo unico da $A$`, r`I valori singolari sono determinati in modo unico da $A$`, r`Esiste solo se $A$ ha rango massimo`], 1, r`I $\sigma_i^2$ sono autovalori di $A^TA$, che dipende solo da $A$. I segni di $u_i$ e $v_i$ si possono invece cambiare a coppie.`),
         q(r`$A \in \R^{2\times3}$ ha valori singolari $5$ e $2$. Quali sono gli autovalori di $A^TA$?`, [r`$5,\ 2,\ 0$`, r`$25,\ 4,\ 0$`, r`$25,\ 4$`], 1, r`$A^TA$ è $3 \times 3$, quindi ha tre autovalori. Sono i quadrati dei valori singolari più uno zero.`),
         p(r`In pratica nessuno calcola la SVD passando per $A^TA$, perché formare quel prodotto eleva al quadrato il numero di condizione e rovina i valori singolari piccoli. Le librerie lavorano direttamente su $A$, con un costo di ordine $mn\cdot\min(m, n)$.`),
       ],
@@ -46,12 +55,12 @@ I $v_i$ sono autovettori di $A^TA$, gli $u_i$ sono autovettori di $AA^T$. Le due
     {
       title: 'Che cosa si legge nei valori singolari',
       blocks: [
-        def('La tabella da sapere a memoria', r`Con i valori singolari in ordine decrescente,
+        def('La tabella da sapere a memoria', r`Con i valori singolari in ordine decrescente, e $r$ quanti sono diversi da zero,
 
-- il **rango** è quanti sono diversi da zero,
+- il **rango** è $r$,
 - $\|A\|_2 = \sigma_1$, il più grande,
 - $\|A\|_F = \sqrt{\sigma_1^2 + \dots + \sigma_r^2}$,
-- $K_2(A) = \dfrac{\sigma_1}{\sigma_n}$, il più grande diviso il più piccolo,
+- $K_2(A) = \dfrac{\sigma_1}{\sigma_n}$, il più grande diviso il più piccolo, se nessuno è zero. È il numero di condizione, spiegato nel capitolo 7,
 - $\operatorname{Im}(A)$ è generata da $u_1, \dots, u_r$ e $\ker(A)$ da $v_{r+1}, \dots, v_n$.`),
         ex('Una domanda tipica', r`$A$ ha valori singolari $4, 3, 2, 2$.`, [
           [r`\operatorname{rg}(A) = 4 \qquad \|A\|_2 = 4`],
@@ -64,11 +73,16 @@ I $v_i$ sono autovettori di $A^TA$, gli $u_i$ sono autovettori di $AA^T$. Le due
     {
       title: 'Le dimensioni e NumPy',
       blocks: [
+        p(r`Nella forma **completa** $U$ è $m \times m$, $\Sigma$ è $m \times n$ e $V$ è $n \times n$. Se $A$ ha più righe che colonne, le ultime righe di $\Sigma$ sono tutte zeri, e le ultime colonne di $U$ vengono moltiplicate per zero. Sono numeri che non servono.
+
+La forma **ridotta** li butta via. Con $p = \min(m, n)$ restano $U$ con $p$ colonne, $p$ valori singolari e $V^T$ con $p$ righe. Il prodotto è ancora $A$.`),
         w('forme-svd'),
         py(`
 A = np.array([[3., 1.], [1., 3.], [1., 1.]])
+# full_matrices=False chiede la forma ridotta
 U, s, VT = np.linalg.svd(A, full_matrices=False)
 print(U.shape, s.shape, VT.shape)
+# np.diag(s) mette i valori singolari sulla diagonale
 print(np.allclose(U @ np.diag(s) @ VT, A))`, `
 (3, 2) (2,) (2, 2)
 True`),
@@ -79,7 +93,11 @@ True`),
     {
       title: 'Diadi e approssimazioni di rango basso',
       blocks: [
-        p(r`Un’altra lettura della stessa formula. Una colonna per una riga, $u_i v_i^T$, è una matrice intera di rango 1, e si chiama **diade**. La SVD dice che ogni matrice è una somma di diadi, ordinate dalla più importante alla meno importante.`),
+        p(r`Una colonna per una riga dà una matrice intera, che si chiama **diade**.
+
+$$\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}\begin{pmatrix} 1 & 10 \end{pmatrix} = \begin{pmatrix} 1 & 10 \\ 2 & 20 \\ 3 & 30 \end{pmatrix}$$
+
+Ogni riga è un multiplo di $(1, 10)$, quindi il rango è 1. Bastano cinque numeri per scriverne sei, e con matrici grandi il risparmio è enorme. La SVD dice che ogni matrice è una somma di diadi, ordinate dalla più importante alla meno importante.`),
         f(r`A = \underbrace{\ink{a}{\sigma_1 u_1 v_1^T}}_{D_1} + \underbrace{\ink{b}{\sigma_2 u_2 v_2^T}}_{D_2} + \dots + \sigma_r u_r v_r^T`, [
           ['a', 'D_1', r`La diade che pesa di più. Ha le stesse dimensioni di $A$ e rango 1.`],
           ['b', 'D_2', r`La correzione successiva. Dato che $u_i$ e $v_i$ hanno norma 1, quanto conta lo dice solo $\sigma_i$.`],
@@ -107,12 +125,19 @@ $$k < \frac{mn}{m + n + 1}$$`),
     {
       title: 'La pseudoinversa',
       blocks: [
-        def('Pseudoinversa di Moore e Penrose', r`Esiste per ogni $A \in \R^{m\times n}$ di rango $r$ e vale
+        p(r`L’inversa rifà il percorso al contrario. Se $A = U\Sigma V^T$ è quadrata e non singolare, $A^{-1} = V\Sigma^{-1}U^T$, dove $\Sigma^{-1}$ contiene i numeri $1/\sigma_i$. Se un valore singolare è zero, $1/0$ non esiste. Se $A$ è rettangolare l’inversa non c’è proprio.
+
+La **pseudoinversa** inverte solo quello che si può invertire. Tiene i valori singolari diversi da zero e lascia stare gli altri.`),
+        def('Pseudoinversa di Moore e Penrose', r`Esiste per ogni $A \in \R^{m\times n}$ di rango $r$. Con $U_r$ e $V_r$ si indicano le prime $r$ colonne di $U$ e di $V$.
 
 $$A^+ = V_r\,\Sigma_r^{-1}\,U_r^T \qquad \Sigma_r^{-1} = \operatorname{diag}(1/\sigma_1, \dots, 1/\sigma_r)$$
 
 Ha dimensioni $n \times m$, scambiate rispetto ad $A$. Se $A$ è quadrata e invertibile, $A^+ = A^{-1}$.`),
-        p(r`Si invertono solo i valori singolari diversi da zero e gli altri si lasciano stare. Nel capitolo 8 la pseudoinversa darà la soluzione ai minimi quadrati di norma più piccola.`),
+        ex('Due pseudoinverse a mano', r`Con le matrici diagonali si vede subito che cosa succede.`, [
+          [r`\begin{pmatrix} 4 & 0 \\ 0 & 0 \end{pmatrix}^+ = \begin{pmatrix} \tfrac14 & 0 \\ 0 & 0 \end{pmatrix}`, r`Il 4 si inverte, lo zero resta zero.`],
+          [r`\begin{pmatrix} 3 & 0 \\ 0 & 2 \\ 0 & 0 \end{pmatrix}^+ = \begin{pmatrix} \tfrac13 & 0 & 0 \\ 0 & \tfrac12 & 0 \end{pmatrix}`, r`Da $3 \times 2$ a $2 \times 3$, con i due valori invertiti.`],
+        ]),
+        p(r`Nel capitolo 8 la pseudoinversa darà la soluzione ai minimi quadrati più corta.`),
       ],
     },
     {
@@ -120,7 +145,9 @@ Ha dimensioni $n \times m$, scambiate rispetto ad $A$. Se $A$ è quadrata e inve
       blocks: [
         p(r`L’analisi delle componenti principali cerca le direzioni lungo cui i dati variano di più. Immagina una nuvola di punti allungata e inclinata. La prima componente è la direzione della nuvola, la seconda è quella perpendicolare. Se tieni solo la prima, ogni punto si descrive con un numero solo e si perde poco.`),
         w('pca'),
-        def('La ricetta', r`1. **Centrare**, cioè togliere a ogni colonna la sua media. $X_c = X - \mathbf 1\mu^T$.
+        def('La ricetta', r`$X$ è la tabella dei dati, con $N$ osservazioni sulle righe.
+
+1. **Centrare**, cioè togliere a ogni colonna la sua media. Il risultato si chiama $X_c$.
 2. Calcolare la SVD ridotta $X_c = U\Sigma V^T$.
 3. Le direzioni principali sono le righe di $V^T$. I loro numeri si chiamano *loadings*.
 4. La varianza lungo $v_i$ è $\sigma_i^2/(N-1)$, e la frazione spiegata è $\sigma_i^2 / \sum_j \sigma_j^2$.

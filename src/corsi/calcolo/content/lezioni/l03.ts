@@ -23,20 +23,24 @@ export const l03: Lesson = {
     {
       title: 'Una tabella è una matrice',
       blocks: [
-        p(r`Un dataset con $m$ osservazioni e $n$ caratteristiche è una matrice $X \in \R^{m \times n}$. Ogni **riga** è un’osservazione, ogni **colonna** una variabile, che in inglese si chiama *feature*.`),
+        p(r`Una raccolta di dati, in inglese *dataset*, con $m$ osservazioni e $n$ caratteristiche è una matrice $X$ con $m$ righe e $n$ colonne, e si scrive $X \in \R^{m \times n}$. Ogni **riga** è un’osservazione, ogni **colonna** una variabile, che in inglese si chiama *feature*.`),
         w('tabella-dati'),
         p(r`Visti così, i dati diventano oggetti di algebra lineare e le domande diventano calcoli.
 
-- La distanza $\|x_i - x_j\|$ dice quanto sono diverse due osservazioni.
-- Un modello lineare applicato a tutti i dati insieme è un prodotto matrice per vettore, $\hat y = Xw$.
+- La distanza $\|x_i - x_j\|$, cioè la lunghezza della differenza fra due righe, dice quanto sono diverse due osservazioni. Come si misura una lunghezza lo vedi nel capitolo 4.
+- Un modello lineare moltiplica ogni caratteristica per un peso e somma. Farlo per tutti i dati insieme è un prodotto matrice per vettore, $\hat y = Xw$, dove $w$ contiene i pesi e $\hat y$ le previsioni.
 - Ridurre le variabili vuol dire trovare poche direzioni che tengano quasi tutta la variabilità. Lo fa la PCA del capitolo 6.
 - Un’immagine in bianco e nero è già una matrice, un numero per ogni pixel.`),
         py(`
+# tre osservazioni (righe) con tre misure ciascuna (colonne)
 X = np.array([[5, 2.1, 1], [12, 5.4, 4], [8, 3.2, 2]])
-print(X.shape[0], X.shape[1])
-Xm = np.column_stack([np.ones(3), X])   # una colonna di 1 per il termine noto
+print(X.shape[0], X.shape[1])   # quante righe, quante colonne
+
+# davanti si mette una colonna di 1, che servirà al termine noto
+Xm = np.column_stack([np.ones(3), X])
+# i pesi, il primo è il termine noto
 w = np.array([2.0, 1.2, 3.0, 22.0])
-print(Xm @ w)`, `
+print(Xm @ w)                   # una previsione per ogni riga`, `
 3 3
 [ 36.3 120.6  65.2]`),
         q(r`In un dataset con 200 pazienti e 12 misure per ciascuno, che cosa vale ~X.shape~?`, ['~(12, 200)~', '~(200, 12)~', '~(2400,)~'], 1, r`Le osservazioni stanno sulle righe e le variabili sulle colonne, quindi 200 righe e 12 colonne.`),
@@ -66,9 +70,11 @@ Per la classificazione una prima misura è l’**accuratezza**, cioè la frazion
     {
       title: 'Modello e funzione di perdita',
       blocks: [
-        p(r`Per la regressione si sceglie una famiglia di funzioni $f(x; \theta)$ con dei parametri $\theta$ da determinare. Può essere una retta $\theta_0 + \theta_1 x$, una parabola, oppure una curva con un esponenziale. La forma la suggerisce il fenomeno, i parametri li decidono i dati.
+        p(r`Per la regressione si sceglie una famiglia di funzioni $f(x; \theta)$. La $x$ è il dato che entra. La lettera greca $\theta$, *theta*, raccoglie i **parametri**, cioè i numeri da trovare, e il punto e virgola serve solo a tenerli separati da $x$. Può essere una retta $\theta_0 + \theta_1 x$, una parabola, oppure una curva con un esponenziale. La forma la suggerisce il fenomeno, i parametri li decidono i dati.
 
-Serve un numero che dica quanto una scelta di $\theta$ sbaglia sui dati. È la **funzione di perdita**.`),
+Serve un numero che dica quanto una scelta di $\theta$ sbaglia sui dati. È la **funzione di perdita**. Per ogni dato si confronta la previsione con il valore vero, e poi si somma.
+
+Nella formula compare $\arg\min_\theta$, che si legge *il $\theta$ che rende minimo*. Se $(\theta - 3)^2 + 5$ ha minimo $5$, il suo $\arg\min$ è $3$, il punto in cui il minimo si raggiunge.`),
         f(r`\ink{a}{\theta^*} = \arg\min_{\theta}\ \sum_{i=1}^{n} \ink{b}{h}\big(\ink{c}{f(x_i;\theta)},\ \ink{d}{y_i}\big)`, [
           ['a', r`\theta^*`, r`I parametri migliori. Con loro $f(x; \theta^*)$ si chiama funzione di regressione.`],
           ['b', 'h', r`Quanto costa sbagliare su un solo dato. Per esempio $h(f, y) = (f - y)^2$.`],

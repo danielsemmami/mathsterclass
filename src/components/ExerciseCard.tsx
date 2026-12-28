@@ -1,7 +1,8 @@
 import { COL_MOUSE } from '../lib/tastiera'
 import { CambiaSegno } from './CambiaSegno'
+import { TastiNumero } from './TastiNumero'
 import { AnimatePresence, Reorder, motion, useDragControls } from 'framer-motion'
-import { ArrowDown, ArrowRight, ArrowUp, Check, Delete, Eye, GripVertical, Lightbulb, MousePointerClick, RotateCcw, X } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUp, BookOpen, Check, Delete, Eye, GripVertical, Lightbulb, MousePointerClick, RotateCcw, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { corso } from '../corsi/attivo'
 import type { Exercise, Generator } from '../exercises/types'
@@ -303,6 +304,7 @@ export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onCha
                 {ex.kind === 'number' && corso.testi === 'chiaro' && !finished && <CambiaSegno valore={val} cambia={set} fermo={locked} />}
                 {!examMode && !finished && <button className="btn btn-blue">Verifica</button>}
               </div>
+              {ex.kind === 'number' && corso.testi === 'dollari' && !finished && <TastiNumero campo={inputRef} valore={val} cambia={set} fermo={locked} />}
               {ex.kind === 'sequence' && tokens.length > 0 && !locked && !reveal && (
                 <div className="flex flex-wrap items-center gap-1.5" aria-label="Risposta finora">
                   <AnimatePresence initial={false}>
@@ -339,6 +341,7 @@ export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onCha
             <button onClick={() => { setState('shown'); if (state === 'idle') onResult?.(false) }} className="tocco inline-flex items-center gap-1 font-medium text-ink-soft underline decoration-dotted underline-offset-4 hover:text-ink">
               <Eye size={14} /> {state === 'ko' ? 'Mostra la soluzione' : 'Non lo so, mostrami la soluzione'}
             </button>
+            {onStato && <LinkDa nome="all’esercizio" to={`/studia/${gen.chapter}`} className="tocco inline-flex items-center gap-1 font-medium text-ink-soft underline decoration-dotted underline-offset-4 hover:text-ink"><BookOpen size={14} /> Rivedi la teoria</LinkDa>}
           </div>
         )}
       </div>
@@ -360,7 +363,7 @@ export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onCha
                 )}
               </div>
               <Md text={ex.explain} className="text-[15.5px]" />
-              {(onNext || gen.algo) && (
+              {(onNext || gen.algo || onStato) && (
                 <div className="mt-4 flex flex-wrap gap-2">
                   {onNext && (
                     <button autoFocus={COL_MOUSE} onClick={onNext} className="btn btn-ink">
@@ -372,6 +375,9 @@ export function ExerciseCard({ ex, gen, onResult, onNext, examMode, value, onCha
                       Rivedilo animato
                     </LinkDa>
                   )}
+                  <LinkDa nome="all’esercizio" to={`/studia/${gen.chapter}`} className="btn">
+                    Rivedi la teoria
+                  </LinkDa>
                 </div>
               )}
             </div>

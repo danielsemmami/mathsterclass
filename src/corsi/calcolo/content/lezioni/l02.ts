@@ -9,11 +9,11 @@ export const l02: Lesson = {
       blocks: [
         p(r`Le istruzioni si eseguono dall’alto in basso, una per riga. La scritta ~x = 3~ non è un’uguaglianza, è un ordine, *metti 3 dentro x*. Per questo ~x = x + 1~ ha senso, vuol dire che il nuovo valore è il vecchio più uno. Le righe spostate a destra sotto un ~for~, un ~if~ o un ~def~ appartengono a quel blocco. Tutto quello che segue un ~#~ è un commento e il computer lo ignora.`),
         py(`
-x = 3
-x = x + 1          # il nuovo x è il vecchio più 1
-for k in range(3): # k vale 0, 1, 2
-    x = x * 2
-print(x)`, `
+x = 3               # x vale 3
+x = x + 1           # il nuovo x è il vecchio più 1, cioè 4
+for k in range(3):  # si ripete tre volte, con k = 0, 1, 2
+    x = x * 2       # ogni volta x raddoppia
+print(x)            # scrive il valore finale`, `
 32`),
         p(r`Il ciclo si ripete tre volte, perché ~range(3)~ produce 0, 1 e 2. Il 3 è escluso. Partendo da 4 si passa per 8, 16 e 32.`),
         def('Iterabile', r`Un oggetto è **iterabile** se si può scorrere con un ~for~, un elemento alla volta. Lo sono liste, tuple, stringhe, dizionari, ~range~ e array. Un intero non lo è, quindi ~for c in 5~ dà ~TypeError~.`),
@@ -34,10 +34,10 @@ print(x)`, `
 | ~list(a).append(5)~ | nessun errore, ma la lista modificata è temporanea e va persa |`),
         py(`
 a = [1, 2, 3]
-c = a            # non è una copia
-c[0] = 99
-b = list(a)      # questa sì
-b[1] = 0
+c = a            # non è una copia, è un secondo nome
+c[0] = 99        # quindi cambia anche a
+b = list(a)      # questa è una copia vera
+b[1] = 0         # e a resta com'è
 print(a)
 print(b)`, `
 [99, 2, 3]
@@ -47,25 +47,39 @@ print(b)`, `
       ],
     },
     {
-      title: 'Funzioni, e quelle in una riga',
+      title: 'Funzioni',
       blocks: [
-        p(r`Una funzione comincia con ~def~, poi il nome, gli argomenti e i due punti. ~return~ dice che cosa restituire. Un argomento può avere un valore predefinito, che si usa quando non lo passi.`),
+        p(r`Una funzione è un pezzo di codice con un nome. Le dai dei valori, gli **argomenti**, e lei ti restituisce un risultato. Si scrive ~def~, il nome, gli argomenti fra parentesi e i due punti. Le righe spostate a destra sono quello che fa, e ~return~ dice che cosa restituire. Un argomento può avere un valore già pronto, che si usa quando non lo passi.`),
         py(`
-def quadrato_piu(x, c=1.0):
-    return x**2 + c      # ** è la potenza
+def quadrato_piu(x, c=1.0):   # se non dai c, vale 1.0
+    return x**2 + c           # ** è la potenza
 
-print(quadrato_piu(2), quadrato_piu(2, c=10))`, `
-5.0 14`),
-        p(r`~lambda~ è solo un modo breve di scrivere una funzione fatta di una sola espressione. La forma giusta è ~lambda~, poi gli argomenti **senza parentesi**, i due punti, l’espressione. Quindi ~f = lambda x: x**2~ va bene, mentre ~lambda(x):x**2~ e ~lambda y;y**2~ no.
+print(quadrato_piu(2))        # 2 alla seconda più 1.0
+print(quadrato_piu(2, c=10))  # 2 alla seconda più 10`, `
+5.0
+14`),
+        p(r`Dentro una funzione c’è spesso una scelta. Python controlla le condizioni dall’alto e si ferma alla prima vera. Appena incontra un ~return~ la funzione finisce, e le righe dopo non vengono eseguite.`),
+        py(`
+def segno(x):
+    if x > 0:       # si controlla per prima
+        return 1
+    elif x < 0:     # solo se quella sopra è falsa
+        return -1
+    else:           # in tutti gli altri casi
+        return 0
 
-Spesso dentro c’è un ~if~ scritto in riga. ~A if condizione else B~ vale ~A~ se la condizione è vera e ~B~ altrimenti.`),
-        w('una-riga'),
-        q(r`~f = lambda x, y: x * y if x > y else x + y~. Che cosa stampa ~print(f(2, 5))~?`, ['10', '7', 'Nessuna delle altre'], 1, r`$2 > 5$ è falso, quindi si usa il ramo ~else~ e viene $2 + 5 = 7$.`),
+print(segno(7), segno(-3), segno(0))`, `
+1 -1 0`),
+        q('Che cosa stampa questo codice?\n```\ndef f(x, y):\n    if x > y:\n        return x * y\n    return x + y\n\nprint(f(2, 5))\n```', ['10', '7', 'Nessuna delle altre'], 1, r`$2 > 5$ è falso, quindi il primo ~return~ si salta. Si arriva all’ultima riga e viene $2 + 5 = 7$.`),
+        p(r`Molte funzioni sono già scritte e stanno nelle **librerie**. Una libreria si carica in cima al file con ~import~. La riga ~import numpy as np~ carica NumPy, quella per vettori e matrici, e le dà il nome corto ~np~. Per usare una sua funzione si scrive ~np.~ e poi il nome. Nei codici dei prossimi capitoli questa riga c’è sempre, anche quando non la vedi.`),
         def('math e np', r`~math.sqrt~, ~math.exp~ e le altre funzioni di ~math~ lavorano su **un numero alla volta**. ~np.sqrt~, ~np.exp~ e le altre di NumPy lavorano anche su vettori e matrici, applicandosi a ogni elemento.`),
         py(`
-v = np.array([1.0, 4.0, 9.0])
-print(np.sqrt(v))
-print(math.sqrt(v))`, `
+import math
+import numpy as np
+
+v = np.array([1.0, 4.0, 9.0])  # un vettore di tre numeri
+print(np.sqrt(v))              # la radice di ognuno
+print(math.sqrt(v))            # math vuole un numero solo`, `
 [1. 2. 3.]
 TypeError: only length-1 arrays can be converted to Python scalars`),
       ],
@@ -73,7 +87,7 @@ TypeError: only length-1 arrays can be converted to Python scalars`),
     {
       title: 'Costruire vettori e matrici',
       blocks: [
-        p(r`Contare le parentesi quadre dice già tutto. Una coppia sola fa un vettore, due coppie fanno una matrice. L’attributo ~shape~ dice quante righe e quante colonne ci sono.
+        p(r`La griglia di numeri di NumPy si chiama **array** e si costruisce con ~np.array~. Contare le parentesi quadre dice già tutto. Una coppia sola fa un vettore, due coppie fanno una matrice. L’attributo ~shape~ dice quante righe e quante colonne ci sono.
 
 | Codice | ~shape~ | Che cos’è |
 |---|---|---|
@@ -87,8 +101,8 @@ TypeError: only length-1 arrays can be converted to Python scalars`),
         trap(r`~np.linspace(a, b, n)~ mette $n$ punti con **tutti e due** gli estremi. ~np.arange(a, b, passo)~ si ferma **prima** di ~b~. Così ~np.linspace(1, 6, 6)~ e ~np.arange(1, 7, 1)~ contengono gli stessi valori, mentre ~np.arange(1, 6, 6)~ contiene solo ~[1]~.`),
         def('np.diag fa due cose opposte', r`Se le dai un **vettore**, costruisce la matrice diagonale con quei numeri. Se le dai una **matrice**, ne estrae la diagonale come vettore.`),
         py(`
-print(np.diag([5, 6]))
-print(np.diag([[5, 0], [0, 6]]))`, `
+print(np.diag([5, 6]))            # da vettore a matrice
+print(np.diag([[5, 0], [0, 6]]))  # da matrice a vettore`, `
 [[5 0]
  [0 6]]
 [5 6]`),
@@ -127,9 +141,23 @@ print(x[-1])     # l'ultimo`, `
     {
       title: 'Operazioni fra array',
       blocks: [
+        p(r`Fra due array con la stessa forma ~+~, ~-~, ~*~ e ~/~ lavorano **casella per casella**. Il prodotto fra matrici dell’algebra, riga per colonna, si scrive ~@~.
+
+| Codice | Che cosa fa | Che forma ha |
+|---|---|---|
+| ~A * B~ | moltiplica le caselle che si corrispondono | la stessa di ~A~ e ~B~ |
+| ~A @ B~ | nella casella $(i, j)$ va la riga $i$ di ~A~ per la colonna $j$ di ~B~ | $(m \times n)(n \times p) = m \times p$ |
+| ~np.outer(u, v)~ | nella casella $(i, j)$ va $u_i \cdot v_j$ | tante righe quanti i numeri di ~u~, tante colonne quanti quelli di ~v~ |
+
+Per ~A @ B~ le colonne di ~A~ devono essere tante quante le righe di ~B~, altrimenti esce un errore.`),
         w('prodotti'),
         trap(r`~A * A~ e ~A @ A~ sono cose diverse. Con $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ l’elemento in basso a destra vale $16$ nel primo caso e $22$ nel secondo. ~np.outer(u, v)~ dà una matrice, mentre ~u @ v~ dà un numero.`),
-        p(r`Le somme e le medie si possono fare su tutta la matrice oppure lungo un asse solo.`),
+        p(r`~A.sum()~ somma tutti i numeri della matrice. Con ~axis~ si somma in una direzione sola.
+
+- ~axis=0~ scende lungo le righe, quindi dà **un risultato per ogni colonna**.
+- ~axis=1~ va di lato lungo le colonne, quindi dà **un risultato per ogni riga**.
+
+Lo stesso vale per ~mean~, ~max~ e ~min~.`),
         w('assi'),
         q(r`~A = np.array([[1, 2], [3, 4]])~. Che cosa stampa ~A.sum(axis=0)~?`, [r`~[3 7]~`, r`~[4 6]~`, r`~10~`], 1, r`Con ~axis=0~ spariscono le righe, quindi si somma ogni colonna. $1 + 3 = 4$ e $2 + 4 = 6$.`),
       ],
@@ -160,7 +188,7 @@ Le funzioni di algebra lineare sono sempre le stesse. Vale la pena riconoscerle.
     [r`Differenza fra lista e tupla`, r`La lista si modifica, la tupla no. ~t[0] = 5~ dà ~TypeError~, ~t.append(5)~ dà ~AttributeError~.`],
     [r`~c = a~ copia la lista?`, r`No, dà un secondo nome allo stesso oggetto. Per copiare si usa ~list(a)~.`],
     [r`Che cos’è un iterabile?`, r`Qualcosa che si scorre con ~for~. Liste, tuple, stringhe, dizionari, ~range~, array. Un intero no.`],
-    [r`Sintassi di ~lambda~`, r`~lambda x: x**2~, argomenti senza parentesi e poi i due punti.`],
+    [r`Come comincia una funzione?`, r`Con ~def nome(argomenti):~. Le righe sotto sono spostate a destra e ~return~ dice che cosa restituire.`],
     [r`~linspace~ e ~arange~`, r`~linspace(a, b, n)~ dà $n$ punti con gli estremi inclusi. ~arange(a, b, h)~ esclude ~b~.`],
     [r`Che cosa fa ~np.diag~?`, r`Da un vettore costruisce la matrice diagonale, da una matrice estrae la diagonale.`],
     [r`~A[:, 1]~ e ~A[:, 1:2]~ su una matrice con 3 righe`, r`Shape ~(3,)~ e shape ~(3, 1)~. L’indice singolo toglie l’asse.`],

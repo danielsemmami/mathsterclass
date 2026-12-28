@@ -175,7 +175,7 @@ function Grafo({ input, cambia, pesato, orientabile, sorgente }: { input: Input;
       <svg
         ref={svg}
         viewBox="0 0 100 100"
-        className="mx-auto mt-2 block w-full max-w-[430px] touch-none select-none rounded-2xl bg-paper"
+        className="mx-auto mt-2 block w-full max-w-[430px] touch-pan-y select-none rounded-2xl bg-paper"
         role="group"
         aria-label="Grafo da modificare"
         onPointerMove={(e) => {
@@ -238,6 +238,7 @@ function Grafo({ input, cambia, pesato, orientabile, sorgente }: { input: Input;
             <g
               key={i}
               transform={`translate(${p[0]} ${p[1]})`}
+              style={{ touchAction: 'none' }}
               className="tocca !cursor-grab active:!cursor-grabbing"
               role="button"
               tabIndex={0}

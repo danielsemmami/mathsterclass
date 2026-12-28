@@ -80,7 +80,7 @@ export default function Fila({ seme, aiuto, dici, vinto, finito }: Partita) {
               onClick={() => tocca(i)}
               animate={fatto && !fermo ? { y: [0, -12, 0] } : { y: su ? -20 : 0 }}
               transition={fatto ? { duration: 0.7, delay: 0.12 * i, layout: { type: 'spring', stiffness: 260, damping: 24 } } : { type: 'spring', stiffness: 380, damping: 18, layout: { type: 'spring', stiffness: 260, damping: 24 } }}
-              className="relative flex h-full min-w-0 flex-1 cursor-grab touch-none items-end justify-center active:cursor-grabbing"
+              className="relative flex h-full min-w-0 flex-1 cursor-grab touch-pan-y items-end justify-center active:cursor-grabbing"
               style={{ zIndex: su ? 10 : 1 }}
               aria-label={`Colonna ${v}, posto ${i + 1}`}
               aria-pressed={presa === i}

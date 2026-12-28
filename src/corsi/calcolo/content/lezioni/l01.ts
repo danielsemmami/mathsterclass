@@ -52,8 +52,9 @@ Per andare da 10 a 2 con un numero intero ci sono due strade. La prima è quella
         p(r`Il procedimento si ferma in due modi. Se il resto diventa 0 le cifre sono finite. Se ricompare un resto già visto, da lì in poi si ripete tutto uguale, e hai trovato il periodo. Queste cifre si leggono **dall’alto verso il basso**, al contrario dei resti delle divisioni.`),
         trap(r`Finito in base 10 non vuol dire finito in base 2. I numeri $0.1$, $0.3$ e $0.35$ sono periodici in binario, quindi nessun computer li rappresenta esattamente. Un numero ha una scrittura binaria finita solo se è una frazione con denominatore potenza di 2, come $0.625 = \tfrac58$.`),
         py(`
-print(0.1 + 0.2 == 0.3)
-print(0.5 + 0.25 == 0.75)`, `
+# == chiede se i due numeri sono proprio uguali
+print(0.1 + 0.2 == 0.3)    # tutti e tre periodici in base 2
+print(0.5 + 0.25 == 0.75)  # un mezzo, un quarto, tre quarti`, `
 False
 True`),
         q(r`Quale di questi numeri ha una rappresentazione binaria finita?`, [r`$0.4$`, r`$0.375$`, r`$0.7$`], 1, r`$0.375 = \tfrac38$ e $8 = 2^3$, quindi $0.375 = (0.011)_2$. Gli altri due hanno un 5 al denominatore, $\tfrac25$ e $\tfrac7{10}$, e in base 2 diventano periodici.`),

@@ -54,6 +54,13 @@ export function session(p: Progress, day: string, ch?: number): Card[] {
 }
 export const known = (p: Progress, ch?: number) => deck(ch).filter((c) => (p.carte[c.id]?.b ?? 0) >= KNOWN).length
 
+/** Una sigla corta per ricordare quali frasi vero o falso hanno già dato punti. */
+export function chiaveFrase(frase: string): string {
+  let h = 5381
+  for (let i = 0; i < frase.length; i++) h = ((h << 5) + h + frase.charCodeAt(i)) | 0
+  return `v:${(h >>> 0).toString(36)}`
+}
+
 /* Le domande a scelta multipla usano le stesse scatole, con una chiave che comincia per "q:". */
 export const chiaveQ = (id: string) => `q:${id}`
 export const eQuesito = (k: string) => k.startsWith('q:')

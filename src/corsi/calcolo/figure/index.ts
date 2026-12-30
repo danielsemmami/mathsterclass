@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 import { Cancellazione, ContoMacchina, Interruttori, Raddoppi, RettaMacchina, Taglio } from './c01'
-import { Assi, Fette, Forme, Prodotti, Punti } from './c02'
+import { Assi, Fette, Forme, Indici, Prodotti, Punti } from './c02'
 import { Centroidi, Outlier, SommaResidui, TabellaDati } from './c03'
 import { Autovettori, Definita, NormeMatrice, Palle, Stiramento } from './c04'
 import { CholeskyMano, PassiLU, PivotPiccolo } from './c05'
@@ -11,7 +11,7 @@ import { ErreQuadro, Grado, Ridge } from './c09'
 import { Bisezione, Convergenza, Newton, PuntoFisso } from './c10'
 import { Armijo, Corda, Direzioni, DiscesaMappa, PassoGradiente, Stazionari, Stocastico } from './c11'
 import { EuleroPassi, Molla, OrdineUno, Stabilita } from './c12'
-import { Filtri, FiltroPixel, ModelloImmagine, PixelNumeri, Ricostruzione } from './c13'
+import { CinquePixel, Filtri, FiltroPixel, ModelloImmagine, MostraImmagine, PixelNumeri, Ricostruzione } from './c13'
 
 /** Le figure delle lezioni, con il nome che usano i testi. */
 export const FIGURE: Record<string, ComponentType> = {
@@ -21,6 +21,7 @@ export const FIGURE: Record<string, ComponentType> = {
   taglio: Taglio,
   'conto-macchina': ContoMacchina,
   cancellazione: Cancellazione,
+  indici: Indici,
   fette: Fette,
   punti: Punti,
   assi: Assi,
@@ -71,6 +72,8 @@ export const FIGURE: Record<string, ComponentType> = {
   pixel: PixelNumeri,
   'filtro-pixel': FiltroPixel,
   filtri: Filtri,
+  'cinque-pixel': CinquePixel,
   'modello-immagine': ModelloImmagine,
+  imshow: MostraImmagine,
   ricostruzione: Ricostruzione,
 }

@@ -547,7 +547,7 @@ export const euleroAlgo: Algorithm = {
   chapter: 12,
   important: true,
   blurb: 'Si legge la pendenza dove si è, si fa un passo dritto in quella direzione e si ricomincia.',
-  consegna: 'Calcola $y_1, y_2, \\dots$, cioè i valori della soluzione nei nodi.',
+  consegna: 'Parti da $y_0$ e calcola $y_1, y_2, \\dots$, cioè i valori stimati dopo un passo, dopo due e così via.',
   pseudo: [
     'def eulero(f, t, y, h, N):',
     '    punti = [(t, y)]',
@@ -559,8 +559,8 @@ export const euleroAlgo: Algorithm = {
     '    return punti',
   ],
   fields: [
-    { key: 'f', label: 'L’equazione', type: 'select', options: opzioni(EQ) },
-    { key: 'y0', label: 'Valore iniziale $y_0$', type: 'number', min: -1, max: 3, passo: 0.1 },
+    { key: 'f', label: 'La regola della velocità', type: 'select', options: opzioni(EQ) },
+    { key: 'y0', label: 'Valore di partenza $y_0$', type: 'number', min: -1, max: 3, passo: 0.1 },
     { key: 'h', label: 'Passo $h$', type: 'number', min: 0.1, max: 1.2, passo: 0.1 },
     { key: 'N', label: 'Quanti passi', type: 'number', min: 2, max: 10 },
   ],
@@ -589,18 +589,18 @@ export const euleroAlgo: Algorithm = {
       punti: pts.slice(0, k + 1).map((p, i) => ({ x: p[0], y: p[1], tinta: 'b' as const, r: i === k ? 7 : 4.5, tex: i === k ? `y_{${k}}` : undefined, lato: 'su' as const })),
       descr: `Soluzione esatta tratteggiata e ${k} passi di Eulero`,
     })
-    const frames: Frame[] = [{ view: scena(0, false), line: 1, msg: `$${s.tex}$ con $y(0) = ${cifra(Number(y0))}$ e passo $h = ${cifra(h)}$. Tratteggiata c’è la soluzione vera, che di solito non si conosce.`, vars: { t: 0, y: cifra(Number(y0)) } }]
+    const frames: Frame[] = [{ view: scena(0, false), line: 1, msg: `La regola $${s.tex}$ dice quanto in fretta cambia $y$ in ogni punto. Si parte da $t_0 = 0$ con $y_0 = ${cifra(Number(y0))}$ e ogni passo dura $h = ${cifra(h)}$. Tratteggiata c’è la soluzione vera, che di solito non si conosce.`, vars: { t: 0, y: cifra(Number(y0)) } }]
     for (let k = 0; k < n; k++) {
       const [t, v] = pts[k]
       const m = s.f(t, v)
       frames.push({
         view: scena(k, true),
         line: 4,
-        msg: `In $(${cifra(t)},\\, ${cifra(v)})$ la pendenza è $m = f(t_{${k}}, y_{${k}}) = ${cifra(m)}$. Si va dritti in quella direzione per un tratto $h$.`,
+        msg: `Passo ${k + 1}. Sei all’istante $t_{${k}} = ${cifra(t)}$ con $y_{${k}} = ${cifra(v)}$. La pendenza lì è $m = f(t_{${k}}, y_{${k}}) = ${cifra(m)}$. Si va dritti in quella direzione per un tempo $h$.`,
         vars: { t: cifra(t), y: cifra(v), m: cifra(m) },
-        ask: k < 3 ? quanto(`Quanto vale $y_{${k + 1}}$?`, pts[k + 1][1], `$${cifra(v)} + ${cifra(h)} \\cdot ${m < 0 ? `(${cifra(m)})` : cifra(m)}$`, 0.0051) : undefined,
+        ask: k < 3 ? quanto(`Quanto vale $y_{${k + 1}}$?`, pts[k + 1][1], `Valore di adesso più passo per pendenza, $${cifra(v)} + ${cifra(h)} \\cdot ${m < 0 ? `(${cifra(m)})` : cifra(m)} = ${cifra(pts[k + 1][1])}$.`, 0.0051) : undefined,
       })
-      frames.push({ view: pila(scena(k + 1, false), formula(`y_{${k + 1}} = ${cifra(v)} + ${cifra(h)} \\cdot ${m < 0 ? `(${cifra(m)})` : cifra(m)} = ${cifra(pts[k + 1][1])}`)), line: 5, msg: `Il nuovo punto è $t_{${k + 1}} = ${cifra(pts[k + 1][0])}$ e $y_{${k + 1}} = ${cifra(pts[k + 1][1])}$. Il valore vero sarebbe $${cifra(s.y(pts[k + 1][0], Number(y0)))}$.`, vars: { t: cifra(pts[k + 1][0]), y: cifra(pts[k + 1][1]) } })
+      frames.push({ view: pila(scena(k + 1, false), formula(`y_{${k + 1}} = ${cifra(v)} + ${cifra(h)} \\cdot ${m < 0 ? `(${cifra(m)})` : cifra(m)} = ${cifra(pts[k + 1][1])}`)), line: 5, msg: `L’orologio va avanti di $h$, quindi $t_{${k + 1}} = ${cifra(t)} + ${cifra(h)} = ${cifra(pts[k + 1][0])}$. Il valore nuovo è $y_{${k + 1}} = ${cifra(pts[k + 1][1])}$, quello vero sarebbe $${cifra(s.y(pts[k + 1][0], Number(y0)))}$.`, vars: { t: cifra(pts[k + 1][0]), y: cifra(pts[k + 1][1]) } })
     }
     const err = Math.abs(pts[n][1] - s.y(T, Number(y0)))
     frames[frames.length - 1].ask = scegli('Se $h$ si dimezza, che cosa succede all’errore finale?', ['Circa si dimezza', 'Si divide circa per quattro', 'Non cambia'], n, 'Eulero ha ordine 1.')
@@ -609,23 +609,25 @@ export const euleroAlgo: Algorithm = {
   },
   explain: `## La formula
 
-$$y_{n+1} = y_n + h\\,f(t_n, y_n) \\qquad t_{n+1} = t_n + h$$
+$$y_{n+1} = y_n + h\\,f(t_n, y_n) \\qquad\\br t_{n+1} = t_n + h$$
 
-Viene dal rapporto incrementale. Se $y'(t_n) \\approx \\frac{y_{n+1} - y_n}{h}$, allora si ricava $y_{n+1}$.
+Il numerino in basso conta i passi già fatti. $t_n$ è l’istante dopo $n$ passi, $y_n$ il valore stimato in quell’istante, $h$ quanto dura un passo. $f(t_n, y_n)$ è la pendenza, cioè quanto in fretta $y$ sta cambiando lì.
+
+Viene dalla derivata, che è una velocità. Se $y'(t_n) \\approx \\frac{y_{n+1} - y_n}{h}$, si ricava $y_{n+1}$.
 
 ## Due errori diversi
 
-L’errore **locale**, quello di un solo passo, è dell’ordine di $h^2$. I passi sono circa $1/h$, quindi l’errore **globale** è dell’ordine di $h$. Per questo si dice che il metodo ha ordine 1.
+L’errore **locale**, quello di un solo passo, è dell’ordine di $h^2$. Per arrivare all’istante $T$ servono circa $T/h$ passi e i loro errori si sommano, quindi l’errore **globale** è dell’ordine di $h$. Per questo si dice che il metodo ha ordine 1.
 
 ## Quando esplode
 
-Per $y' = \\lambda y$ con $\\lambda < 0$ ogni passo moltiplica per $1 + h\\lambda$. La soluzione numerica resta limitata solo se
+Prendi $y' = \\lambda y$, dove $\\lambda$ (si legge *lambda*) è un numero negativo. La soluzione vera va a zero. Ogni passo di Eulero moltiplica il valore per $1 + h\\lambda$, quindi i valori calcolati vanno a zero solo se
 
 $$|1 + h\\lambda| < 1, \\quad\\text{cioè}\\quad h < \\frac{2}{|\\lambda|}$$
 
 ## Un errore tipico
 
-Per il passo dal punto $n$ al punto $n + 1$ si usa $t_n$, non $t_{n+1}$. In $y' = ty$ con $t_0 = 0$ il primo passo non cambia niente.`,
+Nella pendenza va l’istante di adesso $t_n$, non quello nuovo $t_{n+1}$. In $y' = ty$ con $t_0 = 0$ la prima pendenza è zero, quindi il primo passo lascia $y$ dov’è.`,
   costs: [{ op: 'A ogni passo', worst: 'una $f$' }, { op: 'Errore globale', worst: '$O(h)$' }],
 }
 
@@ -634,7 +636,7 @@ export const euleroImplicitoAlgo: Algorithm = {
   name: 'Eulero implicito',
   chapter: 12,
   blurb: 'Si usa la pendenza del punto d’arrivo. Costa un’equazione da risolvere a ogni passo e in cambio non esplode mai.',
-  consegna: 'Calcola $y_1, y_2, \\dots$, cioè i valori della soluzione nei nodi, usando la pendenza del punto d’arrivo.',
+  consegna: 'Parti da $y_0 = 1$ e calcola $y_1, y_2, \\dots$, cioè i valori stimati dopo ogni passo, usando la pendenza del punto d’arrivo.',
   pseudo: [
     'def eulero_implicito(lam, y, h, N):',
     '    valori = [y]',
@@ -675,8 +677,8 @@ export const euleroImplicitoAlgo: Algorithm = {
     const den = 1 - h * l
     const amp = 1 + h * l
     const frames: Frame[] = [
-      { view: pila(scena(0, false), formula(`y_{n+1} = y_n + h\\lambda\\,y_{n+1}`)), line: 1, msg: `$y' = ${l}\\,y$ con $y(0) = 1$ e $h = ${cifra(h)}$. Il valore nuovo compare da tutte e due le parti, quindi va ricavato.`, ask: scegli('Ricavando $y_{n+1}$ che cosa si ottiene?', ['$y_{n+1} = \\frac{y_n}{1 - h\\lambda}$', '$y_{n+1} = (1 + h\\lambda)\\,y_n$', '$y_{n+1} = \\frac{y_n}{1 + h\\lambda}$'], n, 'Si porta $h\\lambda y_{n+1}$ a sinistra e si raccoglie.') },
-      { view: pila(scena(0, false), formula(`y_{n+1} = \\dfrac{y_n}{1 - h\\lambda} = \\dfrac{y_n}{1 - ${cifra(h)} \\cdot (${l})} = \\dfrac{y_n}{${cifra(den)}}`)), line: 4, msg: `Ogni passo divide per $${cifra(den)}$, che è più grande di 1 qualunque sia $h$. La soluzione può solo scendere.`, ask: quanto('Quanto vale $y_1$? Tre decimali bastano.', im[1][1], `$1 / ${cifra(den)}$`, 0.0011) },
+      { view: pila(scena(0, false), formula(`y_{n+1} = y_n + h\\lambda\\,y_{n+1}`)), line: 1, msg: `L’equazione è $y' = ${l}\\,y$, quindi $\\lambda = ${l}$. Si parte da $y_0 = 1$ e ogni passo dura $h = ${cifra(h)}$. La pendenza si prende all’arrivo, dove vale $\\lambda\\,y_{n+1}$. Il valore nuovo compare da tutte e due le parti, quindi va ricavato.`, ask: scegli('Ricavando $y_{n+1}$ che cosa si ottiene?', ['$y_{n+1} = \\frac{y_n}{1 - h\\lambda}$', '$y_{n+1} = (1 + h\\lambda)\\,y_n$', '$y_{n+1} = \\frac{y_n}{1 + h\\lambda}$'], n, 'Si porta $h\\lambda y_{n+1}$ a sinistra e si raccoglie.') },
+      { view: pila(scena(0, false), formula(`y_{n+1} = \\dfrac{y_n}{1 - h\\lambda} = \\dfrac{y_n}{1 - ${cifra(h)} \\cdot (${l})} = \\dfrac{y_n}{${cifra(den)}}`)), line: 4, msg: `Ogni passo divide per $${cifra(den)}$, che è più grande di 1 qualunque sia $h$. La soluzione può solo scendere.`, ask: quanto('Quanto vale $y_1$? Tre decimali bastano.', im[1][1], `Si parte da $y_0 = 1$ e si divide, $1 / ${cifra(den)} = ${cifra(im[1][1], 4)}$.`, 0.0011) },
     ]
     for (let k = 1; k <= n; k++) frames.push({ view: scena(k, false), line: 4, msg: `Si divide $y_{${k - 1}}$ per $${cifra(den)}$ e viene $y_{${k}} = ${cifra(im[k][1], 6)}$. Il valore vero è $${cifra(Math.exp(l * k * h), 6)}$.`, vars: { n: k, y: cifra(im[k][1], 6) } })
     frames[frames.length - 1].ask = scegli(`E Eulero esplicito con lo stesso passo? Moltiplica ogni volta per $1 + h\\lambda = ${cifra(amp)}$.`, Math.abs(amp) > 1 + 1e-9 ? ['Oscilla e cresce', 'Va a zero oscillando', 'Va a zero senza oscillare'] : Math.abs(amp) > 1 - 1e-9 ? ['Oscilla senza smorzarsi', 'Oscilla e cresce', 'Va a zero'] : amp < 0 ? ['Va a zero oscillando', 'Oscilla e cresce', 'Va a zero senza oscillare'] : ['Va a zero senza oscillare', 'Oscilla e cresce', 'Va a zero oscillando'], n, 'Il segno del fattore dice se si oscilla, il modulo dice se si cresce.')
@@ -691,7 +693,7 @@ La pendenza è quella del punto dove si deve arrivare, che però non si conosce 
 
 ## Che cosa si guadagna
 
-Per $y' = \\lambda y$ con $\\lambda < 0$ ogni passo divide per $1 - h\\lambda > 1$. La soluzione numerica va a zero **per qualunque** $h$. Il metodo si dice incondizionatamente stabile.
+In $y' = \\lambda y$ con $\\lambda$ negativo ogni passo divide per $1 - h\\lambda$, che è più grande di 1. I valori calcolati vanno a zero **per qualunque** $h$, come la soluzione vera. Il metodo si dice incondizionatamente stabile.
 
 ## Che cosa non si guadagna
 

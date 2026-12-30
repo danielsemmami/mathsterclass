@@ -152,7 +152,7 @@ export function MenuTelefono({ aperto, chiudi, cerca }: { aperto: boolean; chiud
         chiudi()
       }}
       onClose={chiudi}
-      className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-transparent p-0 text-ink backdrop:bg-transparent"
+      className="fixed inset-0 m-0 h-dvh max-h-none tagliato w-full max-w-none bg-transparent p-0 text-ink backdrop:bg-transparent"
     >
       <AnimatePresence onExitComplete={() => finestra.current?.close()}>
         {aperto && (

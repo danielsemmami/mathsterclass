@@ -76,6 +76,15 @@ e hanno una sola soluzione se le colonne di $X$ sono indipendenti. Con un polino
       blocks: [
         p(r`Che grado conviene scegliere? Con un grado basso la curva è rigida e non riesce a seguire i dati. Con un grado alto passa vicino a tutti i punti, ma fra un punto e l’altro fa salti senza senso. Per accorgersene servono dei dati tenuti da parte, il **test**, che la curva non ha mai visto.`),
         w('grado'),
+        p(r`**La curva che passa per tutti i punti.** Per due punti con $x$ diverse passa una retta sola. Per tre punti passa un solo polinomio di grado al massimo 2. In generale, per $n + 1$ punti con le $x_i$ tutte diverse passa **un solo** polinomio di grado al massimo $n$. Si chiama polinomio **interpolante**, e su quei punti l’errore è zero.
+
+Se si permette un grado più alto diventano infiniti. Per $(0, 1)$ e $(1, 3)$ passa la retta $1 + 2x$, ma anche $1 + 2x + c\,x(x - 1)$ con qualunque numero $c$, perché l’ultimo pezzo vale zero in $x = 0$ e in $x = 1$.
+
+**La forma di Lagrange** scrive il polinomio interpolante senza risolvere sistemi. Con gli stessi due punti
+
+$$p(x) = 1\cdot(1 - x) + 3\cdot x$$
+
+Il pezzo $1 - x$ vale 1 nel primo punto e 0 nel secondo. Il pezzo $x$ fa il contrario. I numeri davanti sono le altezze dei punti, $1$ e $3$. Con più punti si scrive $p(x) = \sum_i y_i\,\ell_i(x)$, dove il polinomio $\ell_i$ vale 1 in $x_i$ e 0 in tutti gli altri punti. I coefficienti sono proprio le $y_i$.`),
         p(r`L’errore di **training** non aumenta mai al crescere del grado, perché ogni famiglia di polinomi contiene le precedenti. Se guardi solo quello, il grado più alto sembra sempre il migliore. L’errore di **test** racconta un’altra storia. Scende finché il modello coglie la forma vera e poi risale.
 
 L’underfitting si vede subito, perché il residuo è grande. L’overfitting si nasconde, perché il residuo è piccolo per finta.`),
@@ -101,7 +110,7 @@ L’underfitting si vede subito, perché il residuo è grande. L’overfitting s
 $$(X^TX + \lambda I)\,\theta = X^Ty$$
 
 cioè le equazioni normali con $\lambda$ sommato a ogni numero della diagonale. Per $\lambda > 0$ la matrice è sempre simmetrica **definita positiva**, quindi la soluzione è unica anche se $X$ non ha rango massimo, e si trova con Cholesky.`, [
-          r`Nel minimo le derivate rispetto ai coefficienti sono tutte zero. Il vettore di queste derivate si chiama gradiente. Quello del primo termine è $X^T(X\theta - y)$, quello del secondo è $\lambda\theta$. La somma uguale a zero, raccogliendo $\theta$, dà la formula.`,
+          r`Nel minimo le derivate rispetto ai coefficienti sono tutte zero. Il vettore di queste derivate si chiama gradiente, e per una norma al quadrato si calcola con la regola del capitolo 11. Quello del primo termine è $X^T(X\theta - y)$, quello del secondo è $\lambda\theta$. La somma uguale a zero, raccogliendo $\theta$, dà la formula.`,
           r`Se $X^TXv = \mu v$ allora $(X^TX + \lambda I)v = (\mu + \lambda)v$. Ogni autovalore $\mu \ge 0$ si sposta di $\lambda$ verso destra, quindi diventa strettamente positivo.`,
         ]),
         ex('Che cosa cambia con $\\lambda$', r`Se due colonne di $X$ sono uguali può venire $X^TX = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$. Con la regolarizzazione al suo posto si usa $X^TX + \lambda I$.`, r`Controlla con il determinante quale delle due matrici si può invertire.`, [
@@ -141,5 +150,7 @@ print(X.shape, th.shape)    # 15 dati, 10 coefficienti`, `
     [r`$\lambda = 0$ e $\lambda$ enorme`, r`Con zero si ritrovano le equazioni normali, con valori enormi i coefficienti si schiacciano e si ha underfitting.`],
     [r`Tikhonov annulla i coefficienti?`, r`No, li rimpicciolisce. A renderli esattamente nulli è la penalità con la norma 1.`],
     [r`Le equazioni normali con i nomi della regressione`, r`$X^TX\,\theta = X^Ty$. $X$ è la matrice dei dati, $\theta$ i coefficienti, $y$ le misure.`],
+    [r`Quanti polinomi passano per $n + 1$ punti con le $x$ diverse?`, r`Uno solo di grado al massimo $n$. Con un grado più alto sono infiniti.`],
+    [r`La forma di Lagrange`, r`$p(x) = \sum_i y_i\,\ell_i(x)$, dove $\ell_i$ vale 1 in $x_i$ e 0 negli altri punti. I coefficienti sono le $y_i$.`],
   ],
 }

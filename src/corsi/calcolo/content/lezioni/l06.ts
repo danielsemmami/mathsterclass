@@ -9,7 +9,7 @@ export const l06: Lesson = {
       blocks: [
         thm('Esistenza della SVD', r`Per **ogni** matrice $A \in \R^{m \times n}$ esistono $U \in \R^{m\times m}$ e $V \in \R^{n\times n}$ **ortogonali** e $\Sigma \in \R^{m\times n}$ **diagonale** tali che
 
-$$A = U\Sigma V^T \qquad \sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_p \ge 0, \quad p = \min(m, n)$$`),
+$$A = U\Sigma V^T \qquad\br \sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_p \ge 0 \qquad\br p = \min(m, n)$$`),
         f(r`A = \ink{a}{U}\,\ink{b}{\Sigma}\,\ink{c}{V^T}`, [
           ['a', 'U', r`Le sue colonne $u_i$ sono i vettori singolari sinistri, una base ortonormale di $\R^m$.`],
           ['b', r`\Sigma`, r`Ha la stessa forma di $A$ e solo zeri fuori dalla diagonale. Sulla diagonale ci sono i **valori singolari** $\sigma_i$, mai negativi e in ordine decrescente.`],

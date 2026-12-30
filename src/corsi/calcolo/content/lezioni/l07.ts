@@ -30,8 +30,8 @@ La formula $x = A^{-1}b$ è giusta ma non si usa per fare i conti. Calcolare l�
         ]),
         w('sostituzioni'),
         algo('avanti', 'indietro'),
-        def('Il costo', r`Circa $n^2/2$ moltiplicazioni e altrettante addizioni, cioè $O(n^2)$. Nei quiz è scritto proprio $O(n^2/2)$.`),
-        trap(r`$O(n^3/3)$ è il costo della **fattorizzazione** LU, non della soluzione di un sistema triangolare.`),
+        def('Il costo', r`La prima riga chiede un’operazione, la seconda due, l’ultima $n$. La somma $1 + 2 + \dots + n$ fa circa $\frac{n^2}2$ moltiplicazioni, e le addizioni sono altrettante. Con $n = 300$ sono 45 000. Nei quiz è scritto anche $O(n^2/2)$.`),
+        trap(r`$\frac{n^3}3$ è il costo della **fattorizzazione** LU. Con $n = 300$ sono 9 milioni di moltiplicazioni, duecento volte quelle di un sistema triangolare.`),
       ],
     },
     {
@@ -60,7 +60,7 @@ Con **Cholesky** il ragionamento è identico. $A = LL^T$, quindi $L\,(L^Tx) = b$
         ]),
         p(r`Con il pivoting si conosce $PA = LU$. Moltiplicando per $P$ tutti e due i lati di $Ax = b$ si ottiene $LUx = Pb$. Se le righe di $A$ sono state scambiate, anche i numeri di $b$ vanno scambiati allo stesso modo.
 
-Il vantaggio grosso arriva quando i termini noti sono tanti. La fattorizzazione costa $O(n^3)$ e si fa una volta sola. Poi ogni nuovo $b$ richiede solo due sostituzioni, $O(n^2)$.
+Il vantaggio grosso arriva quando i termini noti sono tanti. La fattorizzazione costa circa $\frac{n^3}3$ con la LU e $\frac{n^3}6$ con Cholesky, e si fa una volta sola. Poi ogni nuovo $b$ richiede due sostituzioni da $\frac{n^2}2$, cioè $n^2$ in tutto.
 
 | Fattorizzazione | Primo sistema | Secondo sistema |
 |---|---|---|
@@ -157,7 +157,7 @@ print(np.linalg.cond(D))`, `
   cards: [
     [r`Quando $Ax = b$ ha una sola soluzione per ogni $b$?`, r`Quando $A$ è non singolare, cioè $\det A \ne 0$, rango $n$, nucleo $\{0\}$.`],
     [r`Perché non si calcola $A^{-1}b$?`, r`Costa più che risolvere il sistema e introduce arrotondamenti inutili.`],
-    [r`Costo di un sistema triangolare`, r`$O(n^2/2)$ moltiplicazioni. La fattorizzazione LU costa invece $O(n^3/3)$.`],
+    [r`Costo di un sistema triangolare`, r`Circa $n^2/2$ moltiplicazioni. La fattorizzazione LU ne fa circa $n^3/3$, molte di più.`],
     [r`Risolvere con $PA = LU$`, r`Prima $Ly = Pb$, poi $Ux = y$.`],
     [r`Risolvere con Cholesky`, r`Prima $Ly = b$, poi $L^Tx = y$.`],
     [r`Definizione di $K(A)$`, r`$\|A\|\,\|A^{-1}\|$, sempre $\ge 1$. In norma 2 è $\sigma_{\max}/\sigma_{\min}$.`],

@@ -77,6 +77,11 @@ $$x_{k+1} = g(x_k)$$
 cioè si dà a $g$ il suo stesso risultato. L’equazione $\cos x = x$ è già in questa forma, con $g(x) = \cos x$. Partendo da $1$ vengono $0.540$, $0.858$, $0.654$, $0.793$ e così via, sempre più vicini a $0.739$. È il tasto coseno della calcolatrice.`),
         w('punto-fisso'),
         algo('punto-fisso'),
+        ex('Due passi con la calcolatrice', r`Si cerca uno zero di $f(x) = x - e^{-x^2}$ in $[0, 1]$ con il metodo del punto fisso, usando $g(x) = e^{-x^2}$. Si parte da $x_0 = 0.5$.`, r`Calcola $x_1$ e $x_2$.`, [
+          [r`Controlla che cercare lo zero di $f$ sia come cercare il punto fisso di $g$.`, r`x - e^{-x^2} = 0 \quad\Longleftrightarrow\quad \br x = e^{-x^2}`, r`Se il testo dà direttamente $g$ questo passaggio è già fatto, e puoi partire dal prossimo.`],
+          [r`Metti $x_0$ dentro $g$. Prima fai il quadrato, poi cambia segno, poi fai l’esponenziale.`, r`x_1 = g(0.5) = e^{-0.5^2} = e^{-0.25} \br \approx 0.7788`, r`Sulla calcolatrice è il tasto $e^x$, in Python ~math.exp(-0.25)~. Dimenticando il meno verrebbe $1.284$, che è fuori da $[0, 1]$.`],
+          [r`Metti $x_1$ dentro $g$, nello stesso modo.`, r`x_2 = g(0.7788) = e^{-0.6065} \br \approx 0.5452`, r`Andando avanti i valori saltano da una parte all’altra di $0.6529$, che è la soluzione, e si avvicinano piano.`],
+        ]),
         thm('Banach e Caccioppoli', r`Se $g$ è continua su $[a, b]$ e valgono **tutte e due** le ipotesi
 
 1. $g(x) \in [a, b]$ per ogni $x \in [a, b]$,

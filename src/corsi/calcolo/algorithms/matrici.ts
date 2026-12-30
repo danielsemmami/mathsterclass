@@ -54,7 +54,7 @@ export const prodotto: Algorithm = {
           ask: i === j || (i === 0 && j === 1) ? quanto(`Quanto vale $c_{${i + 1}${j + 1}}$?`, v, 'Si moltiplicano le caselle nella stessa posizione e si sommano i tre prodotti.') : undefined,
         })
         C[i][j] = v
-        frames.push({ view: quadro({}, {}, { [`${i},${j}`]: 'done' }, `${conto} = ${fr(v)}`), line: 7, msg: `La somma dei prodotti è $${fr(v)}$ e va nella casella ~C[${i}, ${j}]~.`, vars: { i, j } })
+        frames.push({ view: quadro({}, {}, { [`${i},${j}`]: 'done' }, `${conto} = ${fr(v)}`), line: 7, msg: `La somma dei prodotti è $${fr(v)}$ e va al posto $c_{${i + 1}${j + 1}}$. Nel codice è ~C[${i}, ${j}]~, perché Python conta da 0.`, vars: { i, j } })
       }
     frames.push({ view: quadro({}, {}, Object.fromEntries(C.flatMap((r, i) => r.map((_, j) => [`${i},${j}`, 'path' as Tone])))), line: 8, msg: `$C$ è completa. Con ~A * B~ invece NumPy avrebbe dato errore, perché il prodotto casella per casella vuole forme compatibili.` })
     return frames
@@ -294,7 +294,7 @@ export const lu: Algorithm = {
     const riga = (r: number) => (con ? r : { 1: 1, 2: 2, 4: 4, 5: 5, 11: 9, 12: 10, 13: 11 }[r] ?? r)
     const quadro = (tl: Record<string, Tone>, tu: Record<string, Tone>, ...f: string[]) => pila(fila(griglia(L, 'L', { ...tl }, { key: 'L' }), griglia(U, 'U', { ...tu }, { key: 'U' })), ...(f.length ? [formula(...f)] : []))
     const zeri = (k: number): Record<string, Tone> => Object.fromEntries(U.flatMap((_, i) => U.map((__, j) => [`${i},${j}`, 'muted' as Tone])).filter((_, q) => q % n < Math.min(k, Math.floor(q / n))))
-    const frames: Frame[] = [{ view: quadro({}, {}), line: riga(4), msg: `Si parte con $U = A$ e $L = I$. In ogni colonna si annulla tutto quello che sta sotto la diagonale.` }]
+    const frames: Frame[] = [{ view: quadro({}, {}), line: riga(4), msg: `Si parte con $U = A$ e $L = I$. In ogni colonna si annulla tutto quello che sta sotto la diagonale. Nelle formule righe e colonne si contano da 1, nel codice da 0, quindi $\\ell_{21}$ nel codice è ~L[1, 0]~.` }]
     const spazio = (f: Frame) => frames.push(f)
     for (let k = 0; k < n - 1; k++) {
       let r = k
@@ -375,7 +375,7 @@ Con gli scambi di righe si ottiene $PA = LU$, che esiste **per ogni** matrice qu
 - Per il determinante si moltiplica la diagonale di $U$ e si cambia segno per ogni scambio.
 - Con un nuovo termine noto non si rifà la fattorizzazione, bastano altre $n^2$ operazioni.`,
   costs: [
-    { op: 'Fattorizzazione', worst: '$\\tfrac{n^3}{3}$', note: 'raddoppiando $n$ il lavoro si moltiplica per otto' },
+    { op: 'Fattorizzazione', worst: '$\\tfrac{n^3}{3}$', note: 'con $n = 30$ sono 9000 moltiplicazioni, con $n = 60$ otto volte tante' },
     { op: 'Ogni nuovo termine noto', worst: '$n^2$' },
   ],
 }
@@ -419,7 +419,7 @@ export const choleskyAlgo: Algorithm = {
     const quadro = (ta: Record<string, Tone>, tl: Record<string, Tone>, ...f: string[]) => pila(fila(griglia(a, 'A', ta), griglia(L.map((r) => [...r]), 'L', { '0,1': 'muted', '0,2': 'muted', '1,2': 'muted', ...tl })), ...(f.length ? [formula(...f)] : []))
     const storta = a.flatMap((r, i) => r.map((x, j) => [i, j, x] as const)).filter(([i, j, x]) => x !== a[j][i])
     if (storta.length) return [{ view: griglia(a, 'A', Object.fromEntries(storta.map(([i, j]) => [`${i},${j}`, 'bad' as Tone]))), line: 1, msg: 'Questa matrice **non è simmetrica**, quindi Cholesky non si applica. I numeri evidenziati dovrebbero essere uguali a due a due.' }]
-    const frames: Frame[] = [{ view: quadro({}, {}), line: 3, msg: '$A$ è simmetrica. Si cerca una sola matrice $L$, triangolare inferiore, tale che $A = LL^T$. Si riempie una colonna alla volta.' }]
+    const frames: Frame[] = [{ view: quadro({}, {}), line: 3, msg: '$A$ è simmetrica. Si cerca una sola matrice $L$, triangolare inferiore, tale che $A = LL^T$. Si riempie una colonna alla volta. Nelle formule si conta da 1, nel codice da 0, quindi $\\ell_{21}$ nel codice è ~L[1, 0]~.' }]
     for (let j = 0; j < n; j++) {
       const prima = L0[j].slice(0, j)
       const d = a[j][j] - prima.reduce((s, x) => s + x * x, 0)
@@ -461,7 +461,7 @@ Non serve ricordarle. Si scrive $LL^T$ con le incognite e si confronta con $A$, 
 ## Perché conviene
 
 Costa metà della LU, non ha bisogno di scambi di righe ed è stabile. È anche il controllo più veloce per sapere se una matrice simmetrica è definita positiva. Per questo ~np.linalg.cholesky~ dà un errore quando non lo è.`,
-  costs: [{ op: 'Fattorizzazione', worst: '$\\tfrac{n^3}{6}$', note: 'la metà della LU' }],
+  costs: [{ op: 'Fattorizzazione', worst: '$\\tfrac{n^3}{6}$', note: 'la metà della LU, con $n = 30$ sono 4500 moltiplicazioni' }],
 }
 
 /* ------------------------------------------------- sostituzioni */

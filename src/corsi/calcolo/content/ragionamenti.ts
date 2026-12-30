@@ -198,6 +198,16 @@ const RIGHE: Riga[] = [
     [r`Il valore più piccolo è $\cos\vartheta = 0$, che si ha per $\vartheta = 90°$.`, r`Con il coseno zero la derivata è zero. Si cammina lungo una curva di livello, senza scendere.`],
     [r`La derivata di $f$ nella direzione $p$ è la somma $p + \nabla f(x)$.`, r`Quella è un vettore. Una derivata in una direzione è un numero.`],
   ]],
+  ['grad-norma', 11, 'Il gradiente di una norma', r`Per $f(x) = \frac12\|Ax - b\|_2^2$ vale $\nabla f(x) = A^T(Ax - b)$.`, [
+    r`Si chiama $v = Ax - b$ il vettore dentro la norma e si scrive $f = \frac12(v_1^2 + \dots + v_m^2)$.`,
+    r`Si deriva rispetto a $x_j$. Il 2 dell’esponente si semplifica con $\frac12$, e ogni quadrato dà $v_i$ per la derivata di $v_i$.`,
+    r`In $v_i$ davanti a $x_j$ c’è $a_{ij}$, quindi la derivata di $f$ è $a_{1j}v_1 + \dots + a_{mj}v_m$.`,
+    r`È la colonna $j$ di $A$ per il vettore $v$, cioè la riga $j$ di $A^T$ per $v$.`,
+    r`Mettendo in fila tutte le derivate si ottiene $A^Tv = A^T(Ax - b)$.`,
+  ], [
+    [r`Si deriva rispetto a $x_j$. Ogni quadrato dà $v_i$ e basta, perché $v_i$ non dipende da $x_j$.`, r`$v_i$ contiene $a_{ij}x_j$, quindi dipende da $x_j$. Va moltiplicato anche per $a_{ij}$.`],
+    [r`È la riga $j$ di $A$ per il vettore $v$, quindi alla fine si ottiene $A(Ax - b)$.`, r`In $a_{1j}, \dots, a_{mj}$ la colonna $j$ resta ferma e cambia la riga. Sono i numeri di una colonna.`],
+  ]],
   ['passo-lungo', 11, 'Fino a che passo si converge', r`Su $f(x) = \frac\lambda2x^2$ con $\lambda > 0$ il metodo del gradiente converge se $0 < \alpha < \frac2\lambda$.`, [
     r`La derivata è $\lambda x$, quindi un passo dà $x_{k+1} = x_k - \alpha\lambda x_k$.`,
     r`Si raccoglie, $x_{k+1} = (1 - \alpha\lambda)\,x_k$.`,
@@ -248,7 +258,7 @@ const RIGHE: Riga[] = [
     [r`Si traspone il nucleo.`, r`Trasporre è un riflesso rispetto alla diagonale. La convoluzione vuole un giro di 180 gradi, che rovescia righe e colonne.`],
     [r`Si scrive il risultato al posto del pixel vecchio e si continua.`, r`I pixel vicini leggerebbero un valore già cambiato. L’immagine di partenza deve restare com’era.`],
   ]],
-  ['rumore', 13, 'Perché invertire non funziona', r`Se $y^\delta = Kx + \delta$, risolvere direttamente $Kz = y^\delta$ dà un’immagine piena di rumore.`, [
+  ['rumore', 13, 'Perché invertire non funziona', r`Una foto sfocata è $y^\delta = Kx + \delta$, con $x$ l’immagine vera, $K$ l’operatore che sfoca e $\delta$ il rumore. Risolvendo direttamente $Kz = y^\delta$ si ottiene un’immagine piena di rumore.`, [
     r`Si applica $K^{-1}$ e si ottiene $z = x + K^{-1}\delta$.`,
     r`Il primo pezzo è l’immagine giusta, quindi il problema è il secondo.`,
     r`Con la SVD il secondo pezzo è la somma dei termini $\frac{u_i^T\delta}{\sigma_i}\,v_i$.`,

@@ -307,6 +307,15 @@ export function splitMath(text: string): (string | { m: string })[] {
   return out
 }
 
+/** Quanti segni si vedono, più o meno. */
+export const segni = (tex: string) => tex.replace(/\\[a-zA-Z]+/g, 'x').replace(/\\.|[{}_^\s]/g, '').length
+
+/** Dentro una norma o una parentesi corta non si va a capo, così ‖Ax − b‖ e (m × n) restano interi a fine riga. */
+export function gruppiInteri(tex: string): string {
+  if (tex.includes('\\begin') || tex.includes('\\left')) return tex
+  return tex.replace(/\\\|(?:(?!\\\|).)+\\\||\((?:[^()])+\)/g, (g) => (segni(g) > 10 ? g : g.replace(/\\(?:cdot|times|le|ge|ne|in)(?![a-zA-Z])|[-+=<>]/g, '$&\\nobreak ')))
+}
+
 /** Una formula detta con parole semplici. Serve da nome ai pulsanti fatti solo di matematica, che altrimenti non ne avrebbero uno. */
 export function leggibile(s: string): string {
   let t = s.replace(/\$/g, '')

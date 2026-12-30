@@ -235,7 +235,7 @@ export function FxLayer() {
         <AnimatePresence>
           {toasts.map((t) => {
             return (
-              <motion.div key={t.id} layout initial={{ x: 380 }} animate={{ x: 0 }} exit={{ x: 380, opacity: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 30 }} className="paper sopra flex items-center gap-3 p-3" role="status">
+              <motion.div key={t.id} layout initial={{ y: 28, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 12, opacity: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 30 }} className="paper sopra flex items-center gap-3 p-3" role="status">
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-green-soft text-pine">
                   <AchIcon name={t.icon} size={24} />
                 </span>

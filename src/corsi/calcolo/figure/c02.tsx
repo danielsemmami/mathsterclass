@@ -50,8 +50,40 @@ export function Tabella({ A, acceso, colori, piccola }: { A: number[][]; acceso?
   )
 }
 
+/* ------------------------------------------------- la stessa casella contata da 1 e da 0 */
+const A34 = [[5, 8, 3, 7], [2, 9, 4, 6], [1, 0, 8, 5]]
+const NUMERALI = ['prima', 'seconda', 'terza', 'quarta']
+export function Indici() {
+  const [[i, j], setC] = useState<[number, number]>([1, 0])
+  const [da, setDa] = useState<'1' | '0'>('1')
+  const inizio = Number(da)
+  return (
+    <Fig title="La stessa casella, due nomi" hint="Tocca una casella. Poi cambia modo di contare e guarda i numeri accanto alle righe e sopra le colonne." say={`${NUMERALI[i][0].toUpperCase()}${NUMERALI[i].slice(1)} riga, ${NUMERALI[j]} colonna. Dentro c’è ${A34[i][j]}. Nelle formule si chiama $a_{${i + 1}${j + 1}}$, in Python ~A[${i}, ${j}]~.`}>
+      <Pick label="Da dove si conta" value={da} onChange={setDa} options={[{ id: '1', label: 'Formule, da 1' }, { id: '0', label: 'Python, da 0' }]} />
+      <div className="mt-4 flex flex-wrap items-center gap-x-10 gap-y-5">
+        <div className="grid grid-cols-[22px_repeat(4,46px)] gap-1.5 text-center tabular-nums">
+          <span />
+          {A34[0].map((_, b) => <span key={b} className={`text-[15px] ${b === j ? 'font-bold' : 'text-lead'}`}>{b + inizio}</span>)}
+          {A34.map((r, a) => [
+            <span key={`r${a}`} className={`self-center text-[15px] ${a === i ? 'font-bold' : 'text-lead'}`}>{a + inizio}</span>,
+            ...r.map((v, b) => (
+              <button key={`${a}${b}`} type="button" onClick={() => setC([a, b])} aria-pressed={a === i && b === j} aria-label={`${NUMERALI[a]} riga, ${NUMERALI[b]} colonna, vale ${v}`} className={`h-11 rounded-md border-[1.5px] text-[17px] font-semibold ${a === i && b === j ? 'border-ink bg-yellow' : a === i || b === j ? 'border-line bg-yellow-soft' : 'border-line bg-white'}`}>{v}</button>
+            )),
+          ])}
+        </div>
+        <dl className="grid grid-cols-[auto_auto] items-baseline gap-x-5 gap-y-2 text-[16px]">
+          <dt className="text-ink-soft">Nelle formule</dt>
+          <dd className="text-[20px]"><M>{`a_{${i + 1}${j + 1}}`}</M></dd>
+          <dt className="text-ink-soft">In Python</dt>
+          <dd className="font-code text-[18px] font-semibold">A[{i}, {j}]</dd>
+        </dl>
+      </div>
+    </Fig>
+  )
+}
+
 /* ------------------------------------------------- A[righe, colonne] */
-const A45 = [[10, 11, 12, 13, 14], [20, 21, 22, 23, 24], [30, 31, 32, 33, 34], [40, 41, 42, 43, 44]]
+const A45 = [[5, 8, 1, 7, 3], [2, 9, 4, 6, 0], [7, 1, 6, 3, 8], [4, 5, 2, 8, 9]]
 const PROVE: [string, string][] = [['1', '2'], [':', '1'], [':', '1:2'], ['-1', ':'], [':-1', '-1'], ['1:3', '::2'], ['::-1', '0:2'], ['1:-1', '3:3']]
 export function Fette() {
   const [r, setR] = useState('1:3')

@@ -70,11 +70,15 @@ const cap5: Generator[] = [
     },
   },
   {
-    id: 'c-costo', chapter: 5, name: 'Quanto tempo in più', level: 1,
+    id: 'c-costo', chapter: 5, name: 'Quanto costa', level: 1,
     gen(g) {
+      const [nome, e, d] = g.pick([['la fattorizzazione $LU$', 3, 3], ['la fattorizzazione di Cholesky', 3, 6], ['la soluzione di un sistema triangolare', 2, 2]] as const)
+      if (g.next() < 0.5) {
+        const m = g.pick([6, 12, 30, 60])
+        return quanto(`Quante moltiplicazioni fa circa ${nome} quando $n = ${m}$? Usa la formula del costo.`, m ** e / d, `Il costo è circa $\\frac{n^${e}}{${d}}$, quindi $\\frac{${m}^${e}}{${d}} = \\frac{${m ** e}}{${d}} = ${m ** e / d}$.`, 1e-6, 'numero')
+      }
       const k = g.int(2, 4)
-      const [nome, e] = g.pick([['la fattorizzazione $LU$', 3], ['la fattorizzazione di Cholesky', 3], ['la soluzione di un sistema triangolare', 2]] as const)
-      return quanto(`La dimensione $n$ del sistema diventa ${k} volte più grande. Per quanto si moltiplica circa il tempo per ${nome}?`, k ** e, `Il costo cresce come $n^${e}$ e $${k}^${e} = ${k ** e}$.`, 1e-6, 'numero')
+      return quanto(`La dimensione $n$ diventa ${k} volte più grande. Per quanto si moltiplica circa il costo per ${nome}?`, k ** e, `Il costo è circa $\\frac{n^${e}}{${d}}$. Si divide il costo nuovo per quello vecchio e il ${d} si semplifica, $\\frac{(${k}n)^${e}/${d}}{n^${e}/${d}} = ${k}^${e} = ${k ** e}$.`, 1e-6, 'numero')
     },
   },
 ]

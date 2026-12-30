@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react'
 import type { Mat } from '../num/matrici'
 
-/** Una matrice guardata come immagine in scala di grigi. Con segno, lo zero è grigio medio. */
-export function Immagine({ A, nome, segno, max, className = '' }: { A: Mat; nome: string; segno?: boolean; max?: number; className?: string }) {
+/** Una matrice guardata come immagine in scala di grigi. Con segno, lo zero è grigio medio. Con `colori` ogni valore fra 0 e 1 passa da quella tabella. */
+export function Immagine({ A, nome, segno, max, colori, className = '' }: { A: Mat; nome: string; segno?: boolean; max?: number; colori?: (v: number) => [number, number, number]; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null)
   const [n, m] = [A.length, A[0].length]
   useEffect(() => {
@@ -15,10 +15,13 @@ export function Immagine({ A, nome, segno, max, className = '' }: { A: Mat; nome
         const v = segno ? 0.5 + A[i][j] / (2 * top) : A[i][j] / top
         const g = Math.max(0, Math.min(255, Math.round(v * 255)))
         const k = 4 * (i * m + j)
-        d.data[k] = d.data[k + 1] = d.data[k + 2] = g
+        const [ro, ve, bl] = colori ? colori(Math.max(0, Math.min(1, v))) : [g, g, g]
+        d.data[k] = ro
+        d.data[k + 1] = ve
+        d.data[k + 2] = bl
         d.data[k + 3] = 255
       }
     c.putImageData(d, 0, 0)
-  }, [A, n, m, segno, max])
+  }, [A, n, m, segno, max, colori])
   return <canvas ref={ref} width={m} height={n} role="img" aria-label={nome} className={`block w-full rounded-md border-[1.5px] border-line ${className}`} style={{ imageRendering: 'pixelated', aspectRatio: `${m} / ${n}` }} />
 }

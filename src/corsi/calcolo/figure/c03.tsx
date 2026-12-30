@@ -14,13 +14,13 @@ export function TabellaDati() {
   return (
     <Fig title="Sei clienti, quattro numeri a testa" hint="Tocca il nome di una riga oppure di una colonna. La stessa tabella si legge in due modi." say={say}>
       <div className="overflow-x-auto">
-        <table className="border-separate border-spacing-1 tabular-nums">
+        <table className="w-full border-separate border-spacing-[3px] tabular-nums max-[350px]:border-spacing-[1px] sm:w-auto sm:border-spacing-1">
           <thead>
             <tr>
-              <th className="px-2 text-left text-[15px] font-medium text-lead">6 × 4</th>
+              <th className="px-1 text-left text-[14px] font-medium text-lead sm:px-2 sm:text-[15px]">6 × 4</th>
               {NOMI.map((n, j) => (
                 <th key={n} className="p-0">
-                  <button type="button" onClick={() => { setCol(j); setRiga(null) }} aria-pressed={col === j} className={`h-11 w-full min-w-[74px] rounded-md px-2 text-[15px] font-semibold ${col === j ? 'bg-pine text-white' : 'bg-(--t-teal)'}`}>{n}</button>
+                  <button type="button" onClick={() => { setCol(j); setRiga(null) }} aria-pressed={col === j} className={`h-11 w-full rounded-md px-1 text-[13.5px] font-semibold sm:min-w-[74px] sm:px-2 sm:text-[15px] ${col === j ? 'bg-pine text-white' : 'bg-(--t-teal)'}`}>{n}</button>
                 </th>
               ))}
             </tr>
@@ -29,9 +29,9 @@ export function TabellaDati() {
             {CLIENTI.map((r, i) => (
               <tr key={i}>
                 <th className="p-0">
-                  <button type="button" onClick={() => { setRiga(i); setCol(null) }} aria-pressed={riga === i} className={`h-11 w-full min-w-[88px] rounded-md px-2 text-[15px] font-semibold ${riga === i ? 'bg-pine text-white' : 'bg-(--t-teal)'}`}>cliente {i + 1}</button>
+                  <button type="button" onClick={() => { setRiga(i); setCol(null) }} aria-pressed={riga === i} className={`h-11 w-full whitespace-nowrap rounded-md px-1 text-[13.5px] font-semibold sm:min-w-[88px] sm:px-2 sm:text-[15px] ${riga === i ? 'bg-pine text-white' : 'bg-(--t-teal)'}`}>cliente {i + 1}</button>
                 </th>
-                {r.map((v, j) => <td key={j} className={`h-11 rounded-md border-[1.5px] px-2 text-center text-[16.5px] font-semibold transition-colors ${riga === i || col === j ? 'border-ink bg-yellow' : 'border-line bg-white'}`}>{v}</td>)}
+                {r.map((v, j) => <td key={j} className={`h-11 rounded-md border-[1.5px] px-1 text-center sm:px-2 text-[16.5px] font-semibold transition-colors ${riga === i || col === j ? 'border-ink bg-yellow' : 'border-line bg-white'}`}>{v}</td>)}
               </tr>
             ))}
           </tbody>

@@ -30,6 +30,7 @@ export const FATTI: Fact[] = [
   [2, r`In Python ~7 // 2~ vale ~3.5~.`, false, r`~//~ è la divisione intera e dà ~3~. ~7 / 2~ dà ~3.5~.`],
   [2, r`~A.sum(axis=0)~ dà una somma per ogni colonna.`, true, r`Si percorre l’asse delle righe, quindi si scende lungo ogni colonna.`],
   [2, r`~np.zeros(3, 4)~ crea una matrice $3 \times 4$.`, false, r`La shape va passata come una tupla sola, ~np.zeros((3, 4))~. Così il 4 viene letto come tipo dei dati e Python si ferma con un errore.`],
+  [2, r`L’elemento $a_{21}$ di una matrice in Python si scrive ~A[2, 1]~.`, false, r`Si scrive ~A[1, 0]~. Nelle formule si conta da 1, in Python da 0.`],
 
   // dati e modelli
   [3, r`Prevedere il prezzo di una casa è un problema di classificazione.`, false, r`La risposta è un numero su una scala continua, quindi è regressione.`],
@@ -66,7 +67,8 @@ export const FATTI: Fact[] = [
   [5, r`Una matrice di permutazione è ortogonale.`, true, r`Le sue colonne sono quelle dell’identità in un altro ordine, quindi $P^{-1} = P^T$.`],
   [5, r`Se $A = LU$, il determinante di $A$ è il prodotto dei pivot.`, true, r`$\det L = 1$ e $\det U$ è il prodotto della diagonale. Con gli scambi di righe può cambiare il segno.`],
   [5, r`Il pivoting serve solo quando un pivot è esattamente zero.`, false, r`Anche un pivot minuscolo fa danni. I moltiplicatori diventano enormi e gli errori con loro.`],
-  [5, r`Se $n$ raddoppia, il tempo della LU circa raddoppia.`, false, r`Il costo va come $n^3$, quindi diventa circa 8 volte tanto.`],
+  [5, r`Se $n$ raddoppia, il tempo della LU circa raddoppia.`, false, r`Il costo è circa $\frac{n^3}3$. Con $2n$ al posto di $n$ viene $\frac{8n^3}3$, cioè 8 volte tanto.`],
+  [5, r`Per una matrice $30 \times 30$ la LU fa circa $9000$ moltiplicazioni.`, true, r`$\frac{30^3}3 = \frac{27000}3 = 9000$. Cholesky ne farebbe la metà.`],
 
   // SVD
   [6, r`Ogni matrice ha una SVD, anche se è rettangolare o singolare.`, true, r`È il motivo per cui la si usa così tanto. Autovalori e LU chiedono matrici quadrate.`],
@@ -134,6 +136,8 @@ export const FATTI: Fact[] = [
   [11, r`Una funzione strettamente convessa ha sempre un minimo.`, false, r`$e^x$ è strettamente convessa e continua a scendere senza mai arrivare. Se il minimo c’è, è uno solo.`],
   [11, r`Armijo accetta qualunque passo che faccia scendere la funzione.`, false, r`Chiede una discesa abbastanza grande rispetto alla lunghezza del passo.`],
   [11, r`Una funzione quadratica ha la stessa Hessiana in ogni punto.`, true, r`Le derivate seconde di un polinomio di grado 2 sono costanti.`],
+  [11, r`Il gradiente di $\frac12\|Ax - b\|_2^2$ è $A^T(Ax - b)$.`, true, r`Ogni derivata è una colonna di $A$ per $Ax - b$. Il 2 che scende dal quadrato si semplifica con $\frac12$.`],
+  [11, r`Il gradiente di $\|x\|_2^2$ è $x$.`, false, r`È $2x$. Viene $x$ solo se davanti c’è $\frac12$.`],
 
   // equazioni differenziali
   [12, r`Dimezzando il passo l’errore di Eulero circa si dimezza.`, true, r`Il metodo ha ordine 1, quindi l’errore è proporzionale a $h$.`],
@@ -144,6 +148,7 @@ export const FATTI: Fact[] = [
   [12, r`Con un passo sempre più piccolo l’errore va a zero anche al computer.`, false, r`Da un certo punto in poi si sommano troppi arrotondamenti e l’errore ricomincia a crescere.`],
   [12, r`Un’equazione con la derivata seconda si può riscrivere come due equazioni con la derivata prima.`, true, r`Si chiama $v = y'$ e si scrive un’equazione per $y$ e una per $v$.`],
   [12, r`L’equazione $y' = f(t, y)$ da sola ha una soluzione sola.`, false, r`Ne ha infinite. Per sceglierne una serve il valore iniziale.`],
+  [12, r`Partendo da $t_0 = 0$ con passo $h = 0.5$, dopo tre passi di Eulero si è all’istante $1.5$.`, true, r`A ogni passo si aggiunge $h$, quindi $t_3 = 0 + 3 \cdot 0.5 = 1.5$.`],
 
   // immagini
   [13, r`Un nucleo con i pesi che sommano 1 lascia com’è un’immagine tutta uguale.`, true, r`Ogni pixel diventa una media di numeri uguali.`],
@@ -155,4 +160,6 @@ export const FATTI: Fact[] = [
   [13, r`Il filtro di Sobel serve a sfocare.`, false, r`È una derivata, e trova i bordi. Per sfocare si usa una media o una gaussiana.`],
   [13, r`Con ~mode='same'~ il risultato è grande come l’immagine.`, true, r`Con ~'valid'~ sarebbe più piccolo e con ~'full'~ più grande.`],
   [13, r`Un PSNR più alto vuol dire che le due immagini sono più diverse.`, false, r`È il contrario. Al denominatore c’è l’errore quadratico, quindi cresce quando si somigliano.`],
+  [13, r`Nel modello $y = Ax + \eta$ di una foto sfocata, $A$ è l’immagine nitida.`, false, r`$A$ è l’operatore che descrive la degradazione. L’immagine nitida è $x$, quella rovinata è $y$ e $\eta$ è il rumore.`],
+  [13, r`~plt.imshow(img, cmap='gray')~ mostra in scala di grigi un’immagine con un solo canale.`, true, r`Senza ~cmap='gray'~ matplotlib la colora con una scala che va dal viola al giallo.`],
 ]

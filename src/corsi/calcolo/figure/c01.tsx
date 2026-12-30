@@ -249,7 +249,7 @@ export function ContoMacchina() {
       </div>
       <ol className="mt-4 flex flex-col gap-3">
         {passi.slice(0, n).map((p, i) => (
-          <motion.li key={q.join() + modo + i} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} className={`rounded-md px-4 py-3 ${i === passi.length - 1 ? 'bg-yellow-soft' : 'bg-paper'}`}>
+          <motion.li key={q.join() + modo + i} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} className={`rounded-md px-4 py-3 max-[350px]:px-2.5 ${i === passi.length - 1 ? 'bg-yellow-soft' : 'bg-paper'}`}>
             <M block className="!my-0">{p.tex}</M>
             <p className="mt-1.5 text-[15.5px] text-ink-soft">{p.nota.split(/(\$[^$]+\$)/).map((s, k) => (s[0] === '$' ? <M key={k}>{s.slice(1, -1)}</M> : s))}</p>
           </motion.li>

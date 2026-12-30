@@ -25,7 +25,7 @@ export const l14: Lesson = {
       title: 'Rilassare un arco',
       blocks: [
         p(r`Gli algoritmi da singola sorgente tengono una stima $D[v]$, che parte da $\infty$ (e da $0$ per la sorgente) e può solo **scendere**. L’operazione che la abbassa è sempre questa.`),
-        f(r`\text{se } \ink{a}{D[u]} + \ink{d}{w(u, v)} < \ink{b}{D[v]} \;\text{ allora }\; \ink{b}{D[v]} \leftarrow \ink{a}{D[u]} + \ink{d}{w(u, v)}`, [
+        f(r`\text{se } \ink{a}{D[u]} + \ink{d}{w(u, v)} < \ink{b}{D[v]} \;\;\br \text{allora }\; \ink{b}{D[v]} \leftarrow \ink{a}{D[u]} + \ink{d}{w(u, v)}`, [
           ['a', 'D[u]', r`Quanto costa, per quel che ne sappiamo, arrivare a $u$.`],
           ['d', 'w(u,v)', r`L’ultimo passo.`],
           ['b', 'D[v]', r`La stima attuale per $v$. Vale sempre $D[v] \ge d_{sv}$.`],

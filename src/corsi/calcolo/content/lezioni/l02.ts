@@ -112,7 +112,20 @@ print(np.diag([[5, 0], [0, 6]]))  # da matrice a vettore`, `
     {
       title: 'Indici e fette',
       blocks: [
-        p(r`Si conta **da zero**. In ~A[i, j]~ il primo indice è la riga e il secondo la colonna, quindi ~A[1, 2]~ sta nella seconda riga e terza colonna. Gli indici negativi contano dalla fine e ~-1~ è l’ultimo.
+        p(r`Per dire quale casella di una matrice vuoi servono due numeri, **prima la riga e poi la colonna**. Vale nelle formule e vale in Python. Quello che cambia è il numero da cui si comincia a contare.
+
+| | da dove si conta | seconda riga, prima colonna | prima riga, prima colonna |
+|---|---|---|---|
+| Nelle formule | da **1** | $a_{21}$ | $a_{11}$ |
+| In Python | da **0** | ~A[1, 0]~ | ~A[0, 0]~ |
+
+Quindi $a_{21}$ è sempre la seconda riga e la prima colonna. ~A[1, 1]~ invece è la seconda riga e la **seconda** colonna, cioè $a_{22}$. Per passare dalle formule a Python si toglie 1 a tutti e due gli indici.
+
+**Perché Python parte da zero?** Perché l’indice dice quante righe o colonne saltare. Per arrivare alla prima riga ne salti 0, per arrivare alla seconda ne salti 1.`),
+        w('indici'),
+        p(r`**Da dove si è partiti a contare, in questo corso.** Una lettera con i numerini in basso, come $a_{21}$ o $\ell_{32}$, conta da 1. Le parentesi quadre, come ~A[1, 0]~, contano da 0. C’è un caso che confonde. Nei metodi che procedono a passi, come Newton o Eulero, $x_0$ e $y_0$ hanno lo zero perché sono il valore di partenza, prima del primo passo.
+
+Gli indici negativi contano dalla fine, e ~-1~ è l’ultimo.
 
 Una fetta ~inizio:fine:passo~ comprende l’inizio ed esclude la fine. Ogni parte si può omettere, e ~:~ da solo vuol dire tutto.`),
         w('fette'),

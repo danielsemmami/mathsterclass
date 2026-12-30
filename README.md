@@ -24,9 +24,9 @@ Funziona sul computer, su Android e su iPhone, anche senza connessione.
 
 - **13 lezioni** che seguono il programma dagli errori di arrotondamento alle immagini, con grafici da muovere.
 - **21 metodi animati** con il codice Python accanto. Matrici, funzioni e punti di partenza si cambiano a mano.
-- **384 domande d'esame** con la spiegazione di ogni risposta, e una domanda del giorno.
+- **435 domande d'esame** con la spiegazione di ogni risposta, e una domanda del giorno.
 - **14 prove già pronte** più quelle composte al momento, con correzione e voto.
-- Un formulario di 82 formule, 144 carte, 15 giochi e otto laboratori. In uno si carica una foto e la si comprime con la SVD. La foto resta sul dispositivo.
+- Un formulario di 85 formule, 171 carte, 15 giochi e otto laboratori. In uno si carica una foto e la si comprime con la SVD. La foto resta sul dispositivo.
 
 ## In tutti i corsi
 

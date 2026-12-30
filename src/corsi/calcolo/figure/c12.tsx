@@ -31,18 +31,27 @@ export function EuleroPassi() {
   const s = ODE.find((x) => x.id === id)!
   const [N, setN] = useState(6)
   const [y0, setY0] = useState(s.y0)
+  const [passo, setPasso] = useState(1)
   const h = (s.x[1] - s.x[0]) / N
   const pts = eulero(s.f, 0, y0, h, N)
   const err = Math.max(...pts.map(([t, y]) => Math.abs(y - s.y(t, y0))))
+  const k0 = Math.min(passo, N) - 1
+  const [qui, poi] = [pts[k0], pts[k0 + 1]]
+  const m = s.f(...qui)
+  const fra = (v: number) => (v < 0 ? `(${numTex(v, 2)})` : numTex(v, 2))
   return (
-    <Fig title="Avanti lungo la tangente" hint="I trattini mostrano la pendenza in ogni punto. A ogni passo si va dritti in quella direzione. Trascina il punto di partenza e cambia il numero di passi." say={`$h = ${numTex(h, 3)}$, errore massimo $${numTex(err, 3)}$. ${N <= 4 ? 'Con passi così lunghi si esce subito di strada.' : N > 24 ? 'Le due curve quasi si sovrappongono.' : 'Raddoppia i passi e guarda se l’errore si dimezza.'}`}>
-      <Pick label="Equazione" value={id} onChange={(v) => { setId(v); setY0(ODE.find((x) => x.id === v)!.y0) }} options={ODE.map((x) => ({ id: x.id, label: `$${x.tex}$` }))} />
+    <Fig title="Avanti a tratti dritti" hint="I trattini grigi dicono quanto sale o scende $y$ in ogni punto. Si parte dal punto rosso, che è $(t_0, y_0)$, e a ogni passo si va dritti per un tempo $h$. Trascina la partenza e scegli quale passo guardare." say={`Con ${N} passi l’errore più grande è $${numTex(err, 3)}$. ${N <= 4 ? 'Con passi così lunghi si esce subito di strada.' : N > 24 ? 'Le due curve quasi si sovrappongono.' : 'Raddoppia i passi e guarda se si dimezza.'}`}>
+      <Pick label="Equazione" value={id} onChange={(v) => { setId(v); setY0(ODE.find((x) => x.id === v)!.y0); setPasso(1) }} options={ODE.map((x) => ({ id: x.id, label: `$${x.tex}$` }))} />
       <div className="mt-3">
         <Piano x={[s.x[0] - 0.1, s.x[1]]} y={s.r} forma={0.56} etX="t" griglia={false} nome="Campo delle pendenze, soluzione esatta e punti calcolati con il metodo di Eulero">
           <Campo f={s.f} x={s.x} y={s.r} />
           <Curva f={(t) => s.y(t, y0)} da={0} colore="var(--serie-1)" spesso={3} />
           <Curva pts={pts} colore="var(--serie-2)" spesso={2.6} />
-          {pts.map(([t, y], k) => <Punto key={k} x={t} y={y} r={k === 0 ? 6 : 4.5} colore="var(--serie-2)" />)}
+          <Tratto da={qui} a={[poi[0], qui[1]]} colore="var(--color-ink)" spesso={1.6} tratti="4 4" />
+          <Tratto da={qui} a={poi} colore="var(--color-ink)" spesso={3.4} freccia />
+          {pts.map(([t, y], k) => <Punto key={k} x={t} y={y} r={k === k0 || k === k0 + 1 ? 6.5 : 4} colore="var(--serie-2)" />)}
+          {N <= 24 && <Nota x={(qui[0] + poi[0]) / 2} y={qui[1]} lato={m > 0 ? 'giu' : 'su'}>h</Nota>}
+          <Nota x={poi[0]} y={poi[1]} lato={m > 0 ? 'su' : 'giu'}>{`(t_{${k0 + 1}}, y_{${k0 + 1}})`}</Nota>
           <Maniglia x={0} y={y0} asse="y" nome="Valore iniziale" su={(_, v) => setY0(v)} limiti={{ y: [s.r[0] + 0.1, s.r[1] - 0.1] }} />
         </Piano>
         <p className="mt-1 flex flex-wrap gap-x-5 gap-y-1 text-[15px]">
@@ -50,7 +59,20 @@ export function EuleroPassi() {
           <span className="flex items-center gap-2"><i className="h-[3px] w-6 bg-(--serie-2)" /> Eulero</span>
         </p>
       </div>
-      <div className="mt-2 max-w-md"><Slide label="numero di passi" value={N} min={2} max={60} onChange={setN} /></div>
+      <div className="mt-2 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+        <Slide label="numero di passi $N$" value={N} min={2} max={60} onChange={setN} />
+        <Slide label="quale passo guardi" value={k0 + 1} min={1} max={N} onChange={setPasso} />
+      </div>
+      <dl className="mt-4 grid gap-x-6 gap-y-2 border-t border-line pt-4 text-[16px] sm:grid-cols-[auto_1fr]">
+        <dt className="text-ink-soft">Durata di un passo</dt>
+        <dd><M>{`h = \\dfrac{${s.x[1]} - 0}{${N}} = ${numTex(h, 2)}`}</M></dd>
+        <dt className="text-ink-soft">Dove sei</dt>
+        <dd><M>{`t_{${k0}} = ${numTex(qui[0], 2)} \\quad y_{${k0}} = ${numTex(qui[1], 2)}`}</M></dd>
+        <dt className="text-ink-soft">Pendenza lì</dt>
+        <dd><M>{`f(t_{${k0}}, y_{${k0}}) = ${numTex(m, 2)}`}</M></dd>
+        <dt className="text-ink-soft">Dove arrivi</dt>
+        <dd><M>{`t_{${k0 + 1}} = ${numTex(poi[0], 2)} \\quad y_{${k0 + 1}} = ${numTex(qui[1], 2)} + ${numTex(h, 2)} \\cdot ${fra(m)} = ${numTex(poi[1], 2)}`}</M></dd>
+      </dl>
     </Fig>
   )
 }
@@ -68,7 +90,7 @@ export function Stabilita() {
   const top = Math.min(8, Math.max(1.3, ...pts.map((p) => Math.abs(p[1]))) * 1.1)
   const zona: 'cresce' | 'limite' | 'oscilla' | 'scende' = Math.abs(q) > 1.0001 ? 'cresce' : Math.abs(q) > 0.9999 ? 'limite' : q < 0 ? 'oscilla' : 'scende'
   return (
-    <Fig title="Quando la soluzione impazzisce" hint="La soluzione vera di $y' = \lambda y$ con $\lambda < 0$ va a zero. Quella calcolata si moltiplica ogni volta per lo stesso fattore." say={`${met === 'e' ? `$1 + h\\lambda = ${numTex(q, 2)}$` : `$\\dfrac{1}{1 - h\\lambda} = ${numTex(q, 2)}$`}. ${zona === 'cresce' ? 'In modulo più di 1, quindi oscilla e cresce senza limite.' : zona === 'limite' ? 'Esattamente 1 in modulo. Oscilla per sempre senza calare.' : zona === 'oscilla' ? 'Cambia segno a ogni passo ma si spegne.' : 'Scende verso zero, come deve.'}`}>
+    <Fig title="Quando la soluzione impazzisce" hint="L’equazione è $y' = \lambda y$ con $y(0) = 1$ e $\lambda$ negativo. La soluzione vera va a zero. Quella calcolata a ogni passo si moltiplica sempre per lo stesso numero, e il pallino in basso dice quanto vale." say={`${met === 'e' ? `$1 + h\\lambda = ${numTex(q, 2)}$` : `$\\dfrac{1}{1 - h\\lambda} = ${numTex(q, 2)}$`}. ${zona === 'cresce' ? 'In modulo più di 1, quindi oscilla e cresce senza limite.' : zona === 'limite' ? 'Esattamente 1 in modulo. Oscilla per sempre senza calare.' : zona === 'oscilla' ? 'Cambia segno a ogni passo ma si spegne.' : 'Scende verso zero, come deve.'}`}>
       <Pick label="Metodo" value={met} onChange={setMet} options={[{ id: 'e', label: 'Eulero esplicito' }, { id: 'i', label: 'Eulero implicito' }]} />
       <div className="mt-3">
         <Piano x={[0, T]} y={[-top, top]} forma={0.46} etX="t" nome="Soluzione esatta che decade e soluzione numerica">

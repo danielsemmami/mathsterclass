@@ -7,6 +7,40 @@ export interface Novita {
 
 export const NOVITA: Novita[] = [
   {
+    data: '2026-12-30',
+    titolo: 'Equazioni differenziali e immagini riscritte',
+    gruppi: [
+      {
+        nome: 'Lezioni',
+        corso: 'calcolo',
+        voci: [
+          { t: 'Il capitolo 12 parte da un caffè che si raffredda. Ogni simbolo ha un nome e un numero prima di finire in una formula.', to: '/studia/12' },
+          { t: 'Il capitolo 13 spiega chi sono $K$, $\\delta$ e $y^\\delta$. In fondo c’è come si mostrano le immagini in Python.', to: '/studia/13' },
+          { t: 'Nel capitolo 11 c’è come si calcola il gradiente di una norma, con il quadrato e senza.', to: '/studia/11' },
+          { t: 'Nel capitolo 2 c’è perché le formule contano da 1 e Python da 0.', to: '/studia/2' },
+          { t: 'Nel capitolo 5 il costo di LU e di Cholesky è contato passo per passo.', to: '/studia/5' },
+          { t: 'Nel capitolo 9 c’è il polinomio che passa per tutti i punti, nel 10 un punto fisso fatto con la calcolatrice.', to: '/studia/9' },
+        ],
+      },
+      {
+        nome: 'Domande ed esercizi',
+        corso: 'calcolo',
+        voci: [
+          { t: '51 domande nuove. Molte chiedono quale riga di codice serve, per esempio per mostrare una foto in grigio.', to: '/esercizi?tipo=c-quiz-13' },
+          { t: '17 domande poco chiare sono state riscritte con tutti i dati.' },
+          { t: 'Negli esercizi sui costi si usano $n^3/3$ e $n^3/6$.', to: '/esercizi?tipo=c-costo' },
+        ],
+      },
+      {
+        nome: 'Telefono',
+        voci: [
+          { t: 'La pagina non si sposta più di lato.' },
+          { t: 'Le tabelle e le formule larghe si adattano allo schermo.' },
+        ],
+      },
+    ],
+  },
+  {
     data: '2026-12-28',
     titolo: 'Esempi svolti con la consegna',
     gruppi: [

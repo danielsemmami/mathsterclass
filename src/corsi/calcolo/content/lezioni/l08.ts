@@ -66,6 +66,8 @@ Le prime due danno $x_1 = 1$ e $x_2 = 1$, ma allora la terza direbbe $3 = 2$. Ne
 
 $$L\,y = A^Tb \qquad\qquad L^Tx = y$$
 
+**Si arriva allo stesso sistema con le derivate.** Il gradiente di $\frac12\|Ax - b\|_2^2$ è $A^T(Ax - b)$, e il capitolo 11 mostra come si calcola. Nel punto di minimo vale zero, quindi $A^TAx = A^Tb$.
+
 La scritta $x^* = (A^TA)^{-1}A^Tb$ dice la stessa cosa in una riga e vale solo se $\operatorname{rg}(A) = n$. È comoda nei ragionamenti. Per fare i conti l’inversa non si calcola, perché costa di più e aggiunge arrotondamenti.`),
       ],
     },

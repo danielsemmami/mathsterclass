@@ -26,7 +26,9 @@ Le famiglie sono due. Quelle **triangolari**, LU e Cholesky, servono per i siste
 
 1. Il moltiplicatore è $\ell_{ik} = \dfrac{\text{numero da annullare}}{\text{pivot}}$, dove $i$ è la riga e $k$ la colonna del numero da annullare.
 2. La riga $i$ diventa riga $i$ meno $\ell_{ik}$ volte la riga $k$.
-3. Il moltiplicatore si scrive in $L$, nella stessa posizione del numero annullato.`),
+3. Il moltiplicatore si scrive in $L$, nella stessa posizione del numero annullato.
+
+Nelle formule righe e colonne si contano da 1, quindi $\ell_{21}$ sta nella **seconda** riga e nella **prima** colonna. Nel codice Python si conta da 0 e lo stesso numero è ~L[1, 0]~.`),
         w('passi-lu'),
         p(r`Perché in $L$ finiscono proprio i moltiplicatori? Guarda $A = \begin{pmatrix} 2 & 1 \\ 6 & 5 \end{pmatrix}$. Il moltiplicatore è $6/2 = 3$ e il passo toglie alla seconda riga tre volte la prima. Lo stesso passo si può scrivere come un prodotto.
 
@@ -50,12 +52,33 @@ Con una matrice più grande si fa lo stesso a ogni passo, e ogni moltiplicatore 
     {
       title: 'Quanto costa',
       blocks: [
-        p(r`Al passo $k$ si aggiornano $(n-k)^2$ numeri. Sommando su tutti i passi si ottiene circa
+        p(r`**Si contano le moltiplicazioni.** Prendi una matrice $4 \times 4$. Al primo passo le righe sotto il pivot sono 3 e in ognuna si aggiornano 3 numeri, quindi $3 \cdot 3 = 9$ moltiplicazioni. Al secondo passo restano 2 righe con 2 numeri, cioè 4. All’ultimo passo ne resta una. In tutto $9 + 4 + 1 = 14$.
 
-$$\sum_{k=1}^{n-1}(n-k)^2 \approx \frac{n^3}{3}$$
+Con una matrice $n \times n$ si sommano allo stesso modo i quadrati da $(n-1)^2$ fino a $1$. Quando $n$ è grande il totale è quasi uguale a
 
-moltiplicazioni, e altrettante addizioni. Si scrive $O(n^3)$, cioè il lavoro cresce come il cubo di $n$. Quindi raddoppiando $n$ il tempo diventa circa **otto volte** tanto.`),
-        q(r`La fattorizzazione LU di una matrice $1000 \times 1000$ richiede un secondo. Quanto ci vuole circa per una $2000 \times 2000$?`, ['2 secondi', '4 secondi', '8 secondi'], 2, r`Il costo cresce come $n^3$ e $2^3 = 8$.`),
+$$\frac{n^3}{3}$$
+
+| $n$ | moltiplicazioni | $n^3/3$ |
+|---|---|---|
+| $10$ | $285$ | $333$ |
+| $100$ | $328\,350$ | $333\,333$ |
+| $1000$ | $332\,833\,500$ | $333\,333\,333$ |
+
+Le addizioni sono altrettante. Le divisioni che servono per i moltiplicatori sono molte di meno e non si contano.`),
+        p(r`**Quando conta il 3 e quando sparisce.** Se ti chiedono **quante** moltiplicazioni servono, il 3 conta. Con $n = 30$ la LU ne fa circa $\frac{30^3}3 = \frac{27000}3 = 9000$.
+
+Se ti chiedono **quante volte di più** costa una matrice più grande, si dividono i due costi. Il 3 c’è sopra e sotto, e si semplifica.
+
+$$\frac{(2n)^3/3}{n^3/3} = \frac{8n^3}{n^3} = 8$$
+
+Raddoppiando $n$ il lavoro diventa circa **otto volte** tanto. Per questo spesso si scrive $O(n^3)$, che dice come cresce il costo e lascia fuori il numero davanti.`),
+        ex('Quante moltiplicazioni', r`Una matrice ha $n = 300$ righe e 300 colonne. Un’altra ne ha 600.`, r`Calcola quante moltiplicazioni fa circa la LU con la prima e con la seconda. Poi confrontale.`, [
+          [r`Metti $n = 300$ in $\frac{n^3}3$.`, r`\frac{300^3}{3} = \frac{27\,000\,000}{3} = 9\,000\,000`],
+          [r`Metti $n = 600$ nella stessa formula.`, r`\frac{600^3}{3} = \frac{216\,000\,000}{3} = 72\,000\,000`],
+          [r`Dividi il secondo costo per il primo.`, r`\frac{72\,000\,000}{9\,000\,000} = 8`, r`Viene $2^3$, perché $n$ è raddoppiato.`],
+        ]),
+        q(r`Quante moltiplicazioni fa circa la LU di una matrice $60 \times 60$?`, ['$216\\,000$', '$72\\,000$', '$36\\,000$'], 1, r`$60^3 = 216\,000$, e diviso 3 fa $72\,000$.`),
+        q(r`La fattorizzazione LU di una matrice $1000 \times 1000$ richiede un secondo. Quanto ci vuole circa per una $2000 \times 2000$?`, ['2 secondi', '4 secondi', '8 secondi'], 2, r`Si fa il rapporto fra i due costi, $\frac{2000^3/3}{1000^3/3} = 2^3 = 8$. Il 3 si semplifica.`),
       ],
     },
     {
@@ -115,6 +138,7 @@ Il costo è circa $n^3/6$, la metà della LU.`),
         p(r`Se $A$ è simmetrica, la metà sopra la diagonale ripete quella sotto. Per questo basta una matrice sola, $L$, e il secondo fattore è la sua trasposta. Il lavoro si dimezza.
 
 Le formule fanno paura solo a vederle scritte in generale. A mano si scrive $LL^T$ con delle incognite e si confronta con $A$, un elemento alla volta.`),
+        p(r`**Il costo con i numeri.** Una matrice $300 \times 300$ chiede circa $\frac{300^3}6 = 4\,500\,000$ moltiplicazioni con Cholesky e $\frac{300^3}3 = 9\,000\,000$ con la LU. Se $n$ raddoppia anche Cholesky costa 8 volte tanto, perché il 6 si semplifica come faceva il 3.`),
         w('cholesky-mano'),
         ex('Una 3 per 3', r`La matrice $A = \begin{pmatrix} 4 & 2 & 2 \\ 2 & 5 & 1 \\ 2 & 1 & 5 \end{pmatrix}$ è simmetrica e definita positiva.`, r`Trova $L$ triangolare inferiore con $A = LL^T$, una colonna per volta.`, [
           [r`Prima colonna. In cima va la radice di $a_{11}$. I numeri sotto sono quelli di $A$ divisi per quella radice.`, r`\ell_{11} = \sqrt4 = 2, \quad\br \ell_{21} = \tfrac22 = 1, \quad\br \ell_{31} = \tfrac22 = 1`],
@@ -125,6 +149,7 @@ Le formule fanno paura solo a vederle scritte in generale. A mano si scrive $LL^
         p(r`Se sotto una radice compare un numero negativo o zero, la matrice non era definita positiva. Quindi Cholesky è anche un **test**, il più economico che ci sia per controllare la definitezza.`),
         algo('cholesky'),
         trap(r`Essere simmetrica non basta. $\begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$ è simmetrica ma ha determinante $-3$, quindi Cholesky non esiste. E la $L$ è triangolare **inferiore**, un’alternativa con $L$ superiore è sbagliata.`),
+        q(r`Una matrice simmetrica e definita positiva ha 600 righe. Quante moltiplicazioni fa circa Cholesky?`, ['36 milioni', '72 milioni', '216 milioni'], 0, r`$600^3$ fa 216 milioni, e diviso 6 fa 36 milioni. Con la LU si divide per 3 e vengono 72 milioni.`),
         q(r`Quale di queste matrici ammette la fattorizzazione di Cholesky?`, [r`$\begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$`, r`$\begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix}$`, r`$\begin{pmatrix} 0 & 1 \\ 1 & 2 \end{pmatrix}$`], 1, r`Minori $2 > 0$ e $4 - 1 = 3 > 0$. La prima ha determinante $-3$, la terza ha uno zero sulla diagonale.`),
       ],
     },
@@ -136,9 +161,11 @@ Le formule fanno paura solo a vederle scritte in generale. A mano si scrive $LL^
     [r`$A$ invertibile garantisce la LU senza scambi?`, r`No. Controesempio $\begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}$.`],
     [r`Pivoting parziale`, r`Si porta al posto del pivot l’elemento di modulo massimo della colonna. Così $|\ell_{ik}| \le 1$ e il metodo è stabile.`],
     [r`Che cosa dice $PA = LU$?`, r`Con una permutazione $P$ delle righe la fattorizzazione esiste per ogni matrice quadrata.`],
-    [r`Costo di LU e di Cholesky`, r`Circa $n^3/3$ e circa $n^3/6$.`],
+    [r`Costo di LU e di Cholesky`, r`Circa $n^3/3$ e circa $n^3/6$ moltiplicazioni. Con $n = 30$ sono 9000 e 4500.`],
     [r`Ipotesi di Cholesky`, r`$A$ simmetrica **e** definita positiva. Allora $A = LL^T$ con $L$ triangolare inferiore a diagonale positiva.`],
     [r`Che cosa succede se applichi Cholesky a una matrice non definita positiva?`, r`Sotto una radice compare un numero $\le 0$ e l’algoritmo si ferma. È anche un test di definitezza.`],
     [r`~scipy.linalg.lu~ che cosa restituisce?`, r`$P, L, U$ con $A = PLU$. La sua $P$ è la trasposta di quella in $PA = LU$.`],
+    [r`Se $n$ raddoppia, quanto costa in più la LU? E Cholesky?`, r`8 volte tanto tutte e due. Nel rapporto fra i due costi il 3 e il 6 si semplificano e resta $2^3$.`],
+    [r`In Python dove sta $\ell_{32}$?`, r`In ~L[2, 1]~. Le formule contano da 1, Python conta da 0.`],
   ],
 }

@@ -1,8 +1,8 @@
-import { Fragment, isValidElement, type ReactNode } from 'react'
+import { Fragment, isValidElement, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { corso } from '../corsi/attivo'
 import { looksMath, splitMath, uniToTex } from '../lib/tex'
 import { Codice } from './Codice'
-import { M } from './Tex'
+import { M, segui } from './Tex'
 
 /*
   Mini-markdown: ## titoli, paragrafi, liste, tabelle, blocchi ``` ,
@@ -23,6 +23,32 @@ const DOLLARI = [
 export const avanzi = (s: string, auto = false): string =>
   s.replace(new RegExp(auto ? CHIARO : DOLLARI, 'g'), (t) => (t.startsWith('**') ? avanzi(t.slice(2, -2), auto) : t[0] === '*' ? avanzi(t.slice(1, -1), auto) : ' '))
 
+/** Una tabella troppo larga si rimpicciolisce un poco, così sul telefono sta nella pagina e non si scorre di lato. */
+function Tabella({ children }: { children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const el = box.current
+    const t = el?.querySelector('table')
+    if (!el || !t) return
+    return segui(el, (w) => {
+      // si misura una copia a grandezza piena, perché cambiando quella vera le transizioni darebbero ancora la larghezza di prima
+      const copia = el.cloneNode(true) as HTMLElement
+      copia.style.cssText = `position:absolute;visibility:hidden;width:${w}px`
+      const tc = copia.querySelector('table')!
+      tc.style.removeProperty('--k')
+      el.parentElement!.appendChild(copia)
+      const n = tc.offsetWidth
+      copia.remove()
+      t.style.setProperty('--k', n > w ? String(Math.max(0.72, (w - 1) / n)) : '1')
+    }, t)
+  }, [children])
+  return (
+    <div ref={box} className="overflow-x-auto">
+      <table>{children}</table>
+    </div>
+  )
+}
+
 export function inline(s: string, keyBase = '', auto = inChiaro()): ReactNode[] {
   const out: ReactNode[] = []
   // il corsivo *così* vale solo nei testi scritti con $…$: altrove l'asterisco è una nota
@@ -42,7 +68,7 @@ export function inline(s: string, keyBase = '', auto = inChiaro()): ReactNode[] 
     else if (t[0] === '*') out.push(<em key={keyBase + k++}>{inline(body, keyBase + k, auto)}</em>)
     else if (t[0] === '$') out.push(<M key={keyBase + k++}>{body}</M>)
     else if (t[0] === '`' && looksMath(body)) out.push(<M key={keyBase + k++}>{uniToTex(body)}</M>)
-    else out.push(<code key={keyBase + k++}>{body}</code>)
+    else out.push(<code key={keyBase + k++} className={body.length <= 14 ? 'whitespace-nowrap' : undefined}>{body}</code>)
     last = m.index + t.length
   }
   if (last < s.length) plain(s.slice(last))
@@ -115,8 +141,7 @@ export function Md({ text, className = '', auto = inChiaro() }: { text: string; 
       }
       const [head, ...body] = rows
       blocks.push(
-        <div key={key++} className="overflow-x-auto">
-          <table data-testo={rows.some((r) => r.some((c) => c.replace(/\$[^$]*\$/g, 'xx').length > 34)) || undefined}>
+        <Tabella key={key++}>
             <thead>
               <tr>{head.map((h, j) => <th key={j}>{inl(h)}</th>)}</tr>
             </thead>
@@ -125,8 +150,7 @@ export function Md({ text, className = '', auto = inChiaro() }: { text: string; 
                 <tr key={ri}>{r.map((c, j) => <td key={j}>{inl(c)}</td>)}</tr>
               ))}
             </tbody>
-          </table>
-        </div>,
+        </Tabella>,
       )
       continue
     }

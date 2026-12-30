@@ -99,7 +99,7 @@ $$S[i] = \max\{\, V[i],\; V[i] + S[i-1] \,\}, \qquad \text{risposta: } \max_i S[
       title: 'Tabelle a due dimensioni',
       blocks: [
         p(r`**Zaino.** $n$ oggetti con peso $p[i]$ e valore $v[i]$, capacità $P$. $V[i, j]$ è il valore massimo usando i **primi $i$** oggetti con capacità $j$.`),
-        f(r`V[i, j] = \max\{\, \ink{a}{V[i-1, j]},\; \ink{b}{V[i-1, j - p[i]] + v[i]} \,\} \qquad \text{se } j < p[i]\text{: } V[i, j] = \ink{a}{V[i-1, j]}`, [
+        f(r`V[i, j] = \max\{\, \ink{a}{V[i-1, j]},\;\br \ink{b}{V[i-1, j - p[i]] + v[i]} \,\} \qquad\br \text{se } j < p[i]\text{: } V[i, j] = \ink{a}{V[i-1, j]}`, [
           ['a', 'V[i-1, j]', r`Lascio fuori l’oggetto $i$.`],
           ['b', 'V[i-1, j-p[i]] + v[i]', r`Lo prendo, guadagno $v[i]$ e mi resta meno capacità.`],
         ]),

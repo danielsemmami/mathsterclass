@@ -1,6 +1,7 @@
 import { ConNome } from '../../../components/Tex'
 import { Check, X as Croce } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
+import { Colorato } from '../../../components/Codice'
 import { M } from '../../../components/Tex'
 import { inline } from '../../../components/Md'
 import { Fig, Pick, Slide } from '../../../lesson/kit'
@@ -101,7 +102,7 @@ export function FiltroPixel() {
   const simm = JSON.stringify(s.K) === JSON.stringify(s.K.slice().reverse().map((r) => r.slice().reverse()))
   const cella = 'grid h-11 w-11 place-items-center rounded-md text-[16px] font-semibold tabular-nums sm:h-12 sm:w-12'
   return (
-    <Fig title="Il nucleo su un pixel solo" hint="Scegli un pixel interno. Si moltiplicano le caselle che si corrispondono e si sommano i nove prodotti." say={`$${s.den > 1 ? `\\dfrac{${num(som)}}{${s.den}} = ${numTex(som / s.den, 3)}` : num(som)}$ va nella posizione $(${i + 1}, ${j + 1})$ contando da 1, e **tutti gli altri elementi restano com’erano**. ${simm ? 'Il nucleo è simmetrico, girarlo non cambia niente.' : gira === 'si' ? 'Con il nucleo girato di 180° è la convoluzione vera e propria.' : 'Con il nucleo com’è si chiama correlazione. Girandolo il segno si inverte.'}`}>
+    <Fig title="Il nucleo su un pixel solo" hint="Scegli un pixel interno. Si moltiplicano le caselle che si corrispondono e si sommano i nove prodotti." say={`$${s.den > 1 ? `\\dfrac{${num(som)}}{${s.den}} = ${numTex(som / s.den, 3)}` : num(som)}$ va nella riga ${i + 1} e colonna ${j + 1} contando da 1, che in Python è ~A[${i}, ${j}]~. **Tutti gli altri elementi restano com’erano**. ${simm ? 'Il nucleo è simmetrico, girarlo non cambia niente.' : gira === 'si' ? 'Con il nucleo girato di 180° è la convoluzione vera e propria.' : 'Con il nucleo com’è si chiama correlazione. Girandolo il segno si inverte.'}`}>
       <div className="flex flex-wrap gap-x-5 gap-y-3">
         <Pick label="Nucleo" value={k} onChange={setK} options={PICCOLI.map((x) => ({ id: x.id, label: x.nome }))} />
         <Pick label="Verso del nucleo" value={gira} onChange={setGira} options={[{ id: 'no', label: 'Correlazione' }, { id: 'si', label: 'Convoluzione' }]} />
@@ -158,6 +159,106 @@ export function Filtri() {
   )
 }
 
+/* ------------------------------------------------- cinque pixel, dalla scena alla foto */
+const RUMORE5 = [0.02, -0.01, 0.03, 0, 0.01]
+export function CinquePixel() {
+  const [x, setX] = useState([0, 0, 1, 0, 0])
+  const [c, setC] = useState(2)
+  const [forza, setForza] = useState(1)
+  const vicini = [x[c - 1] ?? 0, x[c], x[c + 1] ?? 0]
+  const S = x.map((v, i) => ((x[i - 1] ?? 0) + v + (x[i + 1] ?? 0)) / 3)
+  const D = RUMORE5.map((v) => v * forza)
+  const Y = S.map((v, i) => v + D[i])
+  const lim = (v: number) => Math.max(0, Math.min(1, v))
+  const cella = 'grid h-12 min-w-0 place-items-center rounded-md border-[1.5px] text-[16px] font-semibold tabular-nums'
+  const scelto = (i: number) => (i === c ? 'outline-[3px] outline-offset-1 outline-(--color-segno)' : '')
+  const riga = (tex: string, testo: string, celle: ReactNode) => (
+    <div className="grid items-center gap-x-5 gap-y-1.5 sm:grid-cols-[190px_minmax(0,340px)]">
+      <p className="text-[15.5px] leading-snug"><span className="mr-2 text-[17px]"><M>{tex}</M></span>{testo}</p>
+      <div className="grid max-w-[340px] grid-cols-5 gap-1.5">{celle}</div>
+    </div>
+  )
+  return (
+    <Fig
+      title="Dalla scena alla foto, su cinque pixel"
+      hint="Nella prima riga accendi e spegni i pixel veri. Nelle altre tocca un pixel per vedere da dove viene il suo numero."
+      say={`Pixel numero ${c + 1}. La media di ${vicini.join(', ')} fa $${numTex(S[c], 2)}$. ${D[c] === 0 ? 'Qui il rumore è zero, quindi' : `Con il rumore $${numTex(D[c], 2)}$`} nella foto vale $${numTex(Y[c], 2)}$.`}
+    >
+      <div className="grid gap-4">
+        {riga('x_{true}', 'l’immagine vera', x.map((v, i) => (
+          <button key={i} type="button" onClick={() => { setX(x.map((w, j) => (j === i ? 1 - w : w))); setC(i) }} aria-pressed={v === 1} aria-label={`Pixel vero ${i + 1}, ${v ? 'bianco' : 'nero'}`} className={`${cella} ${Math.abs(i - c) <= 1 ? 'border-(--color-segno)' : 'border-line'}`} style={grigio(v)}>{v}</button>
+        )))}
+        {riga('Kx_{true}', 'sfocata, media di tre', S.map((v, i) => (
+          <button key={i} type="button" onClick={() => setC(i)} aria-pressed={i === c} aria-label={`Pixel sfocato ${i + 1}, ${v.toFixed(2)}`} className={`${cella} border-line ${scelto(i)}`} style={grigio(v)}>{num(v, 2)}</button>
+        )))}
+        {riga('\\delta', 'il rumore', D.map((v, i) => (
+          <button key={i} type="button" onClick={() => setC(i)} aria-pressed={i === c} aria-label={`Rumore sul pixel ${i + 1}, ${v.toFixed(2)}`} className={`${cella} border-line bg-paper-deep ${scelto(i)}`}>{num(v, 2)}</button>
+        )))}
+        {riga('y^\\delta', 'la foto che hai', Y.map((v, i) => (
+          <button key={i} type="button" onClick={() => setC(i)} aria-pressed={i === c} aria-label={`Pixel della foto ${i + 1}, ${v.toFixed(2)}`} className={`${cella} border-line ${scelto(i)}`} style={grigio(lim(v))}>{num(v, 2)}</button>
+        )))}
+      </div>
+      <div className="mt-4 max-w-sm"><Slide label="quanto rumore" value={forza} min={0} max={10} onChange={setForza} show={forza === 0 ? 'niente' : `× ${forza}`} /></div>
+    </Fig>
+  )
+}
+
+/* ------------------------------------------------- che cosa mostra imshow */
+type Rgb = [number, number, number]
+const VIRIDIS: Rgb[] = [[68, 1, 84], [71, 45, 123], [59, 82, 139], [44, 114, 142], [33, 145, 140], [40, 174, 128], [94, 201, 98], [173, 220, 48], [253, 231, 37]]
+const viridis = (v: number): Rgb => {
+  const t = v * (VIRIDIS.length - 1)
+  const i = Math.min(VIRIDIS.length - 2, Math.floor(t))
+  return VIRIDIS[i].map((a, k) => Math.round(a + (t - i) * (VIRIDIS[i + 1][k] - a))) as Rgb
+}
+const grigi = (v: number): Rgb => { const g = Math.round(v * 255); return [g, g, g] }
+const grigiAlContrario = (v: number): Rgb => grigi(1 - v)
+const VISTE: { id: string; label: string; codice: string; mappa: (v: number) => Rgb; fissi?: boolean; soglia?: boolean }[] = [
+  { id: 'niente', label: 'senza cmap', codice: 'plt.imshow(img)', mappa: viridis },
+  { id: 'gray', label: "cmap='gray'", codice: "plt.imshow(img, cmap='gray')", mappa: grigi },
+  { id: 'fissi', label: 'con vmin e vmax', codice: "plt.imshow(img, cmap='gray', vmin=0, vmax=1)", mappa: grigi, fissi: true },
+  { id: 'contrario', label: "cmap='gray_r'", codice: "plt.imshow(img, cmap='gray_r')", mappa: grigiAlContrario },
+  { id: 'bn', label: 'bianco e nero', codice: "plt.imshow(img > 0.5, cmap='gray')", mappa: grigi, soglia: true },
+]
+export function MostraImmagine() {
+  const [q, setQ] = useState('niente')
+  const [foto, setFoto] = useState<'piena' | 'piatta'>('piena')
+  const s = VISTE.find((x) => x.id === q)!
+  const A = useMemo(() => {
+    const f = quadro('fiore', 96, 96)
+    const piatti = f.flat()
+    const [a, b] = [Math.min(...piatti), Math.max(...piatti)]
+    return f.map((r) => r.map((v) => { const t = (v - a) / (b - a); return foto === 'piena' ? t : 0.4 + 0.2 * t }))
+  }, [foto])
+  const [min, max] = foto === 'piena' ? [0, 1] : [0.4, 0.6]
+  const [da, fino] = s.soglia || s.fissi ? [0, 1] : [min, max]
+  const B = useMemo(() => A.map((r) => r.map((v) => (s.soglia ? (v > 0.5 ? 1 : 0) : (v - da) / (fino - da)))), [A, s, da, fino])
+  const scala = Array.from({ length: 9 }, (_, k) => `rgb(${s.mappa(k / 8).join(' ')})`).join(', ')
+  const dice = {
+    niente: 'I numeri sono quelli giusti, i colori no. Senza ~cmap~ Matplotlib usa ~viridis~, dal viola per il valore più piccolo al giallo per il più grande.',
+    gray: foto === 'piena' ? 'Il valore più piccolo è nero e il più grande è bianco. Prova con l’altra immagine.' : 'Questa immagine è quasi tutta dello stesso grigio, ma sembra piena di neri e di bianchi. Matplotlib ha usato $0.4$ come nero e $0.6$ come bianco.',
+    fissi: foto === 'piena' ? 'Lo 0 è nero e l’1 è bianco, qualunque sia l’immagine.' : 'Ora si vede com’è davvero, un grigio quasi uniforme.',
+    contrario: 'La ~_r~ in fondo al nome rovescia la tabella. Il valore più piccolo diventa bianco e il più grande nero.',
+    bn: '~img > 0.5~ vale ~True~ nei pixel chiari e ~False~ in quelli scuri. Restano solo due colori.',
+  }[q]
+  return (
+    <Fig title="Che cosa mostra imshow" hint="Scegli la riga di codice e guarda come cambia la stessa immagine." say={dice}>
+      <div className="grid gap-3">
+        <Pick label="Valori dell’immagine" value={foto} onChange={setFoto} options={[{ id: 'piena', label: 'valori da 0 a 1' }, { id: 'piatta', label: 'valori da 0.4 a 0.6' }]} />
+        <Pick label="Come si mostra" value={q} onChange={setQ} options={VISTE} />
+      </div>
+      <code className="mt-4 block whitespace-pre-wrap rounded-md border border-line bg-paper px-3 py-2 font-code text-[15.5px]"><Colorato testo={s.codice} /></code>
+      <div className="mx-auto mt-4 flex max-w-[380px] items-stretch gap-3">
+        <div className="min-w-0 flex-1"><Immagine A={B} colori={s.mappa} nome="L’immagine come la disegna Matplotlib" /></div>
+        <div className="flex w-14 shrink-0 gap-1.5" role="img" aria-label={`Scala dei colori da ${da} a ${fino}`}>
+          <span className="w-5 rounded-sm border border-line" style={{ background: `linear-gradient(to top, ${scala})` }} />
+          <span className="flex flex-col justify-between text-[15px] font-medium tabular-nums"><span>{num(fino, 1)}</span><span>{num(da, 1)}</span></span>
+        </div>
+      </div>
+    </Fig>
+  )
+}
+
 /* ------------------------------------------------- dove nasce il rumore */
 export function ModelloImmagine() {
   const [s, setS] = useState(2)
@@ -169,16 +270,16 @@ export function ModelloImmagine() {
   const N = useMemo(() => { const g = makeRng(9); return A.map((x) => x.map(() => Math.sqrt(-2 * Math.log(1 - g.next())) * Math.cos(2 * Math.PI * g.next()))) }, [A])
   const Y = S.map((x, i) => x.map((v, j) => v + r * N[i][j]))
   return (
-    <Fig title="Come nasce una foto rovinata" hint="Prima lo strumento sfoca, poi il sensore aggiunge il rumore. Quale formula descrive questo ordine?" say={q === 'no' ? 'Guarda i granelli dell’ultima immagine. Sono nitidi o sfocati?' : q === 'a' ? 'Giusto, $y^\\delta = Kx + \\delta$. Il rumore è nitido perché arriva dopo la sfocatura.' : 'Così anche il rumore passerebbe dalla sfocatura, e i granelli sarebbero sfumati.'}>
+    <Fig title="Come nasce una foto rovinata" hint="Prima lo strumento sfoca, poi il sensore aggiunge il rumore. Quale formula descrive questo ordine?" say={q === 'no' ? 'Guarda i granelli dell’ultima immagine. Sono nitidi o sfocati?' : q === 'a' ? 'Giusto, $y^\\delta = Kx_{true} + \\delta$. Il rumore è nitido perché arriva dopo la sfocatura.' : 'Così anche il rumore passerebbe dalla sfocatura, e i granelli sarebbero sfumati.'}>
       <div className="grid grid-cols-3 gap-2 sm:gap-4">
-        {([['x', A, 'Immagine vera'], ['Kx', S, 'Immagine sfocata'], ['y^\\delta', Y, 'Immagine sfocata con rumore']] as const).map(([t, m, n]) => <div key={t}><Immagine A={m} nome={n} /><p className="mt-1.5 text-center text-[17px]"><M>{t}</M></p></div>)}
+        {([['x_{true}', A, 'Immagine vera', 'la scena vera'], ['Kx_{true}', S, 'Immagine sfocata', 'sfocata'], ['y^\\delta', Y, 'Immagine sfocata con rumore', 'la foto che hai']] as const).map(([t, m, n, che]) => <div key={t}><Immagine A={m} nome={n} /><p className="mt-1.5 text-center text-[17px] leading-snug"><M>{t}</M><span className="block text-[14.5px] text-ink-soft">{che}</span></p></div>)}
       </div>
       <div className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-2">
         <Slide label="sfocatura $\sigma$" value={s} min={0.5} max={4} step={0.5} onChange={setS} show={s.toFixed(1)} />
         <Slide label="rumore" value={r} min={0} max={0.25} step={0.01} onChange={setR} show={r.toFixed(2)} />
       </div>
       <div className="mt-4 flex flex-wrap gap-2.5">
-        {([['a', 'y^\\delta = Kx + \\delta'], ['b', 'y^\\delta = K(x + \\delta)'], ['c', 'y^\\delta = Kx + K\\delta']] as const).map(([k, t]) => (
+        {([['a', 'y^\\delta = Kx_{true} + \\delta'], ['b', 'y^\\delta = K(x_{true} + \\delta)'], ['c', 'y^\\delta = Kx_{true} + K\\delta']] as const).map(([k, t]) => (
           <button key={k} type="button" onClick={() => setQ(k)} aria-pressed={q === k} className={`btn ${q === k ? (k === 'a' ? '!bg-(--t-verde)' : '!bg-(--t-rosa)') : ''}`}><ConNome s={`$${t}$`}><M>{t}</M></ConNome>{q === k && (k === 'a' ? <Check size={17} /> : <Croce size={17} />)}</button>
         ))}
       </div>
@@ -214,8 +315,8 @@ export function Ricostruzione() {
   return (
     <Fig title="Rimettere a fuoco" hint="A sinistra la foto rovinata, a destra quella ricostruita. Muovi $\lambda$ finché l’immagine si riconosce." say={`Errore relativo della foto $${numTex(ey, 3)}$, della ricostruzione $${numTex(er, 3)}$. ${er > 1 ? 'Il rumore è stato diviso per valori singolari minuscoli ed è esploso.' : er < ey * 0.8 ? 'Meglio della foto di partenza.' : e > -1 ? 'Troppa regolarizzazione, l’immagine si scurisce e si appiattisce.' : 'Cerca ancora.'}`}>
       <div className="grid grid-cols-2 gap-3 sm:gap-6">
-        <div><Immagine A={Y} nome="Immagine sfocata con rumore" /><p className="mt-1.5 text-center text-[17px]"><M>{'y^\\delta'}</M></p></div>
-        <div><Immagine A={R} nome="Immagine ricostruita" /><p className="mt-1.5 text-center text-[17px]"><M>{'(K^TK + \\lambda I)^{-1}K^Ty^\\delta'}</M></p></div>
+        <div><Immagine A={Y} nome="Immagine sfocata con rumore" /><p className="mt-1.5 text-center text-[17px] leading-snug"><M>{'y^\\delta'}</M><span className="block text-[14.5px] text-ink-soft">la foto che hai</span></p></div>
+        <div><Immagine A={R} nome="Immagine ricostruita" /><p className="mt-1.5 text-center text-[17px] leading-snug"><M>{'x'}</M><span className="block text-[14.5px] text-ink-soft">la soluzione di Tikhonov</span></p></div>
       </div>
       <div className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-2">
         <Slide label="$\lambda = 10^k$" value={e} min={-14} max={1} step={0.5} onChange={setE} show={e <= -14 ? 'λ = 0' : `k = ${num(e)}`} />

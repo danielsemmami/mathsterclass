@@ -69,10 +69,16 @@
     min-height: 100dvh;
     background: linear-gradient(180deg, #e4edf8 0, #eef3fa 260px, var(--color-paper) 620px) no-repeat;
   }
-  /* al tocco: niente riquadro grigio, niente zoom col doppio tocco */
+  /* al tocco: niente riquadro grigio, niente zoom col doppio tocco. La pagina va solo su e giù, di lato si muovono i singoli riquadri */
   html {
     -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
+    touch-action: manipulation;
+    overflow-x: hidden;
+    overscroll-behavior-x: none;
+  }
+  body {
+    overflow-x: clip;
   }
   a,
   button,
@@ -88,11 +94,14 @@
       -webkit-touch-callout: none;
     }
   }
-  /* da app installata: tirare giù la pagina non la ricarica a metà partita */
+  /* da app installata: tirare giù la pagina non la ricarica a metà partita, e due dita appoggiate per sbaglio non la ingrandiscono */
   @media (display-mode: standalone) {
     html,
     body {
       overscroll-behavior-y: none;
+    }
+    html {
+      touch-action: pan-x pan-y;
     }
   }
   h1,
@@ -420,6 +429,12 @@
     background: #fff;
   }
 
+  /* taglia quello che esce e non si può far scorrere nemmeno da codice. I browser vecchi si fermano alla prima riga */
+  .tagliato {
+    overflow: hidden;
+    overflow: clip;
+  }
+
   .sr-only-focusable:not(:focus) {
     position: absolute;
     width: 1px;
@@ -522,7 +537,7 @@
   border-collapse: separate;
   border-spacing: 0;
   margin: 1rem 0;
-  font-size: 0.93rem;
+  font-size: calc(0.93rem * var(--k, 1));
   border: 1px solid var(--color-line);
   border-radius: 12px;
   overflow: hidden;
@@ -531,7 +546,7 @@
 .prose-asd th,
 .prose-asd td {
   border-bottom: 1px solid var(--color-rule);
-  padding: 0.45rem 0.75rem;
+  padding: 0.48em 0.8em;
   text-align: left;
 }
 .prose-asd tr:last-child td {
@@ -924,21 +939,15 @@ input[type='checkbox'] {
 .lettura table {
   font-family: var(--font-sans);
 }
-/* tabelle di testo: su schermi stretti le celle respirano e la prima colonna resta ferma */
+/* sul telefono una tabella sta tutta nello schermo: caratteri un poco più piccoli, margini stretti, il testo va a capo */
 @media (max-width: 639px) {
-  .lettura table[data-testo] td:not(:first-child),
-  .lettura table[data-testo] th:not(:first-child) {
-    min-width: 11.5rem;
+  .lettura table {
+    font-size: calc(0.9rem * var(--k, 1));
+    line-height: 1.45;
   }
-  .lettura table[data-testo] :is(td, th):first-child {
-    position: sticky;
-    left: 0;
-    z-index: 1;
-    border-right: 1px solid var(--color-line);
-  }
-  .lettura table[data-testo] td:first-child {
-    background: var(--color-paper);
-    font-weight: 700;
+  .lettura table :is(td, th) {
+    padding: 0.46em calc(0.55em * var(--k, 1));
+    hyphens: auto;
   }
 }
 .lezione-blocchi > .lettura {

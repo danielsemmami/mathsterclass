@@ -1,6 +1,7 @@
 import katex from 'katex'
 import { avanzi } from '../../components/Md'
 import { spezzabile, stacked } from '../../components/Tex'
+import { gruppiInteri } from '../../lib/tex'
 import type { Frame, View } from '../../lib/types'
 
 /* Controlli comuni ai test del corso. */
@@ -12,7 +13,7 @@ export function tex(t: string, dove = ''): void {
   if (/undefined|NaN|\[object|Infinity/.test(t)) throw new Error(`${dove}: formula sbagliata ${t}`)
   try {
     // anche com'è quando va a capo sul telefono
-    for (const x of spezzabile(t) ? [t, stacked(t), stacked(t, true)] : [t]) katex.renderToString(x, { throwOnError: true, strict: false, trust: true, macros: { ...MACRO }, displayMode: true })
+    for (const x of spezzabile(t) ? [t, stacked(t), stacked(t, true)] : [...new Set([t, gruppiInteri(t)])]) katex.renderToString(x, { throwOnError: true, strict: false, trust: true, macros: { ...MACRO }, displayMode: true })
   } catch (e) {
     throw new Error(`${dove}: KaTeX non legge «${t}» (${(e as Error).message})`)
   }

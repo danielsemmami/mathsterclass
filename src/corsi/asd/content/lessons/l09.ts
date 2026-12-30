@@ -69,11 +69,12 @@ Partendo da $n$ insiemi di un elemento si possono fare **al più $n - 1$ union**
     {
       title: 'Quale scegliere',
       blocks: [
-        p(r`| | QuickFind | QuickUnion | QuickFind, peso | QuickUnion, rango |
-|---|---|---|---|---|
-| ~makeSet~ | $O(1)$ | $O(1)$ | $O(1)$ | $O(1)$ |
-| ~union~ | $O(n)$ | $O(1)$ | $O(\log n)$ amm. | $O(1)$ |
-| ~find~ | $O(1)$ | $O(n)$ | $O(1)$ | $O(\log n)$ |
+        p(r`| | ~makeSet~ | ~union~ | ~find~ |
+|---|---|---|---|
+| QuickFind | $O(1)$ | $O(n)$ | $O(1)$ |
+| QuickUnion | $O(1)$ | $O(1)$ | $O(n)$ |
+| QuickFind con il peso | $O(1)$ | $O(\log n)$ amm. | $O(1)$ |
+| QuickUnion con il rango | $O(1)$ | $O(1)$ | $O(\log n)$ |
 
 Con il peso si ha una garanzia **ammortizzata**, con il rango una garanzia su **ogni singola** operazione. In Kruskal si fanno $2m$ find e $n-1$ union, e con tutte e due le versioni il costo resta dominato dall’ordinamento degli archi.`),
         trap(r`Un costo $O(\log n)$ ammortizzato non vuol dire che ogni union costi $O(\log n)$. L’ultima, tra due insiemi da $n/2$ elementi, ne sposta $n/2$.`),

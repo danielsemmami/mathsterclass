@@ -11,7 +11,7 @@ import { QUADRI, quadro } from '../num/quadri'
 /** Disegno e commento a sinistra, comandi a destra. Sul telefono il commento sta fra i due, con lo spazio già pronto perché i cursori non si spostino sotto il dito. */
 export function Banco({ disegno, comandi, dice, sotto }: { disegno: ReactNode; comandi: ReactNode; dice?: string; sotto?: ReactNode }) {
   return (
-    <div className="grid overflow-hidden rounded-(--radius-scheda) border-[1.5px] border-line bg-white lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:grid-rows-[1fr_auto_auto]">
+    <div className="grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-(--radius-scheda) border-[1.5px] border-line bg-white lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:grid-rows-[1fr_auto_auto]">
       <div className="min-w-0 p-3 sm:p-5">{disegno}</div>
       {dice && (
         <p aria-live="polite" className="border-t border-line px-4 py-3.5 text-[17px] font-medium leading-snug max-lg:min-h-[6.3rem] sm:px-6 lg:col-start-1 lg:min-h-[4.9rem]" style={{ background: 'var(--accent-soft)' }}>

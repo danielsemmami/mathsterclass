@@ -1,11 +1,12 @@
 import type { Achievement } from '../../tipi'
+import { QUESITI } from './quesiti'
 
 const bandiere = (inizio: string) => (p: { flags: Record<string, number> }) => Object.keys(p.flags).filter((k) => k.startsWith(inizio)).length
 export const traguardi: Achievement[] = [
   { id: 'explorer', title: 'Esploratore', desc: 'Hai aperto 8 metodi diversi.', icon: 'Compass', goal: 8, got: (p) => Object.keys(p.seen).length },
   { id: 'collector', title: 'Cassetta degli attrezzi', desc: 'Hai aperto tutti i 21 metodi.', icon: 'Library', goal: 21, got: (p) => Object.keys(p.seen).length },
   { id: 'domande50', title: 'Cinquanta domande', desc: 'Hai risposto bene a 50 domande d’esame diverse.', icon: 'BookOpen', goal: 50, got: (p) => Object.entries(p.carte).filter(([k, v]) => k.startsWith('q:') && v.b > 0).length },
-  { id: 'domande384', title: 'La raccolta intera', desc: 'Hai risposto bene a tutte le domande d’esame.', icon: 'Library', goal: 384, got: (p) => Object.entries(p.carte).filter(([k, v]) => k.startsWith('q:') && v.b > 0).length },
+  { id: 'domande384', title: 'La raccolta intera', desc: 'Hai risposto bene a tutte le domande d’esame.', icon: 'Library', goal: QUESITI.length, got: (p) => Object.entries(p.carte).filter(([k, v]) => k.startsWith('q:') && v.b > 0).length },
   { id: 'golf', title: 'Diciannovesima buca', desc: 'Hai finito le cinque buche del golf in discesa.', icon: 'Mountain', goal: 5, got: bandiere('golf:') },
   { id: 'golf1', title: 'Buca in uno', desc: 'Una buca del golf con un colpo solo.', icon: 'Target', goal: 1, got: (p) => p.flags.bucaInUno ?? 0 },
   { id: 'domino', title: 'Catena lunga', desc: 'Una catena di sei matrici al domino.', icon: 'Layers', goal: 6, got: (p) => p.flags.dominoCatena ?? 0 },

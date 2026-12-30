@@ -157,7 +157,7 @@ print(np.linalg.norm(A, 'fro'))   # la norma di Frobenius`, `
 dove $n$ è il numero di **colonne**.`),
         ex('Rango e nucleo a occhio', r`La matrice è $A = \begin{pmatrix} 1 & 2 \\ 2 & 4 \\ 3 & 6 \end{pmatrix}$.`, r`Trova il rango di $A$ e un vettore $x$ diverso da zero con $Ax = 0$.`, [
           [r`Confronta le due colonne e conta quante sono indipendenti. Quello è il rango. Le colonne che avanzano danno la dimensione del nucleo.`, r`\operatorname{rg}(A) = 1 \qquad \dim\ker(A) = 2 - 1 = 1`, r`La seconda colonna è il doppio della prima, quindi quella indipendente è una sola.`],
-          [r`Scrivi il legame fra le colonne come una somma che vale zero. I numeri davanti alle colonne sono il vettore cercato.`, r`2\cdot\text{col}_1 - \text{col}_2 = 0 \;\Rightarrow\; A(2, -1)^T = 0`, r`La relazione fra le colonne dice già qual è il vettore del nucleo.`],
+          [r`Scrivi il legame fra le colonne come una somma che vale zero. I numeri davanti alle colonne sono il vettore cercato.`, r`2\cdot\text{col}_1 - \text{col}_2 = 0 \;\Rightarrow\; \br A(2, -1)^T = 0`, r`La relazione fra le colonne dice già qual è il vettore del nucleo.`],
         ]),
         p(r`Se $\operatorname{rg}(A) = n$ la matrice ha **rango massimo per colonne**, le colonne sono indipendenti e il nucleo contiene solo lo zero. Nel capitolo 8 questa condizione deciderà se la soluzione ai minimi quadrati è una sola.`),
         q(r`$A$ è una matrice $5 \times 3$ con rango $2$. Che dimensione ha il nucleo?`, ['$1$', '$2$', '$3$'], 0, r`Si usa il numero di colonne. $3 - 2 = 1$. Chi usa le righe risponde $3$.`),

@@ -97,6 +97,7 @@ const cap1: Generator[] = [
 
 /* ------------------------------------------------------------ 2. Python */
 const RIGHE = ['0', '1', '-1', ':', '1:', ':2', '::-1', '0:1', '1:2']
+const ORD = ['prima', 'seconda', 'terza', 'quarta']
 const cap2: Generator[] = [
   {
     id: 'c-fetta', chapter: 2, name: 'Che cosa prende la fetta', level: 2,
@@ -212,7 +213,7 @@ const cap2: Generator[] = [
       const [i, j] = [g.int(0, 1), g.int(0, 1)]
       const puntuale = g.next() < 0.4
       const v = puntuale ? A[i][j] * B[i][j] : mat(A, B)[i][j]
-      return quanto(`Siano $A = ${frMat(A)}$ e $B = ${frMat(B)}$ due array. Quanto vale ~(A ${puntuale ? '*' : '@'} B)[${i}, ${j}]~?`, v, puntuale ? `L’asterisco moltiplica i due elementi nello stesso posto, $${par(A[i][j])} \\cdot ${par(B[i][j])} = ${v}$.` : `La chiocciola fa riga ${i} di $A$ per colonna ${j} di $B$, $${par(A[i][0])} \\cdot ${par(B[0][j])} + ${par(A[i][1])} \\cdot ${par(B[1][j])} = ${v}$.`, 1e-9, 'numero')
+      return quanto(`Siano $A = ${frMat(A)}$ e $B = ${frMat(B)}$ due array. Quanto vale ~(A ${puntuale ? '*' : '@'} B)[${i}, ${j}]~?`, v, `Python conta da 0, quindi ~[${i}, ${j}]~ è la ${ORD[i]} riga e la ${ORD[j]} colonna. ` + (puntuale ? `L’asterisco moltiplica i due elementi nello stesso posto, $${par(A[i][j])} \\cdot ${par(B[i][j])} = ${v}$.` : `La chiocciola fa quella riga di $A$ per quella colonna di $B$, $${par(A[i][0])} \\cdot ${par(B[0][j])} + ${par(A[i][1])} \\cdot ${par(B[1][j])} = ${v}$.`), 1e-9, 'numero')
     },
   },
   {
@@ -225,6 +226,23 @@ const cap2: Generator[] = [
       const giu = `~[${T.map(op[2]).join(' ')}]~`
       const su = `~[${A.map(op[2]).join(' ')}]~`
       return tre(g, ax ? su : giu, [ax ? giu : su, `~${op[2](A.flat())}~`, `~[${A[1].join(' ')}]~`], `Sia $A = ${frMat(A)}$. Quanto vale ~A.${op[0]}(axis=${ax})~?`, ax ? `Con ~axis=1~ si percorre ogni riga e resta ${op[1]} per riga.` : `Con ~axis=0~ si scende lungo le righe e resta ${op[1]} per colonna.`)
+    },
+  },
+  {
+    id: 'c-indici', chapter: 2, name: 'Da 1 nelle formule, da 0 in Python', level: 1,
+    gen(g) {
+      const i = g.int(1, 4)
+      const j = g.pick([1, 2, 3, 4].filter((x) => x !== i))
+      const dove = `${ORD[i - 1]} riga, ${ORD[j - 1]} colonna`
+      const regola = 'Nelle formule si conta da 1, in Python da 0.'
+      const q = g.int(0, 3)
+      if (q === 0) return tre(g, `~A[${i - 1}, ${j - 1}]~`, [`~A[${i}, ${j}]~`, `~A[${j - 1}, ${i - 1}]~`], `Come si scrive in Python l’elemento $a_{${i}${j}}$ di una matrice $A$?`, `$a_{${i}${j}}$ sta nella ${dove}. ${regola} Si toglie 1 a tutti e due gli indici.`, false)
+      if (q === 1) return tre(g, `$a_{${i}${j}}$`, [`$a_{${i - 1}${j - 1}}$`, `$a_{${j}${i}}$`], `In Python si legge ~A[${i - 1}, ${j - 1}]~. Nelle formule quale elemento di $A$ è?`, `~A[${i - 1}, ${j - 1}]~ sta nella ${dove}. ${regola} Si aggiunge 1 a tutti e due gli indici.`, false)
+      if (q === 2) return tre(g, `${dove}`, [i < 4 && j < 4 ? `${ORD[i]} riga, ${ORD[j]} colonna` : `${ORD[Math.max(0, i - 2)]} riga, ${ORD[Math.max(0, j - 2)]} colonna`, `${ORD[j - 1]} riga, ${ORD[i - 1]} colonna`], g.next() < 0.5 ? `In Python si legge ~A[${i - 1}, ${j - 1}]~. In quale riga e in quale colonna di $A$ si trova?` : `In una formula c’è $a_{${i}${j}}$. In quale riga e in quale colonna di $A$ si trova?`, `${regola} Il primo indice è sempre la riga, il secondo la colonna.`, false)
+      const A = interi(g, 4, 4, 0, 9)
+      const v = A[i - 1][j - 1]
+      const py = g.next() < 0.5
+      return quanto(`Sia $A = ${frMat(A)}$. Quanto vale ${py ? `~A[${i - 1}, ${j - 1}]~ in Python` : `$a_{${i}${j}}$`}?`, v, `${regola} ${py ? `~A[${i - 1}, ${j - 1}]~` : `$a_{${i}${j}}$`} sta nella ${dove} e vale $${v}$.`, 1e-9, 'numero')
     },
   },
 ]

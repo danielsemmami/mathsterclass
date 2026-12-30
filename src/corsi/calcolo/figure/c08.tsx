@@ -150,8 +150,8 @@ export function EquazioniNormali() {
         <Passo n={4} t="I residui" spiega="Il residuo è la misura meno il valore della retta nello stesso istante. È positivo se il punto sta sopra la retta, negativo se sta sotto.">
           <div className="overflow-x-auto">
             <table className="w-full max-w-[440px] text-right text-[16.5px] tabular-nums">
-              <thead><tr className="border-b-[1.5px] border-line text-[15px]"><th className="py-1.5 pr-3 font-semibold">tempo</th><th className="px-3 font-semibold">misura</th><th className="px-3 font-semibold">retta</th><th className="pl-3 font-semibold">residuo</th></tr></thead>
-              <tbody>{TEMPI.map((t, i) => <tr key={t} className="border-b border-line"><td className="py-1.5 pr-3">{t}</td><td className="px-3">{b[i]}</td><td className="px-3">{num(retta(t), 2)}</td><td className="pl-3 font-semibold">{num(b[i] - retta(t), 2)}</td></tr>)}</tbody>
+              <thead><tr className="border-b-[1.5px] border-line text-[15px]"><th className="py-1.5 pr-1 font-semibold sm:pr-3">tempo</th><th className="px-1 font-semibold sm:px-3">misura</th><th className="px-1 font-semibold sm:px-3">retta</th><th className="pl-1 font-semibold sm:pl-3">residuo</th></tr></thead>
+              <tbody>{TEMPI.map((t, i) => <tr key={t} className="border-b border-line"><td className="py-1.5 pr-1 sm:pr-3">{t}</td><td className="px-1 sm:px-3">{b[i]}</td><td className="px-1 sm:px-3">{num(retta(t), 2)}</td><td className="pl-1 font-semibold sm:pl-3">{num(b[i] - retta(t), 2)}</td></tr>)}</tbody>
             </table>
           </div>
         </Passo>

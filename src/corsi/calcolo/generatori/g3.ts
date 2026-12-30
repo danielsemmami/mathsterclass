@@ -111,6 +111,27 @@ const quadrica = (g: Rng): Q2 => ({ a: nonZero(g, -2, 3), b: g.pick([0, 0, 1, 2,
 const scrivi = (q: Q2) => polinomio([[q.a, 'x_1^2'], [q.b, 'x_1x_2'], [q.c, 'x_2^2'], [q.d, 'x_1'], [q.e, 'x_2']])
 const scriviG = (q: Q2) => [polinomio([[2 * q.a, 'x_1'], [q.b, 'x_2'], [q.d, '']]), polinomio([[q.b, 'x_1'], [2 * q.c, 'x_2'], [q.e, '']])]
 const grad = (q: Q2, [x, y]: number[]) => [2 * q.a * x + q.b * y + q.d, q.b * x + 2 * q.c * y + q.e]
+/** f(x) con dentro ‖Ax - b‖. Si sceglie prima il vettore V dentro la norma, così la sua lunghezza può venire intera. */
+const conNorma = (g: Rng, V: number[]) => {
+  const A = V.map(() => [g.int(-2, 3), g.int(-2, 3)])
+  const x = [g.int(-1, 2), g.int(-1, 2)]
+  const b = V.map((v, i) => A[i][0] * x[0] + A[i][1] * x[1] - v)
+  const G = [0, 1].map((j) => V.reduce((s, v, i) => s + A[i][j] * v, 0))
+  return { G, dati: `$A = ${frMat(A)}$ e $b = ${frMat(b.map((v) => [v]))}$`, x: vet(x) }
+}
+/** funzione, gradiente, due o più risposte sbagliate, perché, quello che va detto prima */
+const REGOLE: [string, string, string[], string, string?][] = [
+  [r`\frac12\|x\|_2^2`, 'x', ['2x', r`\|x\|_2`, r`\frac{x}{\|x\|_2}`], r`Ogni componente compare come $\frac12x_i^2$, che ha derivata $x_i$. Il 2 che scende si semplifica con $\frac12$.`],
+  [r`\|x\|_2^2`, '2x', ['x', r`2\|x\|_2`, r`\frac{x}{\|x\|_2}`], r`Ogni componente compare come $x_i^2$, che ha derivata $2x_i$.`],
+  [r`\|x\|_2`, r`\frac{x}{\|x\|_2}`, ['x', '2x', r`\frac{2x}{\|x\|_2}`], r`La norma è la radice di $x_1^2 + \dots + x_n^2$. Derivando la radice la norma finisce al denominatore.`, r`$x \ne 0$`],
+  ['c^Tx', 'c', ['x', 'c^Tx', '0'], r`$c^Tx = c_1x_1 + \dots + c_nx_n$ e la derivata rispetto a $x_i$ è $c_i$.`, '$c$ è un vettore di numeri fissi'],
+  [r`\frac12\|Ax - b\|_2^2`, 'A^T(Ax - b)', ['A(Ax - b)', 'Ax - b', '2A^T(Ax - b)'], r`Ogni derivata è una colonna di $A$ per il vettore $Ax - b$. Il 2 che scende dal quadrato si semplifica con $\frac12$.`],
+  [r`\|Ax - b\|_2^2`, '2A^T(Ax - b)', ['A^T(Ax - b)', '2A(Ax - b)', '2(Ax - b)'], r`Ogni derivata è una colonna di $A$ per $Ax - b$. Qui manca $\frac12$, quindi il 2 che scende dal quadrato resta.`],
+  [r`\frac12\|Ax - b\|_2`, r`\frac{A^T(Ax - b)}{2\|Ax - b\|_2}`, ['A^T(Ax - b)', r`\frac{A^T(Ax - b)}{\|Ax - b\|_2}`, r`\frac{Ax - b}{2\|Ax - b\|_2}`], r`Non c’è il quadrato. Si deriva una radice, quindi la norma finisce al denominatore, e il $\frac12$ davanti resta.`, r`$Ax \ne b$`],
+  [r`\frac12\|x - b\|_2^2`, 'x - b', ['x', 'b - x', '2(x - b)'], r`È la regola $A^T(Ax - b)$ con $A = I$.`],
+  [r`\frac12\|Ax - b\|_2^2 + \frac\lambda2\|x\|_2^2`, r`A^T(Ax - b) + \lambda x`, [r`A^T(Ax - b) + \lambda`, r`A^T(Ax - b) + \lambda\|x\|_2`, r`A(Ax - b) + \lambda x`], r`Il gradiente di una somma è la somma dei gradienti. Il primo pezzo dà $A^T(Ax - b)$, il secondo $\lambda x$.`, r`$\lambda$ è un numero positivo`],
+  [r`\frac12x^TQx - b^Tx`, 'Qx - b', ['Qx + b', 'x^TQ - b^T', '2Qx - b'], r`Il pezzo quadratico dà $Qx$ perché $Q$ è simmetrica. Il gradiente di $b^Tx$ è $b$, e davanti c’è un meno.`, '$Q$ è simmetrica'],
+]
 const cap11: Generator[] = [
   {
     id: 'c-gradiente', chapter: 11, name: 'Calcola il gradiente', level: 1,
@@ -154,7 +175,7 @@ const cap11: Generator[] = [
       const D = 4 * a * c - b * b
       if (!D) return cap11[3].gen(g)
       const k = D < 0 ? 1 : a > 0 ? 0 : 2
-      return { prompt: `Che cos’è l’origine per $f(x_1, x_2) = ${polinomio([[a, 'x_1^2'], [b, 'x_1x_2'], [c, 'x_2^2']])}$?`, kind: 'choice', options: ['Un minimo', 'Una sella', 'Un massimo'], answer: k, explain: `L’Hessiana è $${frMat([[2 * a, b], [b, 2 * c]])}$ con determinante $${D}$. ${k === 1 ? 'È negativo, quindi i due autovalori hanno segno opposto.' : `È positivo e il primo elemento è ${a > 0 ? 'positivo, quindi l’Hessiana è definita positiva' : 'negativo, quindi l’Hessiana è definita negativa'}.`}` }
+      return { prompt: `L’origine $(0, 0)$ è un punto stazionario di $f(x_1, x_2) = ${polinomio([[a, 'x_1^2'], [b, 'x_1x_2'], [c, 'x_2^2']])}$. Che cos’è?`, kind: 'choice', options: ['Un minimo', 'Una sella', 'Un massimo'], answer: k, explain: `L’Hessiana è $${frMat([[2 * a, b], [b, 2 * c]])}$ con determinante $${D}$. ${k === 1 ? 'È negativo, quindi i due autovalori hanno segno opposto.' : `È positivo e il primo elemento è ${a > 0 ? 'positivo, quindi l’Hessiana è definita positiva' : 'negativo, quindi l’Hessiana è definita negativa'}.`}` }
     },
   },
   {
@@ -162,7 +183,7 @@ const cap11: Generator[] = [
     gen(g) {
       const [a, b] = g.sample([1, 2, 4, 5, 8, 10, 16, 20], 2)
       const M = Math.max(a, b)
-      return quanto(r`Una funzione quadratica ha Hessiana $\mathrm{diag}(${a}, ${b})$. Il metodo del gradiente con passo costante converge se $0 < \alpha < \alpha_{\max}$. Quanto vale $\alpha_{\max}$?`, 2 / M, r`Lungo ogni asse l’errore si moltiplica per $1 - \alpha\lambda$, che deve stare fra $-1$ e $1$. Comanda l’autovalore più grande, $\alpha_{\max} = \frac2{${M}} = ${n(2 / M)}$.`, 0.0011)
+      return quanto(r`Una funzione quadratica ha Hessiana $\begin{pmatrix} ${a} & 0 \\ 0 & ${b} \end{pmatrix}$. Il metodo del gradiente con passo costante $\alpha$ arriva al minimo da qualunque punto se $0 < \alpha < \alpha_{\max}$. Quanto vale $\alpha_{\max}$?`, 2 / M, r`Gli autovalori dell’Hessiana sono i numeri sulla diagonale, ${a} e ${b}. Lungo ogni asse la distanza dal minimo si moltiplica per $1 - \alpha\lambda$, dove $\lambda$ è l’autovalore di quell’asse, e deve stare fra $-1$ e $1$. Comanda il più grande, $\alpha_{\max} = \frac2{${M}} = ${n(2 / M)}$.`, 0.0011)
     },
   },
   {
@@ -175,6 +196,35 @@ const cap11: Generator[] = [
       const q: Q2 = { a, b, c, d: -(2 * a * s[0] + b * s[1]), e: -(b * s[0] + 2 * c * s[1]) }
       const [u, v] = scriviG(q)
       return elenco(`Qual è l’unico punto stazionario di $f(x_1, x_2) = ${scrivi(q)}$? Scrivi $x_1, x_2$.`, s, `Si mette a zero il gradiente, $${u} = 0$ e $${v} = 0$. Viene $${vet(s)}$, ed è un minimo perché l’Hessiana è definita positiva.`, 'x1, x2')
+    },
+  },
+  {
+    id: 'c-grad-regola', chapter: 11, name: 'Quale gradiente', level: 1,
+    gen(g) {
+      const [f, giusto, altri, perche, sapere] = g.pick(REGOLE)
+      return tre(g, `$${giusto}$`, g.shuffle(altri).map((x) => `$${x}$`), `Quanto vale il gradiente rispetto a $x$ di $f(x) = ${f}$${sapere ? `, sapendo che ${sapere}` : ''}?`, perche)
+    },
+  },
+  {
+    id: 'c-grad-norma', chapter: 11, name: 'Il gradiente di una norma al quadrato', level: 2,
+    gen(g) {
+      const V = Array.from({ length: g.int(2, 3) }, () => nonZero(g, -3, 3))
+      const { G, dati, x } = conNorma(g, V)
+      const mezzo = g.next() < 0.7
+      const R = mezzo ? G : G.map((v) => 2 * v)
+      return elenco(`Sia $f(x) = ${mezzo ? '\\frac12' : ''}\\|Ax - b\\|_2^2$ con ${dati}. Quanto vale $\\nabla f$ nel punto $x = ${x}$? Scrivi le due componenti.`, R, `Dentro la norma c’è $Ax - b = ${vet(V)}$. Ogni componente di $A^T(Ax - b)$ è una colonna di $A$ per quel vettore, e viene $${vet(G)}$. ${mezzo ? 'Il 2 che scende dal quadrato si semplifica con $\\frac12$.' : `Davanti non c’è $\\frac12$, quindi si moltiplica per 2 e viene $${vet(R)}$.`}`, 'prima, seconda')
+    },
+  },
+  {
+    id: 'c-grad-radice', chapter: 11, name: 'La norma senza il quadrato', level: 3,
+    gen(g) {
+      const V = g.pick([[3, 4], [4, -3], [2, 1, 2], [1, 2, 2], [2, -2, 1], [0, 3, 4], [2, 3, 6]])
+      const N = Math.hypot(...V)
+      const { G, dati, x } = conNorma(g, V)
+      if (!G[0] && !G[1]) return cap11[8].gen(g)
+      const mezzo = g.next() < 0.6
+      const con = (d: number) => `$\\frac1{${d}}\\,${vet(G)}$`
+      return tre(g, con(mezzo ? 2 * N : N), [`$${vet(G)}$`, con(mezzo ? N : 2 * N)], `Sia $f(x) = ${mezzo ? '\\frac12' : ''}\\|Ax - b\\|_2$, **senza il quadrato**, con ${dati}. Quanto vale $\\nabla f$ nel punto $x = ${x}$?`, `Dentro la norma c’è $Ax - b = ${vet(V)}$, che è lungo $${N}$. Senza quadrato si deriva una radice, e il gradiente è $${mezzo ? '\\frac{A^T(Ax - b)}{2\\|Ax - b\\|_2}' : '\\frac{A^T(Ax - b)}{\\|Ax - b\\|_2}'}$. Sopra viene $${vet(G)}$, sotto $${mezzo ? 2 * N : N}$.`)
     },
   },
 ]
@@ -200,14 +250,14 @@ const cap12: Generator[] = [
       const f = q.f(a)
       const y1 = y0 + h * f(0, y0)
       const y2 = y1 + h * f(h, y1)
-      return quanto(`Eulero esplicito per $y' = ${q.t(a)}$ con $y(0) = ${y0}$ e $h = ${h}$. Quanto vale $y_2$?`, y2, `In $t = 0$ la pendenza è $${n(f(0, y0))}$ e $y_1 = ${y0} + ${h} \\cdot ${par(f(0, y0))} = ${n(y1)}$. In $t = ${h}$ la pendenza è $${n(f(h, y1))}$ e $y_2 = ${n(y2)}$.`, 0.0011)
+      return quanto(`Si risolve $y' = ${q.t(a)}$ con $y(0) = ${y0}$, usando Eulero esplicito con passo $h = ${h}$. Quanto vale $y_2$, cioè il valore dopo due passi?`, y2, `Si parte da $t_0 = 0$ e $y_0 = ${y0}$. La pendenza lì è $${n(f(0, y0))}$, quindi $y_1 = ${y0} + ${h} \\cdot ${par(f(0, y0))} = ${n(y1)}$. L’orologio va avanti di $h$ e $t_1 = 0 + ${h} = ${h}$. La pendenza adesso è $${n(f(h, y1))}$, quindi $y_2 = ${n(y1)} + ${h} \\cdot ${par(f(h, y1))} = ${n(y2)}$.`, 0.0011)
     },
   },
   {
     id: 'c-stabilita', chapter: 12, name: 'Fino a che passo è stabile', level: 1, algo: 'eulero',
     gen(g) {
       const l = g.pick([4, 5, 8, 10, 20, 25, 40, 50, 100])
-      return quanto(`Eulero esplicito su $y' = -${l}y$ è stabile per $0 < h < h_{\\max}$. Quanto vale $h_{\\max}$?`, 2 / l, r`Ogni passo moltiplica per $1 - ${l}h$. Serve $|1 - ${l}h| < 1$, cioè $h < \frac2{${l}} = ${n(2 / l)}$.`, 0.0006)
+      return quanto(`Con Eulero esplicito su $y' = -${l}y$ i valori calcolati vanno a zero solo se il passo $h$ è più corto di un certo $h_{\\max}$. Quanto vale $h_{\\max}$?`, 2 / l, r`La pendenza è $-${l}y_n$, quindi $y_{n+1} = y_n - ${l}h\,y_n$ e ogni passo moltiplica per $1 - ${l}h$. Serve $|1 - ${l}h| < 1$, cioè $h < \frac2{${l}} = ${n(2 / l)}$.`, 0.0006)
     },
   },
   {
@@ -216,7 +266,7 @@ const cap12: Generator[] = [
       const l = g.pick([2, 5, 10, 20])
       const z = g.pick([0.2, 0.5, 0.8, 1.2, 1.5, 1.8, 2.2, 2.5, 3])
       const k = z < 1 ? 0 : z < 2 ? 1 : 2
-      return { prompt: `Si applica Eulero esplicito a $y' = -${l}y$ con $h = ${n(z / l)}$ e $y(0) = 1$. Che cosa fanno i valori $y_n$?`, kind: 'choice', options: ['Scendono verso zero senza cambiare segno', 'Vanno a zero cambiando segno a ogni passo', 'Cambiano segno e diventano sempre più grandi'], answer: k, explain: `Ogni passo moltiplica per $1 - ${l} \\cdot ${n(z / l)} = ${n(1 - z)}$. ${['È fra 0 e 1.', 'È negativo ma in valore assoluto è meno di 1.', 'In valore assoluto è più di 1.'][k]}` }
+      return { prompt: `Si risolve $y' = -${l}y$ con $y(0) = 1$, usando Eulero esplicito con passo $h = ${n(z / l)}$. Che cosa fanno i valori calcolati $y_1, y_2, y_3, \\dots$?`, kind: 'choice', options: ['Scendono verso zero senza cambiare segno', 'Vanno a zero cambiando segno a ogni passo', 'Cambiano segno e diventano sempre più grandi'], answer: k, explain: `Ogni passo moltiplica per $1 - ${l} \\cdot ${n(z / l)} = ${n(1 - z)}$. ${['È fra 0 e 1.', 'È negativo ma in valore assoluto è meno di 1.', 'In valore assoluto è più di 1.'][k]}` }
     },
   },
   {
@@ -225,7 +275,20 @@ const cap12: Generator[] = [
       const l = g.pick([1, 2, 3, 4, 10])
       const h = g.pick([0.1, 0.5, 1])
       const y0 = g.pick([1, 2, 6])
-      return quanto(`Eulero **implicito** per $y' = -${l === 1 ? '' : l}y$ con $y(0) = ${y0}$ e $h = ${h}$. Quanto vale $y_1$?`, y0 / (1 + h * l), r`La pendenza si prende alla fine del passo, $y_1 = ${y0} - ${n(h * l)}\,y_1$. Si porta a sinistra e $y_1 = \frac{${y0}}{${n(1 + h * l)}} = ${n(y0 / (1 + h * l))}$.`, 0.0011)
+      return quanto(`Si risolve $y' = -${l === 1 ? '' : l}y$ con $y(0) = ${y0}$, usando Eulero **implicito** con passo $h = ${h}$. Quanto vale $y_1$, cioè il valore dopo un passo?`, y0 / (1 + h * l), r`La pendenza si prende all’arrivo, dove vale $-${l === 1 ? '' : l}y_1$. Quindi $y_1 = y_0 + h\cdot(-${l === 1 ? '' : l}y_1) = ${y0} - ${h * l === 1 ? '' : n(h * l)}y_1$. Si porta $y_1$ a sinistra, $${n(1 + h * l)}\,y_1 = ${y0}$, e si divide. Viene $y_1 = ${n(y0 / (1 + h * l))}$.`, 0.0011)
+    },
+  },
+  {
+    id: 'c-orologio', chapter: 12, name: 'Gli istanti e il passo', level: 1, algo: 'eulero',
+    gen(g) {
+      const t0 = g.pick([0, 0, 1, 2])
+      const h = g.pick([0.1, 0.2, 0.25, 0.5])
+      const k = g.int(2, 6)
+      const T = t0 + h * k
+      const q = g.int(0, 2)
+      if (q === 0) return quanto(`Eulero parte dall’istante $t_0 = ${t0}$ con passo $h = ${h}$. Quanto vale $t_{${k}}$, cioè l’istante a cui si arriva dopo ${k} passi?`, T, `A ogni passo l’orologio va avanti di $h$, quindi $t_{${k}} = t_0 + ${k}h = ${t0} + ${k} \\cdot ${h} = ${n(T)}$.`, 1e-6, 'numero')
+      if (q === 1) return quanto(`Con Eulero si va da $t_0 = ${t0}$ a $T = ${n(T)}$ in ${k} passi uguali. Quanto dura un passo $h$?`, h, `Il tempo da coprire è $${n(T)} - ${t0} = ${n(T - t0)}$ e si divide per i passi, $h = ${n(T - t0)} / ${k} = ${h}$.`, 1e-6, 'numero')
+      return quanto(`Con Eulero si va da $t_0 = ${t0}$ a $T = ${n(T)}$ con passo $h = ${h}$. Quanti passi servono?`, k, `Il tempo da coprire è $${n(T)} - ${t0} = ${n(T - t0)}$. Ogni passo ne copre $${h}$, quindi servono $${n(T - t0)} / ${h} = ${k}$ passi.`, 1e-6, 'numero')
     },
   },
   {
@@ -265,7 +328,7 @@ const cap13: Generator[] = [
       const gira = g.next() < 0.5
       const v = applica(A, gira ? ruota(K) : K)
       const altro = applica(A, gira ? K : ruota(K))
-      return quanto(`Calcola il valore al centro applicando il nucleo $K = ${frMat(K)}$ al pezzo di immagine $${frMat(A)}$ con la **${gira ? 'convoluzione' : 'correlazione'}**.`, v, `${gira ? 'Nella convoluzione prima il nucleo si gira di 180°.' : 'Nella correlazione il nucleo si appoggia com’è.'} Si moltiplica posto per posto e si somma, $${v}$. ${altro === v ? 'Questo nucleo girato resta uguale, quindi convoluzione e correlazione coincidono.' : `Con l’altra convenzione verrebbe $${altro}$, quindi conviene leggere bene che cosa chiede la domanda.`}`, 1e-6, 'numero')
+      return quanto(`Il nucleo è $${frMat(K)}$ e il pezzo di immagine è $${frMat(A)}$. Quanto vale il pixel al centro dopo la **${gira ? 'convoluzione' : 'correlazione'}**?`, v, `${gira ? 'Nella convoluzione prima il nucleo si gira di 180°.' : 'Nella correlazione il nucleo si appoggia com’è.'} Si moltiplica posto per posto e si somma, $${v}$. ${altro === v ? 'Questo nucleo girato resta uguale, quindi convoluzione e correlazione coincidono.' : `Con l’altra convenzione verrebbe $${altro}$, quindi conviene leggere bene che cosa chiede la domanda.`}`, 1e-6, 'numero')
     },
   },
   {
@@ -292,7 +355,7 @@ const cap13: Generator[] = [
       const k = g.pick([3, 5])
       const m = g.pick([['full', k - 1], ['valid', 1 - k], ['same', 0]] as const)
       const f = (d: number) => r`$${M + d} \times ${N + d}$`
-      return tre(g, f(m[1]), [f(k - 1), f(1 - k), f(0), f(k)], `Un’immagine $${M} \\times ${N}$ si convolve con un nucleo $${k} \\times ${k}$ in modalità ~mode='${m[0]}'~. Che dimensione ha il risultato?`, { full: `Si tengono tutte le posizioni in cui il nucleo tocca l’immagine, quindi si aggiunge $${k} - 1$ per lato.`, valid: `Si tengono solo le posizioni in cui il nucleo sta tutto dentro, quindi si toglie $${k} - 1$.`, same: 'Il risultato ha la stessa dimensione dell’immagine. Ai bordi mancano dei vicini e bisogna decidere che valore dargli.' }[m[0]], false)
+      return tre(g, f(m[1]), [f(k - 1), f(1 - k), f(0), f(k)], `Un’immagine $${M} \\times ${N}$ si convolve con un nucleo $${k} \\times ${k}$ usando ~mode='${m[0]}'~. Che dimensione ha il risultato?`, { full: `Si tengono tutte le posizioni in cui il nucleo tocca l’immagine, anche con un angolo solo. Righe e colonne aumentano tutte e due di $${k} - 1 = ${k - 1}$.`, valid: `Si tengono solo le posizioni in cui il nucleo sta tutto dentro. Righe e colonne diminuiscono tutte e due di $${k} - 1 = ${k - 1}$.`, same: 'Il risultato ha la stessa dimensione dell’immagine. Ai bordi mancano dei vicini e bisogna decidere che valore dargli.' }[m[0]], false)
     },
   },
   {

@@ -1,24 +1,21 @@
 import { motion } from 'framer-motion'
 import { CalendarDays, Check } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { buildPlan, taskById, taskDone } from '../lib/piano'
+import { useOggi } from '../lib/oggi'
 import { chSoft } from '../lib/palette'
-import { dayKey, useProgress } from '../lib/progress'
+import { elencoDiOggi, taskById, taskDone } from '../lib/piano'
+import { useProgress } from '../lib/progress'
 import { addDays, daysBetween } from '../lib/ripasso'
 
-/** Fissa l'elenco di oggi alla prima apertura, così le cose fatte restano spuntate. */
+/** Le attività di oggi, con spuntate quelle già fatte. */
 export function useTodayPlan() {
-  const { p, patch } = useProgress()
-  const day = dayKey()
+  const { p } = useProgress()
+  const day = useOggi()
   const left = p.esame ? daysBetween(day, p.esame) : null
-  const stale = !!p.esame && left !== null && left > 0 && (p.piano.day !== day || p.piano.esame !== p.esame)
-  useEffect(() => {
-    if (!stale) return
-    patch((q) => ({ piano: { day, esame: q.esame, ids: buildPlan(q, q.esame, day)[0]?.tasks.map((t) => t.id) ?? [] } }))
-  }, [stale, day, patch])
-  const tasks = useMemo(() => (p.piano.day === day ? p.piano.ids.map((id) => ({ ...taskById(p, id, day), done: taskDone(p, id, day) })) : []), [p, day])
-  return { left, tasks, day }
+  const ids = useMemo(() => elencoDiOggi(p, day), [p, day])
+  const tasks = useMemo(() => ids.map((id) => ({ ...taskById(p, id, day), done: taskDone(p, id, day) })), [p, day, ids])
+  return { left, tasks, day, ids }
 }
 
 export const leftText = (n: number) => (n === 0 ? 'L’esame è oggi' : n === 1 ? 'L’esame è domani' : `Mancano ${n} giorni`)
@@ -26,7 +23,7 @@ export const leftText = (n: number) => (n === 0 ? 'L’esame è oggi' : n === 1 
 export function ExamDate({ className = '' }: { className?: string }) {
   const { p, patch } = useProgress()
   const [v, setV] = useState(p.esame)
-  const min = addDays(dayKey(), 1)
+  const min = addDays(useOggi(), 1)
   const ok = /^\d{4}-\d{2}-\d{2}$/.test(v) && v >= min
   return (
     <form
@@ -99,7 +96,7 @@ export function PlanBand() {
         <h2 id="piano-oggi" className="font-display text-[clamp(28px,4vw,44px)] font-semibold leading-[1.12]">
           {leftText(left)}
         </h2>
-        <p className="mt-2 text-[16.5px] text-ink-soft">{left === 0 ? 'Oggi basta un’occhiata alle carte. In bocca al lupo.' : tasks.length && ok === tasks.length ? 'Per oggi hai finito, riposati.' : `Oggi hai fatto ${ok} ${ok === 1 ? 'cosa' : 'cose'} su ${tasks.length}.`}</p>
+        <p className="mt-2 text-[16.5px] text-ink-soft">{left === 0 ? 'Oggi basta un’occhiata alle carte. In bocca al lupo.' : !tasks.length ? 'Oggi è un giorno libero.' : ok === tasks.length ? 'Per oggi hai finito, riposati.' : `Oggi hai fatto ${ok} ${ok === 1 ? 'cosa' : 'cose'} su ${tasks.length}.`}</p>
         <Link to="/piano" className="btn mt-4">
           <CalendarDays size={17} /> Vedi tutto il piano
         </Link>

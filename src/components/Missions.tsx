@@ -3,12 +3,13 @@ import { Check, Gift } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { dailyMissions, missionKey } from '../lib/arena'
 import { celebrate } from '../lib/bus'
-import { dayKey, useProgress } from '../lib/progress'
+import { useOggi } from '../lib/oggi'
+import { useProgress } from '../lib/progress'
 
 /** Le tre missioni del giorno: si completano giocando e si riscuotono con un clic. */
 export function Missions({ className = '' }: { className?: string }) {
   const { p, addXp, flag } = useProgress()
-  const day = dayKey()
+  const day = useOggi()
   const list = dailyMissions(p, day)
   return (
     <ul className={`flex flex-col ${className}`}>

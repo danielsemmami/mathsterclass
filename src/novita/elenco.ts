@@ -7,6 +7,22 @@ export interface Novita {
 
 export const NOVITA: Novita[] = [
   {
+    data: '2027-01-02',
+    titolo: 'Il piano di studi non salta più i capitoli',
+    gruppi: [
+      {
+        nome: 'Piano di studi',
+        voci: [
+          { t: 'Quando finisci le cose di oggi, quelle che leggi per domani sono le stesse che trovi la mattina dopo. Prima un capitolo poteva sparire dall’elenco finché non ricaricavi la pagina.', to: '/piano' },
+          { t: 'Se un giorno non studi, il giorno dopo si riparte dalle cose rimaste indietro.' },
+          { t: 'Gli esercizi e le domande già fatti non tornano più nei giorni seguenti.' },
+          { t: 'A mezzanotte il piano passa al giorno nuovo da solo, anche se l’app è rimasta aperta.' },
+          { t: 'Se cambi la data dell’esame o i giorni liberi, quello che hai già fatto oggi resta spuntato.' },
+        ],
+      },
+    ],
+  },
+  {
     data: '2026-12-30',
     titolo: 'Equazioni differenziali e immagini riscritte',
     gruppi: [

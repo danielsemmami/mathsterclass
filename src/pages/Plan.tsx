@@ -6,6 +6,7 @@ import { ExamDate, TaskList, leftText, useTodayPlan } from '../components/PlanTo
 import { buildPlan, minutiAlGiorno, type Task } from '../lib/piano'
 import { chInk, chOnInk, medio } from '../lib/palette'
 import { useProgress } from '../lib/progress'
+import { addDays } from '../lib/ripasso'
 
 const dt = (day: string, o: Intl.DateTimeFormatOptions) => new Date(`${day}T12:00:00`).toLocaleDateString('it-IT', o)
 const hours = (m: number) => (m < 60 ? `${m} minuti` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`)
@@ -39,7 +40,8 @@ function GiorniLiberi() {
   const { g } = p.riposo
   const cambia = (n: number) => {
     const nuovi = g.includes(n) ? g.filter((x) => x !== n) : [...g, n].sort()
-    if (nuovi.length < 7) patch(() => ({ riposo: { g: nuovi, t: Date.now() }, piano: { day: '', esame: '', ids: [] } }))
+    // senza la data accanto l'elenco di oggi si rifà, tenendo quello che è già spuntato
+    if (nuovi.length < 7) patch((q) => ({ riposo: { g: nuovi, t: Date.now() }, piano: { ...q.piano, esame: '' } }))
   }
   return (
     <fieldset className="mt-7">
@@ -58,10 +60,11 @@ function GiorniLiberi() {
 
 export default function Plan() {
   const { p, patch } = useProgress()
-  const { left, tasks, day } = useTodayPlan()
+  const { left, tasks, day, ids } = useTodayPlan()
   const [all, setAll] = useState(false)
-  const plan = useMemo(() => buildPlan(p, p.esame, day), [p, day])
+  const plan = useMemo(() => buildPlan(p, p.esame, day, ids), [p, day, ids])
   const rest = plan.slice(1)
+  const riprende = rest.find((d) => d.tasks.length)?.day
   const shown = all ? rest : rest.slice(0, 10)
   const avg = minutiAlGiorno(plan)
   const liberi = plan.some((d) => !d.min)
@@ -99,7 +102,7 @@ export default function Plan() {
             <h2 id="oggi-p" className="mb-4 font-display text-3xl font-semibold">
               Oggi
             </h2>
-            {tasks.length ? <TaskList tasks={tasks} /> : <p className="text-[17px]">Oggi è un giorno libero. Il piano riprende domani.</p>}
+            {tasks.length ? <TaskList tasks={tasks} /> : <p className="text-[17px]">Oggi è un giorno libero.{riprende && ` Il piano riprende ${riprende === addDays(day, 1) ? 'domani' : dt(riprende, { weekday: 'long' })}.`}</p>}
           </section>
           {rest.length > 0 && (
             <section className="mt-12" aria-labelledby="poi">

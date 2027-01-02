@@ -3,6 +3,7 @@ import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { Caricamento } from './components/Attesa'
 import { Layout } from './components/Layout'
 import type { Corso } from './corsi/tipi'
+import { useOggi } from './lib/oggi'
 
 const ChapterPage = lazy(() => import('./pages/ChapterPage'))
 const Study = lazy(() => import('./pages/Study'))
@@ -20,6 +21,11 @@ const Profilo = lazy(() => import('./pages/Profilo'))
 const Sfide = lazy(() => import('./pages/Sfide'))
 const Scritto = lazy(() => import('./scritto/Pagina'))
 
+/** La pagina iniziale parla di oggi, quindi quando cambia il giorno riparte da capo. */
+function Iniziale({ corso }: { corso: Corso }) {
+  return <corso.Home key={useOggi()} />
+}
+
 /** Le pagine comuni a tutti i corsi, più quelle del corso aperto. Gli indirizzi sono relativi al corso. */
 export function App({ corso }: { corso: Corso }) {
   return (
@@ -27,7 +33,7 @@ export function App({ corso }: { corso: Corso }) {
       <Suspense fallback={<Caricamento />}>
         <Routes>
           <Route element={<Layout />}>
-            <Route index element={<corso.Home />} />
+            <Route index element={<Iniziale corso={corso} />} />
             <Route path="capitolo/:n" element={<ChapterPage />} />
             <Route path="studia/:n" element={<Study />} />
             <Route path="carte" element={<Cards />} />
@@ -51,7 +57,7 @@ export function App({ corso }: { corso: Corso }) {
             {corso.rotte.map((r) => (
               <Route key={r.path} path={r.path} element={<r.el />} />
             ))}
-            <Route path="*" element={<corso.Home />} />
+            <Route path="*" element={<Iniziale corso={corso} />} />
           </Route>
         </Routes>
       </Suspense>

@@ -2,7 +2,8 @@ import { CalendarDays, Dumbbell, GraduationCap, Layers, NotebookPen, Puzzle, Sun
 import { useLocation } from 'react-router-dom'
 import { corso } from '../corsi/attivo'
 import { DAILY_COUNT, dailyKey } from '../lib/daily'
-import { dayKey, useProgress } from '../lib/progress'
+import { useOggi } from '../lib/oggi'
+import { useProgress } from '../lib/progress'
 import { dueCards } from '../lib/ripasso'
 import { daGiocare, daVedere, useMie } from '../sfide/stato'
 
@@ -25,8 +26,9 @@ export function useVoci() {
   const { pathname } = useLocation()
   const { p } = useProgress()
   const mie = useMie()
-  const carte = dueCards(p, dayKey()).length
-  const oggi = Math.max(0, DAILY_COUNT - (p.flags[dailyKey()] ?? 0))
+  const day = useOggi()
+  const carte = dueCards(p, day).length
+  const oggi = Math.max(0, DAILY_COUNT - (p.flags[dailyKey(day)] ?? 0))
   // tocca a te, oppure sono finite mentre eri altrove
   const sfide = daGiocare(mie.dati).length + daVedere(mie).length
   const gruppi: { titolo: string; voci: Voce[] }[] = [

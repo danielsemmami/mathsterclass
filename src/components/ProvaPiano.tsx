@@ -1,9 +1,10 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { BookOpen, Dumbbell, FileText, GraduationCap, Layers, ListChecks, NotebookPen, type LucideIcon } from 'lucide-react'
 import { useMemo, useState } from 'react'
+import { useOggi } from '../lib/oggi'
 import { buildPlan, minutiAlGiorno, type Task, type TaskKind } from '../lib/piano'
 import { chInk, chOnInk, medio } from '../lib/palette'
-import { dayKey, useProgress } from '../lib/progress'
+import { useProgress } from '../lib/progress'
 import { addDays } from '../lib/ripasso'
 
 const ICONE: Record<TaskKind, LucideIcon> = { lezione: BookOpen, esercizi: Dumbbell, domande: ListChecks, prova: NotebookPen, scritto: FileText, carte: Layers, simulazione: GraduationCap }
@@ -15,7 +16,7 @@ const durata = (m: number) => (m < 60 ? `${m} minuti` : `${Math.floor(m / 60)} h
 export function ProvaPiano() {
   const { p, patch } = useProgress()
   const fermo = useReducedMotion()
-  const oggi = dayKey()
+  const oggi = useOggi()
   const [giorni, setGiorni] = useState(21)
   const [scelto, setScelto] = useState(0)
   const esame = addDays(oggi, giorni)

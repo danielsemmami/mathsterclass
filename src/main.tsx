@@ -8,6 +8,7 @@ import { AccountProvider, useAccount } from './lib/account'
 import { copieLocali } from './lib/documento'
 import { ProgressProvider } from './lib/progress'
 import { startPwa } from './lib/pwa'
+import { FissaPiano } from './components/FissaPiano'
 import { Sync } from './components/Sync'
 import { Attesa } from './components/Attesa'
 import { attiva } from './corsi/attivo'
@@ -66,6 +67,7 @@ function NelCorso({ id, conto }: { id: string; conto: string }) {
   return (
     <ProgressProvider conto={conto} corso={id} altri={altri}>
       <Sync conto={conto} corso={id} onAltri={onAltri} />
+      <FissaPiano />
       <App corso={corso} />
     </ProgressProvider>
   )

@@ -175,7 +175,7 @@ describe('che cosa è successo', () => {
         for (const r of R) for (const v of r.flat()) expect(Number.isFinite(v)).toBe(true)
       }
     }
-  })
+  }, 30_000) // confronta centinaia di immagini, su un computer lento i 5 secondi di norma non bastano
   it('i nuclei scritti sono quelli usati, con il ribaltamento della convoluzione', () => {
     for (const t of L.NUCLEI) expect(t.K!.flat()).toHaveLength(9)
     // un gradino da scuro a chiaro verso destra: ribaltato, il filtro dei bordi verticali dà valori negativi
